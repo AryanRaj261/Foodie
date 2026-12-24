@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { startTransition, useEffect, useState } from "react";
 import { isValidCoordinates, PRESET_LOCATIONS, type UserLocation } from "../lib/geo";
 
 type LocationModalProps = {
@@ -65,7 +65,9 @@ export function LocationModal({
       const raw = window.localStorage.getItem(RECENT_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as UserLocation[];
-        if (Array.isArray(parsed)) setRecent(parsed.slice(0, 5));
+        if (Array.isArray(parsed)) {
+          startTransition(() => setRecent(parsed.slice(0, 5)));
+        }
       }
     } catch {
       // Ignore storage errors.
@@ -93,13 +95,7 @@ export function LocationModal({
 
   useEffect(() => {
     const trimmed = query.trim();
-    if (trimmed.length < 2 || parseCoordinatePair(trimmed)) {
-      setResults([]);
-      setHasSearched(false);
-      setSourceNote("");
-      setSearching(false);
-      return;
-    }
+    if (trimmed.length < 2 || parseCoordinatePair(trimmed)) return;
 
     const controller = new AbortController();
     const timer = window.setTimeout(async () => {
@@ -372,7 +368,17 @@ export function LocationModal({
           <input
             autoFocus
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => {
+              const next = event.target.value;
+              setQuery(next);
+              const trimmed = next.trim();
+              if (trimmed.length < 2 || parseCoordinatePair(trimmed)) {
+                setResults([]);
+                setHasSearched(false);
+                setSourceNote("");
+                setSearching(false);
+              }
+            }}
             placeholder="Search address, city, or paste 25.59, 85.13…"
             aria-label="Search delivery location or paste coordinates"
           />

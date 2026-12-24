@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { FormEvent, useEffect, useRef, useState } from "react";
+import { FormEvent, startTransition, useEffect, useRef, useState } from "react";
 import { AppHeader } from "../../../components/AppHeader";
 import { LocationModal } from "../../../components/LocationModal";
 import { Bill } from "../../../components/foodie/Bill";
@@ -31,8 +31,10 @@ export default function CheckoutPage() {
       if (raw) {
         const parsed = JSON.parse(raw) as UserLocation;
         if (parsed && Number.isFinite(parsed.lat) && Number.isFinite(parsed.lng)) {
-          setLocation(parsed);
-          setAddress(parsed.formattedAddress || `${parsed.area}, ${parsed.city}`);
+          startTransition(() => {
+            setLocation(parsed);
+            setAddress(parsed.formattedAddress || `${parsed.area}, ${parsed.city}`);
+          });
         }
       }
     } catch {

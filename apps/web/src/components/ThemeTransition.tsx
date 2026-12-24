@@ -12,9 +12,12 @@ export function ThemeTransition() {
   useEffect(() => {
     if (transitionKey === 0) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    setActiveKey(transitionKey);
+    const raf = window.requestAnimationFrame(() => setActiveKey(transitionKey));
     const timer = window.setTimeout(() => setActiveKey(null), 520);
-    return () => window.clearTimeout(timer);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.clearTimeout(timer);
+    };
   }, [transitionKey]);
 
   return (

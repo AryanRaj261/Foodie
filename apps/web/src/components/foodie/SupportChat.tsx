@@ -64,7 +64,9 @@ export function SupportChat({
 
   useEffect(() => {
     const w = window as unknown as { SpeechRecognition?: unknown; webkitSpeechRecognition?: unknown };
-    setVoiceSupported(Boolean(w.SpeechRecognition || w.webkitSpeechRecognition));
+    const supported = Boolean(w.SpeechRecognition || w.webkitSpeechRecognition);
+    const raf = window.requestAnimationFrame(() => setVoiceSupported(supported));
+    return () => window.cancelAnimationFrame(raf);
   }, []);
 
   useEffect(() => {

@@ -132,16 +132,18 @@ export function InlineTrackingSection({
   onJumpToMenu: () => void;
 }) {
   const [trackedId, setTrackedId] = useState(orderId);
+  const [prevOrderId, setPrevOrderId] = useState(orderId);
   const [lookupInput, setLookupInput] = useState("");
   const [step, setStep] = useState(1);
   const [autoPlay, setAutoPlay] = useState(true);
   const [copied, setCopied] = useState(false);
   const [tracking, setTracking] = useState<TrackingState | null>(null);
 
-  useEffect(() => {
+  if (orderId !== prevOrderId) {
+    setPrevOrderId(orderId);
     setTrackedId(orderId);
     setStep(1);
-  }, [orderId]);
+  }
 
   useEffect(() => {
     let active = true;

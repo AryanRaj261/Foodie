@@ -49,17 +49,22 @@ export function CartDrawer({
   onQty: (id: number, d: number) => void;
   onSubmitOrder: (event: FormEvent) => void;
 }) {
-  const [step, setStep] = useState<"bag" | "checkout">(initialStep);
+  const [step, setStep] = useState<"bag" | "checkout">(cart.length ? initialStep : "bag");
+  const [prevStepInputs, setPrevStepInputs] = useState({ initialStep, hasItems: cart.length > 0 });
   const [draftCoupon, setDraftCoupon] = useState(coupon);
+  const [prevCoupon, setPrevCoupon] = useState(coupon);
   const [couponFeedback, setCouponFeedback] = useState<{ ok: boolean; text: string } | null>(null);
 
-  useEffect(() => {
+  if (coupon !== prevCoupon) {
+    setPrevCoupon(coupon);
     setDraftCoupon(coupon);
-  }, [coupon]);
+  }
 
-  useEffect(() => {
-    setStep(cart.length ? initialStep : "bag");
-  }, [initialStep, cart.length]);
+  const hasItems = cart.length > 0;
+  if (prevStepInputs.initialStep !== initialStep || prevStepInputs.hasItems !== hasItems) {
+    setPrevStepInputs({ initialStep, hasItems });
+    setStep(hasItems ? initialStep : "bag");
+  }
 
   useEffect(() => {
     const closeOnEscape = (event: KeyboardEvent) => event.key === "Escape" && onClose();

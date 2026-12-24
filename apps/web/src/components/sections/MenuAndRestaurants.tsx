@@ -36,14 +36,15 @@ export function MenuAndRestaurants({
   const [search, setSearch] = useState("");
   const [diet, setDiet] = useState<DietFilter>("all");
   const [tag, setTag] = useState<(typeof QUICK_TAGS)[number]>("All");
+  const [prevExternalKey, setPrevExternalKey] = useState(externalSearchKey ?? 0);
 
-  useEffect(() => {
-    if (externalSearchKey === undefined || externalSearchKey === 0) return;
+  if (externalSearchKey !== undefined && externalSearchKey !== 0 && externalSearchKey !== prevExternalKey) {
+    setPrevExternalKey(externalSearchKey);
     setSearch(externalSearch ?? "");
     setSelectedRestaurantId("all");
     setDiet("all");
     setTag("All");
-  }, [externalSearch, externalSearchKey]);
+  }
 
   const cartItems = useCartStore((s) => s.items);
   const changeQty = useCartStore((s) => s.changeQty);
