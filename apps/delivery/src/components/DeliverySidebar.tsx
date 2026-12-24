@@ -1,0 +1,2 @@
+const items=["Home","Requests","Active delivery","Earnings","Performance","Support"];
+export function DeliverySidebar({active,onSelect}:{active:string;onSelect:(item:string)=>void}){return <aside className="rider-sidebar"><div className="rider-brand">FOODIE <span>RIDER</span></div><nav>{items.map(item=><button key={item} className={item===active?"active":""} onClick={()=>onSelect(item)}>{item}</button>)}</nav><footer>Partner workspace<br/>Location sharing is simulated</footer></aside>}

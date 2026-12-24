@@ -1,0 +1,1 @@
+import {RiderPanel} from "./RiderPanel";export function DeliveryHistory(){return <RiderPanel title="Delivery history" action="View all"><ul className="rows">{[["#FD-84171 · Luna Pizza","₹82"],["#FD-84164 · Nori House","₹68"],["#FD-84160 · Mitti & Co.","₹91"]].map(([order,pay])=><li key={order}><b>{order}</b><span>{pay}</span></li>)}</ul></RiderPanel>}

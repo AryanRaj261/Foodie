@@ -1,0 +1,2 @@
+import { DashboardPanel } from "./DashboardPanel";
+export function LiveOrderMonitor() { return <DashboardPanel title="Live order monitor" action="Open queue"><div className="monitor-list">{[["FD-401028", "Mitti & Co.", "Preparing"], ["FD-401031", "Luna Pizzeria", "Driver assigned"], ["FD-401037", "Nori House", "Payment review"]].map(([id,kitchen,status])=><article key={id}><b>#{id}</b><span>{kitchen}</span><em>{status}</em></article>)}</div></DashboardPanel>; }

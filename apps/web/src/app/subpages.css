@@ -1,0 +1,215 @@
+/* Shared styles for interactive Foodie sub-pages (/restaurants, /cart, /checkout, /tracking, /favourites) */
+
+.app-mini-header nav a {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.16s ease;
+}
+
+.app-mini-header nav a:hover,
+.app-mini-header nav a.active {
+  color: var(--mc-accent, var(--orange));
+}
+
+.app-mini-header nav a.active {
+  font-weight: 700;
+}
+
+.app-mini-header .basket-button {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--cream);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.app-mini-header .basket-button span {
+  background: var(--orange);
+  color: #fff;
+}
+
+.subpage-shell {
+  min-height: 100vh;
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.subpage-wrap {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: clamp(32px, 5vw, 64px) clamp(16px, 5vw, 48px) 96px;
+}
+
+.subpage-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.subpage-head h1 {
+  font: 600 clamp(34px, 5vw, 58px) / 1.02 'Playfair Display', Georgia, serif;
+  letter-spacing: -2px;
+  margin: 0;
+  color: var(--ink);
+}
+
+.subpage-head p:not(.eyebrow) {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.subpage-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 26px;
+}
+
+.subpage-search {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: var(--white);
+  border: 1px solid var(--line);
+}
+
+.subpage-search input {
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.subpage-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.subpage-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  color: var(--ink);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.subpage-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--orange);
+}
+
+.subpage-card-img {
+  position: relative;
+  height: 196px;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.subpage-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.subpage-card-body {
+  padding: 16px;
+  display: grid;
+  gap: 6px;
+}
+
+.subpage-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.subpage-card-top h2 {
+  font-size: 17px;
+  margin: 0;
+}
+
+.subpage-card-body p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.subpage-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+  font: 500 11px 'DM Mono', monospace;
+  color: var(--muted);
+}
+
+.fav-active {
+  background: var(--orange) !important;
+  color: #fff !important;
+}
+
+.floating-bag-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-width: min(440px, calc(100vw - 32px));
+  padding: 14px 20px;
+  border-radius: 14px;
+  background: var(--ink);
+  color: var(--cream);
+  text-decoration: none;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.floating-bag-bar b {
+  font-size: 14px;
+}
+
+.floating-bag-bar span {
+  font: 600 12px 'DM Mono', monospace;
+  color: var(--orange);
+}
+
+@media (max-width: 960px) {
+  .subpage-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .app-mini-header nav {
+    display: none;
+  }
+
+  .subpage-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,91 @@
+/* Midnight Citrus — Design Tokens & Typography
+   Primary brand theme: deep forest green, emerald, burnt orange, saffron gold & warm ivory */
+
+@import url('https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+
+:root {
+  /* Core Midnight Citrus Palette */
+  --mc-deep-forest: #0b2017;
+  --mc-forest: #123224;
+  --mc-emerald: #1f6a47;
+  --mc-emerald-bright: #2ca56d;
+  --mc-burnt-orange: #d9571e;
+  --mc-burnt-orange-bright: #ff6a2b;
+  --mc-saffron: #e6a42b;
+  --mc-saffron-bright: #f8c553;
+  --mc-ivory: #faf5ea;
+  --mc-linen: #f0e7d6;
+  --mc-obsidian: #07110d;
+
+  /* Dynamic Category Atmosphere (updated live by ThemeProvider) */
+  --mc-accent: var(--mc-burnt-orange);
+  --mc-accent-2: var(--mc-saffron);
+  --mc-glow: rgba(217, 87, 30, 0.28);
+  --mc-ambient: radial-gradient(ellipse 56% 52% at 78% 36%, rgba(255, 114, 53, 0.2), transparent 62%),
+    radial-gradient(ellipse 46% 42% at 15% 82%, rgba(230, 164, 43, 0.22), transparent 60%);
+
+  /* Typography */
+  --font-display: 'Clash Display', 'Manrope', system-ui, sans-serif;
+  --font-sans: 'Manrope', 'DM Sans', system-ui, sans-serif;
+  --font-editorial: 'Playfair Display', Georgia, serif;
+  --font-mono: 'DM Mono', ui-monospace, monospace;
+
+  /* Light Mode Semantic Tokens (Warm Ivory + Deep Forest Ink) */
+  --cream: var(--mc-ivory);
+  --paper: var(--mc-linen);
+  --white: #fffdf8;
+  --ink: #0f2119;
+  --muted: #3f5248;
+  --line: #ddd2be;
+  --olive: var(--mc-forest);
+  --moss: var(--mc-emerald);
+  --orange: var(--mc-accent);
+  --peach: #f7e3d4;
+  --shadow: 0 20px 50px rgba(11, 32, 23, 0.1);
+  --glass-bg: rgba(250, 245, 234, 0.78);
+  --glass-border: rgba(18, 50, 36, 0.14);
+}
+
+:root[data-theme=dark] {
+  /* Dark Mode Semantic Tokens (Deep Forest Obsidian + Saffron/Citrus Glow) */
+  --cream: #07110d;
+  --paper: #0d1d16;
+  --white: #11261d;
+  --ink: #faf5ea;
+  --muted: #bfd0c6;
+  --line: #213e30;
+  --olive: var(--mc-emerald-bright);
+  --moss: var(--mc-emerald);
+  --orange: var(--mc-accent);
+  --peach: #2e1d15;
+  --shadow: 0 26px 68px rgba(0, 0, 0, 0.56);
+  --glass-bg: rgba(11, 29, 21, 0.74);
+  --glass-border: rgba(248, 197, 83, 0.22);
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--cream);
+  color: var(--ink);
+  transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.35s ease;
+}
+
+/* Smooth theme-transition overlay */
+.theme-transition-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 42%, var(--mc-glow), transparent 68%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    transition: none;
+  }
+  .theme-transition-veil {
+    display: none;
+  }
+}

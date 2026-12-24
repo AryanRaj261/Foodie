@@ -1,0 +1,1 @@
+import {RiderPanel} from "./RiderPanel";export function PerformanceChart(){return <RiderPanel title="Performance" action="7 days"><div className="chart">{[44,65,52,82,72,91,78].map((h,i)=><i key={i} style={{height:`${h}%`}}/>)}</div></RiderPanel>}

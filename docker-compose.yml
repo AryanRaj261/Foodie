@@ -1,0 +1,29 @@
+services:
+  web:
+    image: node:24-alpine
+    working_dir: /workspace
+    volumes: [".:/workspace"]
+    ports: ["3000:3000"]
+    environment:
+      FOODIE_API_URL: http://api:4000/api/v1/orders
+    command: sh -c "npm install && npm run dev"
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment: { POSTGRES_USER: foodie, POSTGRES_PASSWORD: foodie, POSTGRES_DB: foodie }
+    ports: ["5432:5432"]
+    volumes: ["foodie-postgres:/var/lib/postgresql/data"]
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+  api:
+    build: ./services/api
+    environment:
+      PORT: 4000
+      DATABASE_URL: postgresql://foodie:foodie@postgres:5432/foodie
+      REDIS_URL: redis://redis:6379
+    depends_on: [postgres, redis]
+    ports: ["4000:4000"]
+  ai:
+    build: ./services/ai
+    ports: ["8000:8000"]
+volumes: { foodie-postgres: {} }

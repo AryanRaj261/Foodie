@@ -1,0 +1,2 @@
+"use client"; import {useState} from "react"; import {DashboardPanel} from "./DashboardPanel";
+export function RestaurantAvailability(){const [open,setOpen]=useState(true);return <DashboardPanel title="Restaurant availability"><div className="toggle"><span><b>{open?"Accepting orders":"Orders paused"}</b><br/><small>{open?"Closes at 11:30 PM":"Customers see you as unavailable"}</small></span><button aria-label="Toggle restaurant availability" onClick={()=>setOpen(!open)} className="switch" style={{background:open?undefined:"#707870"}}/></div></DashboardPanel>}

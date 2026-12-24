@@ -1,0 +1,13 @@
+{
+  "name": "foodie-platform",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": ["apps/*", "services/*"],
+  "scripts": {
+    "dev": "npm --workspace @foodie/web run dev",
+    "build": "npm --workspace @foodie/web run build && npm --workspace @foodie/admin run build && npm --workspace @foodie/restaurant run build && npm --workspace @foodie/delivery run build && npm --workspace @foodie/api run build",
+    "start": "npm --workspace @foodie/web run start",
+    "lint": "npm --workspace @foodie/web run lint",
+    "test": "npm --workspace @foodie/web run test && npm --workspace @foodie/api run test"
+  }
+}

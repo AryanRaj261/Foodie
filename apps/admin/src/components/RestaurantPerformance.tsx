@@ -1,0 +1,2 @@
+import { DashboardPanel } from "./DashboardPanel";
+export function RestaurantPerformance() { return <DashboardPanel title="Restaurant performance" action="All kitchens"><ul className="rank-list">{[["Mitti & Co.", "₹48,240"], ["Luna Pizzeria", "₹42,180"], ["Nori House", "₹37,925"]].map(([name,value],index)=><li key={name}><i>0{index+1}</i><b>{name}</b><span>{value}</span></li>)}</ul></DashboardPanel>; }

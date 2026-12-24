@@ -1,0 +1,14 @@
+generator client { provider = "prisma-client-js" }
+datasource db { provider = "postgresql"; url = env("DATABASE_URL") }
+
+enum Role { CUSTOMER RESTAURANT_OWNER DELIVERY_PARTNER ADMIN SUPER_ADMIN SUPPORT }
+enum OrderStatus { CREATED PAYMENT_PENDING PAYMENT_CONFIRMED RESTAURANT_ACCEPTED PREPARING READY_FOR_PICKUP DRIVER_ASSIGNED PICKED_UP OUT_FOR_DELIVERY DELIVERED PAYMENT_FAILED RESTAURANT_REJECTED CANCELLED REFUND_PENDING REFUNDED }
+model User { id String @id @default(cuid()) email String @unique phone String? @unique passwordHash String? role Role @default(CUSTOMER) createdAt DateTime @default(now()) addresses Address[] orders Order[] sessions Session[] }
+model Session { id String @id @default(cuid()) userId String user User @relation(fields:[userId],references:[id],onDelete:Cascade) refreshTokenHash String expiresAt DateTime createdAt DateTime @default(now()) }
+model Address { id String @id @default(cuid()) userId String user User @relation(fields:[userId],references:[id],onDelete:Cascade) label String line1 String city String latitude Decimal? @db.Decimal(9,6) longitude Decimal? @db.Decimal(9,6) }
+model Restaurant { id String @id @default(cuid()) name String slug String @unique description String? active Boolean @default(true) menuItems MenuItem[] orders Order[] createdAt DateTime @default(now()) }
+model MenuItem { id String @id @default(cuid()) restaurantId String restaurant Restaurant @relation(fields:[restaurantId],references:[id],onDelete:Cascade) name String description String? priceMinor Int available Boolean @default(true) vegetarian Boolean @default(true) inventory Int @default(0) @@index([restaurantId,available]) }
+model Order { id String @id @default(cuid()) userId String user User @relation(fields:[userId],references:[id]) restaurantId String restaurant Restaurant @relation(fields:[restaurantId],references:[id]) status OrderStatus @default(CREATED) subtotalMinor Int totalMinor Int idempotencyKey String @unique createdAt DateTime @default(now()) items OrderItem[] history OrderStatusHistory[] payment Payment? @@index([userId,createdAt]) @@index([restaurantId,status]) }
+model OrderItem { id String @id @default(cuid()) orderId String order Order @relation(fields:[orderId],references:[id],onDelete:Cascade) menuItemId String name String unitPriceMinor Int quantity Int }
+model OrderStatusHistory { id String @id @default(cuid()) orderId String order Order @relation(fields:[orderId],references:[id],onDelete:Cascade) status OrderStatus changedAt DateTime @default(now()) actorId String? }
+model Payment { id String @id @default(cuid()) orderId String @unique order Order @relation(fields:[orderId],references:[id]) provider String providerReference String? @unique status String amountMinor Int createdAt DateTime @default(now()) }

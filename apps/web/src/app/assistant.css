@@ -1,0 +1,475 @@
+/* Enhanced Foodie AI Concierge Chatbot Styles */
+
+.support-fab {
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #1f1813, #3a291f) !important;
+  color: #faf4ea !important;
+  border: 1px solid rgba(217, 145, 38, 0.45);
+  box-shadow: 0 16px 38px rgba(31, 24, 19, 0.32);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.support-fab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 44px rgba(31, 24, 19, 0.4);
+}
+
+:root[data-theme=dark] .support-fab {
+  background: linear-gradient(135deg, #e09f3e, #c87b22) !important;
+  color: #14100c !important;
+  border-color: transparent;
+}
+
+:root[data-theme=dark] .support-fab span {
+  color: #14100c;
+}
+
+.ai-concierge {
+  width: min(430px, 100%);
+  height: min(670px, calc(100dvh - 36px));
+  border-radius: 20px;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  box-shadow: 0 32px 88px rgba(17, 15, 13, 0.42);
+}
+
+.ai-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: linear-gradient(125deg, #1f1813, #342419);
+  color: #faf4ea;
+  border-bottom: 1px solid rgba(224, 159, 62, 0.22);
+}
+
+.ai-header-id {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.ai-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #e09f3e, #c84b24);
+  color: #fffdf8;
+  font-size: 16px;
+}
+
+.ai-header b {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  color: #fffdf8;
+}
+
+.ai-online-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #6ee7a0;
+  box-shadow: 0 0 0 3px rgba(110, 231, 160, 0.22);
+}
+
+.ai-header small {
+  display: block;
+  font-size: 10px;
+  color: #d7c7b5;
+  margin-top: 1px;
+}
+
+.ai-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ai-header-actions button {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: #f5efe4;
+  font-size: 20px;
+  line-height: 1;
+  transition: background 0.16s ease;
+}
+
+.ai-header-actions .ai-clear-btn {
+  font-size: 16px;
+}
+
+.ai-header-actions button:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.ai-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ai-msg {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-width: 92%;
+}
+
+.ai-msg.user {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.ai-msg.bot {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+
+.ai-bubble {
+  margin: 0;
+  padding: 10px 13px;
+  border-radius: 14px;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.ai-msg.bot .ai-bubble {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-bottom-left-radius: 4px;
+}
+
+.ai-msg.user .ai-bubble {
+  background: var(--orange);
+  color: #fffdf8;
+  border-bottom-right-radius: 4px;
+}
+
+:root[data-theme=dark] .ai-msg.user .ai-bubble {
+  background: #e09f3e;
+  color: #14100c;
+  font-weight: 600;
+}
+
+.ai-time {
+  font: 500 9px 'DM Mono', monospace;
+  color: var(--muted);
+  padding-inline: 2px;
+}
+
+/* Inline dish suggestion cards */
+.ai-dish-list {
+  display: grid;
+  gap: 7px;
+  width: 100%;
+  min-width: min(300px, 78vw);
+}
+
+.ai-dish-card {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  transition: border-color 0.16s ease;
+}
+
+.ai-dish-card:hover {
+  border-color: var(--orange);
+}
+
+.ai-dish-card img {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.ai-dish-info {
+  min-width: 0;
+}
+
+.ai-dish-info small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 9.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.veg-dot,
+.nonveg-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.veg-dot {
+  background: #2f7d4a;
+}
+
+.nonveg-dot {
+  background: #b83a2d;
+}
+
+.ai-dish-info b {
+  display: block;
+  font-size: 12px;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 1px;
+}
+
+.ai-dish-info span {
+  display: block;
+  font: 500 10px 'DM Mono', monospace;
+  color: var(--orange);
+  margin-top: 2px;
+}
+
+.ai-dish-card button {
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--cream);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ai-dish-card button:disabled {
+  background: var(--paper);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+/* Inline coupon cards */
+.ai-coupon-list {
+  display: grid;
+  gap: 7px;
+  width: 100%;
+  min-width: min(280px, 76vw);
+}
+
+.ai-coupon-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--white);
+  border: 1px dashed var(--orange);
+}
+
+.ai-coupon-code {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--peach);
+  color: var(--orange);
+  font: 700 10px 'DM Mono', monospace;
+  margin-right: 6px;
+}
+
+.ai-coupon-card b {
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.ai-coupon-card small {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.ai-coupon-card button {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--orange);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+:root[data-theme=dark] .ai-coupon-card button {
+  color: #14100c;
+}
+
+/* Action buttons */
+.ai-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ai-action-row button {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--orange);
+  color: var(--orange);
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--white);
+}
+
+/* Typing dots indicator */
+.ai-typing {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+
+.ai-typing i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--orange);
+  animation: ai-bounce 1.2s ease-in-out infinite;
+}
+
+.ai-typing i:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.ai-typing i:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+@keyframes ai-bounce {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+/* Follow-up chips */
+.ai-followups {
+  padding: 0 13px 10px;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+}
+
+.ai-followups button {
+  white-space: nowrap;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 6px 11px;
+  font-size: 11px;
+  font-weight: 600;
+  transition: border-color 0.16s ease, color 0.16s ease;
+}
+
+.ai-followups button:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+/* Composer */
+.ai-composer {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.ai-composer input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+  font-size: 12.5px;
+  outline: none;
+}
+
+.ai-composer input:focus {
+  border-color: var(--orange);
+}
+
+.ai-composer button[type="submit"] {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--orange);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+:root[data-theme=dark] .ai-composer button[type="submit"] {
+  color: #14100c;
+}
+
+.ai-composer .ai-mic-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+  font-size: 16px;
+}
+
+.ai-composer .ai-mic-btn.listening {
+  border-color: #b83a2d;
+  color: #b83a2d;
+  background: rgba(184, 58, 45, 0.12);
+}
+
+@media (max-width: 640px) {
+  .ai-concierge {
+    width: 100%;
+    height: min(88dvh, 700px);
+    border-radius: 20px 20px 0 0;
+  }
+
+  .ai-composer input {
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-typing i {
+    animation: none;
+  }
+}

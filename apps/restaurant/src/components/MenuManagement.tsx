@@ -1,0 +1,2 @@
+import {DashboardPanel} from "./DashboardPanel";
+export function MenuManagement(){return <DashboardPanel title="Menu management" action="Manage menu"><table className="table"><thead><tr><th>Category</th><th>Live</th><th>Items</th></tr></thead><tbody>{[["Signatures","Yes","12"],["Burgers","Yes","9"],["Beverages","Paused","14"]].map(row=><tr key={row[0]}>{row.map(cell=><td key={cell}>{cell}</td>)}</tr>)}</tbody></table></DashboardPanel>}

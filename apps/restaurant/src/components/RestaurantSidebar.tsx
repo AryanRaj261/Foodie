@@ -1,0 +1,2 @@
+const items=["Overview","Orders","Kitchen","Menu","Inventory","Offers","Payouts","Settings"];
+export function RestaurantSidebar({active,onSelect}:{active:string;onSelect:(value:string)=>void}){return <aside className="sidebar"><div className="brand">FOODIE <span>STUDIO</span></div><nav>{items.map(item=><button className={active===item?"active":""} onClick={()=>onSelect(item)} key={item}>{item}</button>)}</nav><footer>Restaurant workspace<br/>Operations demo · v0.1</footer></aside>}

@@ -1,0 +1,1160 @@
+/* Foodie — Warm Editorial Cream Homepage Design
+   Bright ivory, rich espresso ink, burnt saffron & appetizing framed photography */
+
+.home-shell {
+  --ed-bg: #fcf9f2;
+  --ed-linen: #f4eee2;
+  --ed-card: #ffffff;
+  --ed-ink: #1f1813;
+  --ed-muted: #615246;
+  --ed-line: #e4dace;
+  --ed-saffron: #c84b24;
+  --ed-saffron-soft: #f7e4da;
+  --ed-turmeric: #d99126;
+  --ed-sage: #2d533c;
+  --ed-sage-soft: #e6efe8;
+  background: var(--ed-bg);
+  color: var(--ed-ink);
+}
+
+:root[data-theme=dark] .home-shell {
+  --ed-bg: #110f0d;
+  --ed-linen: #1c1714;
+  --ed-card: #221c17;
+  --ed-ink: #f5efe4;
+  --ed-muted: #c2b3a1;
+  --ed-line: #382e25;
+  --ed-saffron: #e09f3e;
+  --ed-saffron-soft: #3b2718;
+  --ed-turmeric: #f0b85c;
+  --ed-sage: #92bfa0;
+  --ed-sage-soft: #1f2d23;
+  --ed-ember: #b83a2d;
+  --ed-shadow: 0 22px 54px rgba(0, 0, 0, 0.44);
+}
+
+/* Sync global tokens so modals, cart, discovery & sub-pages share the exact bistro vibe */
+:root {
+  --cream: #fcf9f2;
+  --paper: #f4eee2;
+  --ink: #1f1813;
+  --olive: #2d533c;
+  --moss: #5c7d66;
+  --orange: #c84b24;
+  --peach: #f7e4da;
+  --line: #e4dace;
+  --muted: #615246;
+  --white: #ffffff;
+  --shadow: 0 18px 46px rgba(31, 24, 19, 0.08);
+}
+
+:root[data-theme=dark] {
+  --cream: #110f0d;
+  --paper: #1c1714;
+  --ink: #f5efe4;
+  --olive: #e09f3e;
+  --moss: #a87b35;
+  --orange: #e09f3e;
+  --peach: #3b2718;
+  --line: #382e25;
+  --muted: #c2b3a1;
+  --white: #221c17;
+  --shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
+}
+
+/* Subtle tactile printed-menu paper grain overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  pointer-events: none;
+  opacity: 0.026;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* Crisp kitchen-ticket tabular numerals for prices, ETAs & ratings */
+.restaurant-meta,
+.rating,
+.dish-card b,
+.menu-item b,
+.bill b,
+.bill-total b,
+.summary-item b,
+.dashboard-meta b,
+.pro-stats-strip b,
+.hero-glass-card b,
+.editorial-card b {
+  font-variant-numeric: tabular-nums;
+}
+
+.dish-card b,
+.menu-item b,
+.dashboard-meta b,
+.restaurant-meta {
+  font-family: 'DM Mono', monospace;
+  letter-spacing: -0.02em;
+}
+
+/* Candlelit fine-dining dark-mode hero & section accents */
+:root[data-theme=dark] .editorial-hero {
+  background:
+    radial-gradient(ellipse 52% 52% at 78% 36%, rgba(224, 159, 62, 0.2), transparent 64%),
+    radial-gradient(ellipse 42% 40% at 14% 78%, rgba(184, 58, 45, 0.16), transparent 64%),
+    linear-gradient(180deg, #110f0d 0%, #17120f 100%);
+}
+
+:root[data-theme=dark] .editorial-frame {
+  border-color: #2e251e;
+  box-shadow: 0 36px 84px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(224, 159, 62, 0.28);
+}
+
+:root[data-theme=dark] .editorial-3d-tint {
+  opacity: 0.62;
+}
+
+:root[data-theme=dark] .editorial-card {
+  background: rgba(28, 23, 20, 0.9);
+  border-color: rgba(224, 159, 62, 0.26);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
+}
+
+:root[data-theme=dark] .ed-star {
+  background: rgba(224, 159, 62, 0.18);
+  color: #f0b85c;
+}
+
+:root[data-theme=dark] .home-shell .mood {
+  background:
+    radial-gradient(ellipse 55% 60% at 85% 30%, rgba(224, 159, 62, 0.18), transparent 60%),
+    linear-gradient(125deg, #2b130e 0%, #4d1b14 54%, #1a120e 100%);
+  border-top: 1px solid rgba(224, 159, 62, 0.2);
+  border-bottom: 1px solid rgba(224, 159, 62, 0.2);
+}
+
+:root[data-theme=dark] .home-shell .mood .ink-button {
+  background: #e09f3e;
+  color: #110f0d;
+}
+
+:root[data-theme=dark] .home-shell .purchase-strip {
+  background: linear-gradient(120deg, #1b1511, #261c15) !important;
+  border-top: 1px solid rgba(224, 159, 62, 0.16);
+  border-bottom: 1px solid rgba(224, 159, 62, 0.16);
+}
+
+:root[data-theme=dark] .home-shell .contact-section {
+  background: linear-gradient(120deg, #261812, #432217) !important;
+  border-top: 1px solid rgba(224, 159, 62, 0.22);
+}
+
+:root[data-theme=dark] .home-shell .trust.burger-trust {
+  background: #1a1410;
+  color: #e09f3e;
+  border-top: 1px solid rgba(224, 159, 62, 0.2);
+  border-bottom: 1px solid rgba(224, 159, 62, 0.2);
+}
+
+:root[data-theme=dark] .home-shell .category-rail button.active {
+  background: linear-gradient(135deg, #e09f3e, #c87b22);
+  border-color: transparent;
+  color: #110f0d;
+}
+
+:root[data-theme=dark] .home-shell .category-rail button.active small,
+:root[data-theme=dark] .home-shell .category-rail button.active i {
+  color: #2b1d0b;
+}
+
+:root[data-theme=dark] .home-shell .restaurant-card:hover,
+:root[data-theme=dark] .home-shell .dish-card:hover,
+:root[data-theme=dark] .home-shell .portal-directory a:hover {
+  border-color: rgba(224, 159, 62, 0.55) !important;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.52), 0 0 20px rgba(224, 159, 62, 0.1);
+}
+
+/* ── Topbar (clean ivory magazine masthead) ───────────────────────────── */
+.home-shell > .topbar {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 76px;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid var(--ed-line);
+  background: color-mix(in srgb, var(--ed-bg), transparent 8%);
+  color: var(--ed-ink);
+  backdrop-filter: blur(18px);
+  box-shadow: none;
+  padding-inline: clamp(20px, 6vw, 96px);
+}
+
+.home-shell > .topbar .brand-mark {
+  background: var(--ed-saffron);
+  color: #fffdf9;
+  border-radius: 9px 9px 9px 2px;
+}
+
+.home-shell > .topbar .location,
+.home-shell > .topbar .location small {
+  color: var(--ed-ink);
+}
+
+.home-shell > .topbar .location small {
+  color: var(--ed-muted);
+}
+
+.home-shell > .topbar nav button {
+  color: var(--ed-ink);
+  font-weight: 600;
+  transition: color 0.18s ease;
+}
+
+.home-shell > .topbar nav button:hover {
+  color: var(--ed-saffron);
+}
+
+.home-shell > .topbar .round-button,
+.home-shell > .topbar .login-button,
+.home-shell > .topbar .menu-toggle {
+  border-color: var(--ed-line);
+  color: var(--ed-ink);
+}
+
+.home-shell > .topbar .profile-button {
+  background: var(--ed-ink);
+  color: var(--ed-bg);
+}
+
+.home-shell > .topbar .basket-button {
+  background: var(--ed-ink);
+  border-color: var(--ed-ink);
+  color: var(--ed-bg);
+}
+
+.home-shell > .topbar .basket-button span {
+  background: var(--ed-saffron);
+  color: #fff;
+}
+
+/* ── Editorial Split Hero ─────────────────────────────────────────────── */
+.editorial-hero {
+  --hero-x: 0;
+  --hero-y: 0;
+  position: relative;
+  overflow: hidden;
+  padding: clamp(44px, 6vw, 82px) clamp(20px, 6vw, 96px) clamp(56px, 7vw, 92px);
+  background:
+    radial-gradient(ellipse 46% 48% at 82% 28%, color-mix(in srgb, var(--ed-turmeric), transparent 84%), transparent 68%),
+    radial-gradient(ellipse 42% 40% at 10% 82%, color-mix(in srgb, var(--ed-saffron), transparent 90%), transparent 66%),
+    var(--ed-bg);
+  border-bottom: 1px solid var(--ed-line);
+}
+
+.editorial-hero-inner {
+  max-width: 1360px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+
+.editorial-copy {
+  position: relative;
+  z-index: 2;
+}
+
+.editorial-eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--ed-sage-soft);
+  color: var(--ed-sage);
+  font: 500 11px 'DM Mono', monospace;
+  letter-spacing: 0.4px;
+  margin-bottom: 24px;
+}
+
+.pill-dot-warm {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ed-sage);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ed-sage), transparent 80%);
+}
+
+.editorial-copy h1 {
+  font: 600 clamp(50px, 6.4vw, 94px) / 0.96 'Playfair Display', Georgia, serif;
+  letter-spacing: -0.04em;
+  margin: 0;
+  color: var(--ed-ink);
+}
+
+.editorial-copy h1 em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--ed-saffron);
+}
+
+.editorial-lead {
+  max-width: 470px;
+  font-size: clamp(15px, 1.3vw, 17px);
+  line-height: 1.65;
+  color: var(--ed-muted);
+  margin: 24px 0 30px;
+}
+
+.editorial-search {
+  display: flex;
+  align-items: center;
+  height: 62px;
+  max-width: 560px;
+  padding: 6px;
+  border-radius: 14px;
+  background: var(--ed-card);
+  border: 1px solid var(--ed-line);
+  box-shadow: 0 18px 46px rgba(31, 24, 19, 0.08);
+}
+
+.editorial-search button:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 14px 0 10px;
+  border-right: 1px solid var(--ed-line);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ed-ink);
+  white-space: nowrap;
+}
+
+.editorial-pin {
+  color: var(--ed-saffron);
+  font-size: 18px;
+}
+
+.editorial-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  padding: 0 14px;
+  color: var(--ed-ink);
+  font-size: 14px;
+}
+
+.editorial-search button:last-child {
+  height: 100%;
+  padding: 0 20px;
+  border-radius: 10px;
+  background: var(--ed-ink);
+  color: var(--ed-bg);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.editorial-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.editorial-chips button {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--ed-line);
+  background: var(--ed-card);
+  color: var(--ed-muted);
+  font-size: 12px;
+  font-weight: 600;
+  transition: transform 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.editorial-chips button:hover {
+  transform: translateY(-2px);
+  border-color: var(--ed-saffron);
+  color: var(--ed-saffron);
+}
+
+/* Right-side framed editorial photo + subtle 3D scene overlay */
+.editorial-visual {
+  position: relative;
+  padding: 16px 14px 20px;
+}
+
+.editorial-frame {
+  position: relative;
+  aspect-ratio: 4 / 4.2;
+  max-height: 540px;
+  width: 100%;
+  border-radius: 28px;
+  overflow: hidden;
+  border: 8px solid var(--ed-card);
+  box-shadow: 0 32px 75px rgba(31, 24, 19, 0.16), 0 0 0 1px var(--ed-line);
+  background: #231914;
+  transform: translate3d(calc(var(--hero-x) * -6px), calc(var(--hero-y) * -4px), 0);
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.editorial-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.editorial-3d-tint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.42;
+  mix-blend-mode: screen;
+}
+
+.editorial-3d-tint .scene-canvas {
+  opacity: 1;
+}
+
+.editorial-card {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 15px;
+  border-radius: 14px;
+  background: var(--ed-card);
+  border: 1px solid var(--ed-line);
+  box-shadow: 0 18px 44px rgba(31, 24, 19, 0.14);
+  color: var(--ed-ink);
+}
+
+.editorial-card.card-top {
+  top: 0;
+  right: 0;
+}
+
+.editorial-card.card-bottom {
+  bottom: 0;
+  left: -6px;
+}
+
+.ed-star {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #fdf0d8;
+  color: #c27b14;
+  font-size: 18px;
+}
+
+.ed-badge {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--ed-saffron-soft);
+  color: var(--ed-saffron);
+  font-size: 18px;
+}
+
+.editorial-card b,
+.editorial-card small,
+.editorial-card em {
+  display: block;
+}
+
+.editorial-card b {
+  font-size: 13px;
+}
+
+.editorial-card small {
+  font: 500 9px 'DM Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--ed-saffron);
+}
+
+.editorial-card em {
+  font-style: normal;
+  font-size: 11px;
+  color: var(--ed-muted);
+}
+
+/* ── Unified Warm Editorial Sections ─────────────────────────────────── */
+.home-shell .trust.burger-trust {
+  background: var(--ed-ink);
+  color: #faf4ea;
+  font-weight: 500;
+}
+
+.home-shell .flavor-marquee {
+  background: var(--ed-linen);
+  border-top: 1px solid var(--ed-line);
+  border-bottom: 1px solid var(--ed-line);
+}
+
+.home-shell .flavor-marquee::before {
+  background: linear-gradient(90deg, var(--ed-linen), transparent);
+}
+
+.home-shell .flavor-marquee::after {
+  background: linear-gradient(270deg, var(--ed-linen), transparent);
+}
+
+.home-shell .marquee-track span {
+  color: var(--ed-ink);
+}
+
+.home-shell .marquee-track i {
+  color: var(--ed-saffron);
+  text-shadow: none;
+}
+
+.home-shell .category-showcase {
+  background: var(--ed-bg);
+  color: var(--ed-ink);
+  border-bottom: 1px solid var(--ed-line);
+}
+
+.home-shell .category-showcase h2 {
+  color: var(--ed-ink);
+}
+
+.home-shell .category-rail button {
+  background: var(--ed-card);
+  border: 1px solid var(--ed-line);
+  color: var(--ed-ink);
+  border-radius: 14px;
+  box-shadow: 0 8px 22px rgba(31, 24, 19, 0.04);
+}
+
+.home-shell .category-rail button small {
+  color: var(--ed-muted);
+}
+
+.home-shell .category-rail button.active {
+  background: var(--ed-saffron);
+  border-color: var(--ed-saffron);
+  color: #fff;
+}
+
+.home-shell .category-rail button.active small,
+.home-shell .category-rail button.active i {
+  color: #fde8df;
+}
+
+.home-shell .pro-stats-strip {
+  background: var(--ed-linen);
+  border-top: 0;
+  border-bottom: 1px solid var(--ed-line);
+}
+
+.home-shell .pro-stats-strip article {
+  background: var(--ed-card);
+  border: 1px solid var(--ed-line);
+  box-shadow: 0 8px 24px rgba(31, 24, 19, 0.04);
+}
+
+.home-shell .pro-stats-strip b {
+  color: var(--ed-saffron);
+}
+
+.home-shell .pro-stats-strip span {
+  color: var(--ed-muted);
+}
+
+.home-shell .experience-layers {
+  background: var(--ed-bg) !important;
+  color: var(--ed-ink);
+  border-bottom: 1px solid var(--ed-line);
+}
+
+.home-shell .layers-intro h2,
+.home-shell .experience-layer h3 {
+  color: var(--ed-ink);
+}
+
+.home-shell .layers-intro p:not(.eyebrow),
+.home-shell .experience-layer > div:last-child > span {
+  color: var(--ed-muted);
+}
+
+.home-shell .experience-layer {
+  background: var(--ed-card) !important;
+  border: 1px solid var(--ed-line) !important;
+  box-shadow: 0 12px 30px rgba(31, 24, 19, 0.05);
+}
+
+.home-shell .experience-layer p {
+  color: var(--ed-saffron);
+}
+
+.home-shell .experience-layer button,
+.home-shell .experience-layer a {
+  color: var(--ed-sage);
+}
+
+.home-shell .featured,
+.home-shell .quick {
+  background: var(--ed-bg);
+  color: var(--ed-ink);
+}
+
+.home-shell .section-title h2,
+.home-shell .section h2 {
+  color: var(--ed-ink);
+}
+
+.home-shell .featured .text-link,
+.home-shell .quick .text-link {
+  color: var(--ed-saffron);
+}
+
+.home-shell .restaurant-card {
+  background: var(--ed-card);
+  border: 1px solid var(--ed-line);
+  border-radius: 18px;
+  padding: 10px;
+  color: var(--ed-ink);
+  box-shadow: 0 10px 28px rgba(31, 24, 19, 0.05);
+}
+
+.home-shell .restaurant-image {
+  border-radius: 12px;
+}
+
+.home-shell .restaurant-info p,
+.home-shell .restaurant-meta {
+  color: var(--ed-muted);
+}
+
+.home-shell .restaurant-card .rating {
+  background: var(--ed-sage-soft);
+  color: var(--ed-sage);
+}
+
+.home-shell .mood {
+  background: linear-gradient(125deg, #b8431e 0%, #8e2e14 100%);
+  color: #fff8ee;
+  border: 0;
+}
+
+.home-shell .mood h2,
+.home-shell .mood .eyebrow {
+  color: #fff8ee;
+}
+
+.home-shell .mood .ink-button {
+  background: #fff8ee;
+  color: #1f1813;
+}
+
+.home-shell .dish-card {
+  background: var(--ed-card);
+  border: 1px solid var(--ed-line);
+  border-radius: 16px;
+  color: var(--ed-ink);
+  box-shadow: 0 10px 26px rgba(31, 24, 19, 0.05);
+}
+
+.home-shell .dish-card p,
+.home-shell .dish-card small {
+  color: var(--ed-muted);
+}
+
+.home-shell .dish-card button {
+  color: var(--ed-saffron);
+}
+
+.home-shell .menu-showcase {
+  background: var(--ed-linen) !important;
+  color: var(--ed-ink);
+}
+
+.home-shell .menu-showcase header button {
+  color: var(--ed-saffron);
+}
+
+.home-shell .purchase-strip {
+  background: #1f2b22 !important;
+  color: #faf4ea;
+}
+
+.home-shell .shop-section {
+  background: var(--ed-bg) !important;
+  color: var(--ed-ink);
+}
+
+.home-shell .shop-section .shop-copy p:not(.eyebrow),
+.home-shell .shop-benefits article small {
+  color: var(--ed-muted);
+}
+
+.home-shell .shop-benefits article {
+  background: var(--ed-card);
+  border: 1px solid var(--ed-line);
+  color: var(--ed-ink);
+  border-radius: 16px;
+}
+
+.home-shell .portal-directory {
+  background: var(--ed-linen) !important;
+  color: var(--ed-ink);
+}
+
+.home-shell .portal-directory h2 {
+  color: var(--ed-ink);
+}
+
+.home-shell .portal-directory a {
+  background: var(--ed-card) !important;
+  border: 1px solid var(--ed-line) !important;
+  color: var(--ed-ink);
+  border-radius: 16px;
+  box-shadow: 0 10px 24px rgba(31, 24, 19, 0.05);
+}
+
+.home-shell .portal-directory a p,
+.home-shell .portal-directory a small {
+  color: var(--ed-muted);
+}
+
+.home-shell .portal-directory a span,
+.home-shell .portal-directory a i {
+  color: var(--ed-saffron);
+}
+
+.home-shell .about-section {
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--ed-bg), transparent 2%) 46%, color-mix(in srgb, var(--ed-bg), transparent 36%) 100%),
+    url('/images/hero/cinematic-burger-v1.webp') right / 56% 100% no-repeat !important;
+  color: var(--ed-ink);
+}
+
+.home-shell .about-section p:not(.eyebrow) {
+  color: var(--ed-muted);
+}
+
+.home-shell .about-section aside {
+  background: var(--ed-card);
+  border: 1px solid var(--ed-line);
+  color: var(--ed-ink);
+  border-radius: 18px;
+}
+
+.home-shell .contact-section {
+  background: linear-gradient(120deg, #1f2b22, #2d4435) !important;
+  color: #faf4ea;
+}
+
+.home-shell footer {
+  background: var(--ed-linen) !important;
+  border-top: 1px solid var(--ed-line);
+  color: var(--ed-muted);
+}
+
+.home-shell footer .brand {
+  color: var(--ed-ink);
+}
+
+/* Mobile tab bar matches warm editorial ivory */
+@media (max-width: 640px) {
+  .home-shell .mobile-tabbar {
+    background: color-mix(in srgb, var(--ed-bg), transparent 4%);
+    border-top: 1px solid var(--ed-line);
+    color: var(--ed-ink);
+  }
+
+  .home-shell .mobile-tabbar button {
+    color: var(--ed-muted);
+  }
+
+  .home-shell .mobile-tabbar button.active {
+    color: var(--ed-saffron);
+  }
+}
+
+/* Responsive hero stacking */
+@media (max-width: 1024px) {
+  .editorial-hero-inner {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .editorial-visual {
+    max-width: 540px;
+    margin-inline: auto;
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .editorial-hero {
+    padding: 32px 16px 44px;
+  }
+
+  .editorial-copy h1 {
+    font-size: clamp(42px, 12vw, 58px);
+  }
+
+  .editorial-search {
+    height: auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .editorial-search button:first-child {
+    border-right: 0;
+    border-bottom: 1px solid var(--ed-line);
+    padding: 6px 6px 10px;
+  }
+
+  .editorial-search input {
+    min-height: 40px;
+    padding: 6px;
+  }
+
+  .editorial-search button:last-child {
+    min-height: 44px;
+    width: 100%;
+  }
+
+  .editorial-visual {
+    padding: 8px 0 0;
+  }
+
+  .editorial-frame {
+    aspect-ratio: 4 / 3.4;
+    border-width: 5px;
+    border-radius: 20px;
+  }
+
+  .editorial-card.card-top,
+  .editorial-card.card-bottom {
+    display: none;
+  }
+}
+
+/* ── WCAG AA/AAA Light & Dark Mode Font Color Calibration ─────────────── */
+
+/* Light mode: sharper espresso ink, deeper terracotta & warm cocoa body */
+:root,
+.home-shell {
+  --ed-ink: #18120e;
+  --ed-muted: #4f4238;
+  --ed-saffron: #b53e1b;
+  --ed-sage: #244732;
+  --ink: #18120e;
+  --muted: #4f4238;
+  --orange: #b53e1b;
+  --olive: #244732;
+}
+
+/* Dark mode: luminous warm champagne, crisp sand body & glowing gold accents */
+:root[data-theme=dark],
+:root[data-theme=dark] .home-shell {
+  --ed-ink: #f7f1e6;
+  --ed-muted: #d1c3b1;
+  --ed-saffron: #f0b354;
+  --ed-sage: #9ed1ae;
+  --ink: #f7f1e6;
+  --muted: #d1c3b1;
+  --orange: #f0b354;
+  --olive: #9ed1ae;
+}
+
+/* Crisp form inputs & placeholders in both light and dark modes */
+input,
+textarea,
+select {
+  color: var(--ink);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #6e5f53;
+  opacity: 1;
+}
+
+:root[data-theme=dark] input::placeholder,
+:root[data-theme=dark] textarea::placeholder {
+  color: #a99b8a;
+  opacity: 1;
+}
+
+/* Ensure every primary heading & body block tracks active theme ink */
+.home-shell .menu-showcase header h2,
+.home-shell .shop-section .shop-copy h2,
+.home-shell .portal-directory h2,
+.home-shell .about-section h2,
+.home-shell .section h2,
+.home-shell .category-showcase h2 {
+  color: var(--ed-ink);
+}
+
+.home-shell .eyebrow,
+.eyebrow {
+  color: var(--ed-saffron);
+  font-weight: 600;
+}
+
+.home-shell .experience-layer > div:last-child > span,
+.home-shell .portal-directory a p,
+.home-shell .portal-directory a small,
+.home-shell .shop-section .shop-copy p:not(.eyebrow),
+.home-shell .shop-benefits article small,
+.home-shell .about-section p:not(.eyebrow),
+.home-shell .restaurant-info p,
+.home-shell .restaurant-meta,
+.home-shell .dish-card p,
+.home-shell .dish-card small {
+  color: var(--ed-muted);
+}
+
+/* Dark-mode specific legibility polish on special surfaces */
+:root[data-theme=dark] .home-shell .editorial-copy h1 em {
+  color: #f4be66;
+}
+
+:root[data-theme=dark] .home-shell .editorial-eyebrow-pill {
+  background: rgba(158, 209, 174, 0.14);
+  color: #b5e0c2;
+  border: 1px solid rgba(158, 209, 174, 0.28);
+}
+
+:root[data-theme=dark] .home-shell .editorial-search button:last-child {
+  background: #f0b354;
+  color: #14100c;
+}
+
+:root[data-theme=dark] .home-shell .editorial-search button:first-child {
+  color: #f7f1e6;
+}
+
+:root[data-theme=dark] .home-shell .experience-layer button,
+:root[data-theme=dark] .home-shell .experience-layer a {
+  color: #f0b354;
+}
+
+:root[data-theme=dark] .home-shell .experience-layer .layer-visual span,
+:root[data-theme=dark] .home-shell .experience-layer .layer-visual em {
+  color: #f7f1e6;
+}
+
+:root[data-theme=dark] .home-shell .layer-index {
+  color: rgba(240, 179, 84, 0.42);
+}
+
+:root[data-theme=dark] .home-shell .restaurant-card .rating {
+  background: rgba(240, 179, 84, 0.18);
+  color: #f4c472;
+  border-color: rgba(240, 179, 84, 0.4);
+}
+
+:root[data-theme=dark] .home-shell .featured .text-link,
+:root[data-theme=dark] .home-shell .quick .text-link,
+:root[data-theme=dark] .home-shell .dish-card button,
+:root[data-theme=dark] .home-shell .menu-showcase header button {
+  color: #f0b354;
+}
+
+:root[data-theme=dark] .home-shell .mood .eyebrow,
+:root[data-theme=dark] .home-shell .mood h2 {
+  color: #fff6e8;
+}
+
+:root[data-theme=dark] .home-shell .mood > div > p:not(.eyebrow),
+:root[data-theme=dark] .home-shell .mood-cards small {
+  color: #f0dec6;
+}
+
+:root[data-theme=dark] .home-shell .purchase-strip li span {
+  color: #ded2c2;
+}
+
+:root[data-theme=dark] .home-shell .purchase-strip .eyebrow,
+:root[data-theme=dark] .home-shell .purchase-strip h2 em,
+:root[data-theme=dark] .home-shell .purchase-strip li i,
+:root[data-theme=dark] .home-shell .purchase-strip li button {
+  color: #f4be66;
+}
+
+:root[data-theme=dark] .home-shell .contact-section .eyebrow,
+:root[data-theme=dark] .home-shell .contact-section h2,
+:root[data-theme=dark] .home-shell .contact-section a {
+  color: #fff7eb;
+}
+
+:root[data-theme=dark] .home-shell .contact-section p:not(.eyebrow),
+:root[data-theme=dark] .home-shell .contact-section small {
+  color: #eedcc8;
+}
+
+:root[data-theme=dark] .home-shell .contact-primary {
+  background: #f0b354;
+  color: #14100c;
+  font-weight: 700;
+}
+
+:root[data-theme=dark] .home-shell .about-section aside p,
+:root[data-theme=dark] .home-shell .about-section aside small {
+  color: #f0e6d6;
+}
+
+:root[data-theme=dark] .home-shell .portal-directory a > b {
+  color: #f7f1e6;
+}
+
+:root[data-theme=dark] .home-shell footer p,
+:root[data-theme=dark] .home-shell footer span:last-child {
+  color: #c7b8a6;
+}
+
+:root[data-theme=dark] .home-shell .topbar .location small {
+  color: #cbbca9;
+}
+
+:root[data-theme=dark] .home-shell .topbar nav button:hover {
+  color: #f4be66;
+}
+
+:root[data-theme=dark] .home-shell .topbar .basket-button {
+  background: #f0b354;
+  border-color: #f0b354;
+  color: #14100c;
+}
+
+:root[data-theme=dark] .home-shell .topbar .basket-button span {
+  background: #14100c;
+  color: #f4be66;
+}
+
+/* Light-mode crisp button contrast on dark accent bands (Mood, Purchase, Contact) */
+.home-shell .purchase-strip li span {
+  color: #e4eadf;
+}
+
+.home-shell .purchase-strip li button,
+.home-shell .purchase-strip li i,
+.home-shell .purchase-strip h2 em,
+.home-shell .purchase-strip .eyebrow {
+  color: #f4c66a;
+}
+
+.home-shell .contact-section .eyebrow,
+.home-shell .contact-section h2,
+.home-shell .contact-section a {
+  color: #fff8ee;
+}
+
+.home-shell .contact-section p:not(.eyebrow),
+.home-shell .contact-section small {
+  color: #e8e1d4;
+}
+
+.home-shell .contact-primary {
+  background: #fff8ee;
+  color: #18120e;
+  font-weight: 700;
+}
+
+.home-shell .mood > div > p:not(.eyebrow),
+.home-shell .mood-cards small {
+  color: #fceadd;
+}
+
+.home-shell .editorial-chips button {
+  color: #4a3d33;
+}
+
+:root[data-theme=dark] .home-shell .editorial-chips button {
+  color: #e7dbcb;
+}
+
+:root[data-theme=dark] .home-shell .editorial-chips button:hover {
+  color: #f4be66;
+  border-color: #f0b354;
+}
+
+/* Modal & Discover text legibility in both themes */
+.discovery-content,
+.location-modal,
+.auth-modal,
+.support-chat,
+.cart,
+.mobile-drawer {
+  color: var(--ink);
+}
+
+:root[data-theme=dark] .dashboard-food-info b,
+:root[data-theme=dark] .quick-kitchens b,
+:root[data-theme=dark] .nearby-heading h1,
+:root[data-theme=dark] .popular-bar h2,
+:root[data-theme=dark] .delivery-place b {
+  color: #f7f1e6;
+}
+
+:root[data-theme=dark] .category-tabs > button b {
+  color: #f0b354;
+}
+
+:root[data-theme=dark] .dashboard-meta button {
+  background: #2b231c;
+  color: #f4be66;
+  border-color: #6b4e27;
+}
+
+:root[data-theme=dark] .ai-recommendations {
+  background: linear-gradient(110deg, #212a21, #1a211b) !important;
+  border-color: #3d4f3f !important;
+}
+
+:root[data-theme=dark] .ai-recommendations b,
+:root[data-theme=dark] .ai-recommendations section b {
+  color: #f7f1e6;
+}
+
+:root[data-theme=dark] .ai-recommendations section span,
+:root[data-theme=dark] .ai-recommendations small {
+  color: #c9d4c7;
+}
+
+:root[data-theme=dark] .ai-recommendations p,
+:root[data-theme=dark] .ai-recommendations em {
+  color: #9ed1ae !important;
+}
+
+:root[data-theme=dark] .citations a {
+  background: #263327;
+  color: #b7e2c3;
+}
+
+:root[data-theme=dark] .chat-suggestions button {
+  color: #e7dbcb;
+  border-color: #463a30;
+}
+
+:root[data-theme=dark] .support-chat header {
+  background: #1d1713;
+  color: #f7f1e6;
+}
+
+:root[data-theme=dark] .support-chat header small {
+  color: #cfc0ad;
+}

@@ -1,0 +1,2 @@
+import {DashboardPanel} from "./DashboardPanel";
+export function SettlementHistory(){return <DashboardPanel title="Settlement history" action="View all"><table className="table"><thead><tr><th>Date</th><th>Amount</th><th>Status</th></tr></thead><tbody>{[["Dec 18","₹32,480","Paid"],["Dec 11","₹29,314","Paid"],["Dec 04","₹31,105","Paid"]].map(row=><tr key={row[0]}>{row.map(cell=><td key={cell}>{cell}</td>)}</tr>)}</tbody></table></DashboardPanel>}

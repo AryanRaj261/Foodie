@@ -1,0 +1,1 @@
+import {RiderPanel} from "./RiderPanel";export function PickupDetails(){return <RiderPanel title="Pickup details" action="Navigate"><ul className="rows"><li><b>Sunrise Kitchen</b><span>1.1 km</span></li><li><b>Order #FD-84192</b><span>2 items</span></li><li><b>Counter B · Ask for Mia</b><span className="success">Ready</span></li></ul></RiderPanel>}

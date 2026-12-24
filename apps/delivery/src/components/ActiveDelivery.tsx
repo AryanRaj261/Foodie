@@ -1,0 +1,1 @@
+import {RiderPanel} from "./RiderPanel";export function ActiveDelivery(){return <RiderPanel title="Active delivery" action="#FD-84192"><div className="map"/><div className="route">1.1 km pickup → 3.8 km drop · ETA 18 min</div></RiderPanel>}
