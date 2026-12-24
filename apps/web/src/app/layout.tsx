@@ -16,8 +16,22 @@ import { ThemeProvider } from "../providers/theme-provider";
 
 export const metadata: Metadata = {
   title: "Foodie — Midnight Citrus Culinary Marketplace",
-  description: "Immersive restaurant discovery, dynamic food atmospheres, live Bhubaneswar tracking, and AI dining concierge.",
+  description: "Immersive restaurant discovery, dynamic food atmospheres, live location tracking, and AI dining concierge.",
   manifest: "/manifest.json",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+  },
+  openGraph: {
+    title: "Foodie — Midnight Citrus Culinary Marketplace",
+    description: "Immersive restaurant discovery, dynamic food atmospheres, live location tracking, and AI dining concierge.",
+    images: [{ url: "/icons/icon-512.png", width: 512, height: 512, alt: "Foodie logo" }],
+  },
 };
 
 export const viewport: Viewport = {

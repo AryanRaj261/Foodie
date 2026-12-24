@@ -13,6 +13,7 @@ import {
 } from "../../components/sections/OnePageSections";
 import { AuthModal } from "../../components/foodie/AuthModal";
 import { CartDrawer } from "../../components/foodie/CartDrawer";
+import { FoodieLogo } from "../../components/FoodieLogo";
 import { MobileDrawer } from "../../components/foodie/MobileDrawer";
 import { SupportChat } from "../../components/foodie/SupportChat";
 import { ThemeToggle } from "../../components/common/ThemeToggle";
@@ -254,8 +255,7 @@ export default function FoodieOnePage() {
           onClick={() => scrollToSection("home")}
           aria-label="Foodie home"
         >
-          <span className="brand-mark">f</span>
-          <span>foodie</span>
+          <FoodieLogo size="md" />
         </button>
 
         <button
@@ -358,7 +358,7 @@ export default function FoodieOnePage() {
       <footer className="zm-footer">
         <div className="zm-container">
           <div className="zm-footer-top">
-            <span className="zm-footer-wordmark">foodie</span>
+            <FoodieLogo size="lg" tone="light" />
             <Link href="/admin" className="footer-admin-link">Admin console ↗</Link>
           </div>
           <div className="zm-footer-cols">

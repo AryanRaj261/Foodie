@@ -2566,3 +2566,68 @@
     animation: none;
   }
 }
+
+/* ── Foodie Custom Brand Logo & Wordmark ──────────────────────────────── */
+.foodie-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  line-height: 1;
+}
+
+.foodie-logo-mark {
+  display: block;
+  flex-shrink: 0;
+  border-radius: 26%;
+  box-shadow: 0 6px 18px var(--mc-glow);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.brand:hover .foodie-logo-mark {
+  transform: translateY(-1px) scale(1.04);
+  box-shadow: 0 10px 24px var(--mc-glow);
+}
+
+.foodie-logo-wordmark {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.foodie-logo-wordmark i {
+  font-style: normal;
+  color: var(--mc-accent);
+}
+
+.foodie-logo--sm .foodie-logo-wordmark {
+  font-size: 21px;
+}
+
+.foodie-logo--md .foodie-logo-wordmark {
+  font-size: 25px;
+}
+
+.foodie-logo--lg .foodie-logo-wordmark {
+  font-size: 31px;
+}
+
+.foodie-logo--light .foodie-logo-wordmark {
+  color: #faf5ea;
+}
+
+.foodie-logo--light .foodie-logo-wordmark i {
+  color: var(--mc-saffron-bright);
+}
+
+@media (max-width: 640px) {
+  .foodie-logo--md .foodie-logo-wordmark {
+    font-size: 20px;
+  }
+
+  .foodie-logo--md .foodie-logo-mark {
+    width: 28px;
+    height: 28px;
+  }
+}

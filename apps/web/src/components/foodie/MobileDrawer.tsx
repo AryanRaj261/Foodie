@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect } from "react";
 import type { UserLocation } from "../../lib/geo";
+import { FoodieLogo } from "../FoodieLogo";
 
 type NavTarget = "home" | "menu" | "offers" | "favourites" | "tracking" | "tools";
 
@@ -31,10 +32,7 @@ export function MobileDrawer({
     <div className="drawer-layer" role="dialog" aria-modal="true" aria-label="Navigation menu" onMouseDown={onClose}>
       <aside className="mobile-drawer" onMouseDown={(e) => e.stopPropagation()}>
         <div className="mobile-drawer-head">
-          <span className="brand">
-            <span className="brand-mark">f</span>
-            <span>foodie</span>
-          </span>
+          <FoodieLogo size="sm" />
           <button type="button" onClick={onClose} aria-label="Close navigation menu">
             ×
           </button>

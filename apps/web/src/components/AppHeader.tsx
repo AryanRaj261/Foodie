@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { useCartStore } from "../stores/cart.store";
+import { FoodieLogo } from "./FoodieLogo";
 import { ThemeToggle } from "./common/ThemeToggle";
 
 const NAV_LINKS = [
@@ -25,8 +26,7 @@ export function AppHeader() {
   return (
     <header className="topbar app-mini-header">
       <Link href="/" className="brand" aria-label="Foodie home">
-        <span className="brand-mark">f</span>
-        <span>foodie</span>
+        <FoodieLogo size="sm" />
       </Link>
       <nav aria-label="Secondary navigation">
         {NAV_LINKS.map((item) => {
