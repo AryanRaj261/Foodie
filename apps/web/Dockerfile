@@ -2,10 +2,10 @@ FROM node:24-alpine AS base
 WORKDIR /app
 
 FROM base AS deps
-COPY package.json package-lock.json ./
+COPY package.json ./
 COPY apps/api/package.json ./apps/api/package.json
 COPY apps/web/package.json ./apps/web/package.json
-RUN npm ci --workspace=@foodiehub/web --include-workspace-root=false
+RUN npm install --workspace=@foodiehub/web --include-workspace-root=false --no-audit --no-fund
 
 FROM deps AS builder
 ARG NEXT_PUBLIC_API_URL=http://localhost:4000

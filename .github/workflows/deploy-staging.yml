@@ -36,7 +36,7 @@ jobs:
           MONGODB_URI: mongodb://127.0.0.1:27017/foodiehub_test
           USE_MEMORY_DB: "false"
         run: |
-          npm ci
+          rm -f package-lock.json && npm install --no-audit --no-fund
           npm run lint
           npm test
 

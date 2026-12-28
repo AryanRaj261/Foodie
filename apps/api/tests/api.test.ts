@@ -34,7 +34,7 @@ describe("FoodieHub API Integration Suite", () => {
     if (!isInMemory) {
       await mongoose.connection.dropDatabase();
     }
-    await Restaurant.createIndexes();
+    await Promise.all(Object.values(mongoose.models).map((model) => model.createIndexes()));
     await seedDatabaseIfEmpty();
   }, 180_000);
 
