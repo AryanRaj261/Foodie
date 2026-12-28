@@ -1,1 +1,0 @@
-export function AdminHeader({ active }: { active: string }) { return <header className="admin-header"><div><p>FOODIE CONTROL CENTRE</p><h1>{active}</h1></div><div><span className="admin-live">Platform healthy</span><button className="admin-avatar">AR</button></div></header>; }

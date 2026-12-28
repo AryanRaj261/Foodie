@@ -1,2 +1,0 @@
-import {DashboardPanel} from "./DashboardPanel";
-export function KitchenDisplay(){return <DashboardPanel title="Kitchen display" action="Kitchen 01"><div className="kitchen"><div className="ticket"><b>#FD-84189 · Butter paneer bowl</b><span>2× Garlic naan · Due in 08 min</span></div><div className="ticket"><b>#FD-84192 · Smoked chicken burger</b><span>1× Fries · Ready for hand-off</span></div><div className="ticket"><b>#FD-84196 · Garden grain bowl</b><span>Dietary: vegan · Due in 12 min</span></div></div></DashboardPanel>}

@@ -1,0 +1,63 @@
+name: Deploy Production
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      rollback_ref:
+        description: "Optional previous image tag / deployment ID to roll back to"
+        required: false
+        default: ""
+
+jobs:
+  pre-release-gates:
+    name: Pre-Release Quality & Security Gates
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - run: npm audit --omit=dev --audit-level=high
+
+  release-production:
+    name: Deploy Production with Verification & Rollback Guard
+    needs: pre-release-gates
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Deploy production backend
+        if: ${{ secrets.PROD_API_DEPLOY_HOOK != '' }}
+        run: curl -fsSL -X POST "${{ secrets.PROD_API_DEPLOY_HOOK }}"
+
+      - name: Deploy production frontend (Vercel)
+        if: ${{ secrets.VERCEL_TOKEN != '' }}
+        run: npx vercel deploy --prod --cwd apps/web --token="${{ secrets.VERCEL_TOKEN }}"
+
+      - name: Verify production health & metrics endpoints
+        id: verify
+        if: ${{ vars.PROD_API_URL != '' }}
+        run: |
+          for i in 1 2 3 4 5; do
+            if curl -fsSL "${{ vars.PROD_API_URL }}/api/v1/health" | grep -q '"connected":true'; then
+              echo "Production health verified"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "Production health check failed!"
+          exit 1
+
+      - name: Trigger automated rollback if verification fails
+        if: failure() && secrets.PROD_ROLLBACK_HOOK != ''
+        run: |
+          echo "Verification failed — triggering automated rollback"
+          curl -fsSL -X POST "${{ secrets.PROD_ROLLBACK_HOOK }}"

@@ -1,1 +1,0 @@
-import {RiderPanel} from "./RiderPanel";export function IncomingDeliveryRequest(){return <RiderPanel title="Incoming request" action="14 sec"><div className="detail"><b>Sunrise Kitchen<br/><span>1.1 km to pickup</span></b><b>₹74</b></div><div className="detail"><span>Drop: Green Park · 3.8 km</span><b className="success">Accept</b></div></RiderPanel>}

@@ -1,13 +1,26 @@
 {
-  "name": "foodie-platform",
+  "name": "foodiehub-monorepo",
   "private": true,
-  "version": "0.1.0",
-  "workspaces": ["apps/*", "services/*"],
+  "version": "1.0.0",
+  "description": "FoodieHub — Full-Stack Food Ordering & Delivery Platform",
+  "workspaces": [
+    "apps/*"
+  ],
   "scripts": {
-    "dev": "npm --workspace @foodie/web run dev",
-    "build": "npm --workspace @foodie/web run build && npm --workspace @foodie/admin run build && npm --workspace @foodie/restaurant run build && npm --workspace @foodie/delivery run build && npm --workspace @foodie/api run build",
-    "start": "npm --workspace @foodie/web run start",
-    "lint": "npm --workspace @foodie/web run lint",
-    "test": "npm --workspace @foodie/web run test && npm --workspace @foodie/api run test"
+    "dev": "concurrently -n api,web -c orange,green \"npm --workspace @foodiehub/api run dev\" \"npm --workspace @foodiehub/web run dev\"",
+    "dev:api": "npm --workspace @foodiehub/api run dev",
+    "dev:web": "npm --workspace @foodiehub/web run dev",
+    "seed": "npm --workspace @foodiehub/api run seed",
+    "build": "npm --workspace @foodiehub/api run build && npm --workspace @foodiehub/web run build",
+    "start:api": "npm --workspace @foodiehub/api run start",
+    "start:web": "npm --workspace @foodiehub/web run start",
+    "lint": "npm --workspace @foodiehub/api run typecheck && npm --workspace @foodiehub/web run lint",
+    "test": "npm --workspace @foodiehub/api run test && npm --workspace @foodiehub/web run test",
+    "test:api": "npm --workspace @foodiehub/api run test",
+    "test:web": "npm --workspace @foodiehub/web run test",
+    "test:e2e": "npm --workspace @foodiehub/web run test:e2e"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
   }
 }

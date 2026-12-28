@@ -1,2 +1,0 @@
-import { DashboardPanel } from "./DashboardPanel";
-export function RestaurantManagementTable() { return <DashboardPanel title="Restaurant management" action="Review all"><table><thead><tr><th>Kitchen</th><th>Documents</th><th>State</th></tr></thead><tbody><tr><td>Mitti & Co.</td><td>Verified</td><td>Active</td></tr><tr><td>Hearth Room</td><td>Pending</td><td>Review</td></tr></tbody></table></DashboardPanel>; }

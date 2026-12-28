@@ -1,13 +1,80 @@
-name: Foodie CI
-on: [push, pull_request]
+name: FoodieHub CI & Security Scan
+
+on:
+  push:
+    branches: [main, foodiehub, staging]
+  pull_request:
+    branches: [main, foodiehub, staging]
+
 jobs:
   verify:
+    name: Typecheck, Lint, Test & Build
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with: { node-version: 24, cache: npm }
-      - run: npm ci
-      - run: npm run lint
-      - run: npm run build
-      - run: npm test
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck API and Web
+        run: |
+          npm --workspace @foodiehub/api run typecheck
+          npm --workspace @foodiehub/web run typecheck
+
+      - name: Lint frontend and API types
+        run: npm run lint
+
+      - name: Run unit, API integration, security, and UI component tests
+        run: npm test
+
+      - name: Build backend and frontend
+        env:
+          NEXT_PUBLIC_API_URL: http://localhost:4000
+          NEXT_PUBLIC_SOCKET_URL: http://localhost:4000
+        run: npm run build
+
+  security-scan:
+    name: Dependency & Container Vulnerability Scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Audit production npm dependencies
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Trivy filesystem & IaC vulnerability scan
+        uses: aquasecurity/trivy-action@0.30.0
+        with:
+          scan-type: fs
+          scan-ref: "."
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+
+      - name: Build API container image for scanning
+        run: docker build -f apps/api/Dockerfile -t foodiehub-api:ci .
+
+      - name: Trivy container image vulnerability scan
+        uses: aquasecurity/trivy-action@0.30.0
+        with:
+          image-ref: foodiehub-api:ci
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true

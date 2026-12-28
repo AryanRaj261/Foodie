@@ -1,0 +1,41 @@
+name: Deploy Staging
+
+on:
+  push:
+    branches: [staging]
+  workflow_dispatch:
+
+jobs:
+  deploy-staging:
+    name: Deploy & Verify Staging Environment
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install & test before staging deploy
+        run: |
+          npm ci
+          npm run lint
+          npm test
+
+      - name: Trigger staging backend deploy webhook
+        if: ${{ secrets.STAGING_API_DEPLOY_HOOK != '' }}
+        run: curl -fsSL -X POST "${{ secrets.STAGING_API_DEPLOY_HOOK }}"
+
+      - name: Trigger staging frontend deploy (Vercel)
+        if: ${{ secrets.VERCEL_TOKEN != '' }}
+        run: npx vercel deploy --cwd apps/web --token="${{ secrets.VERCEL_TOKEN }}"
+
+      - name: Post-deploy staging health & load smoke verification
+        if: ${{ vars.STAGING_API_URL != '' }}
+        run: |
+          curl -fsSL "${{ vars.STAGING_API_URL }}/api/v1/health" | grep '"status":"ok"'
+          TARGET_URL="${{ vars.STAGING_API_URL }}" CONCURRENCY=10 DURATION_SEC=10 node scripts/load-test.mjs

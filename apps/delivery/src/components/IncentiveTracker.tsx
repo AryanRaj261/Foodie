@@ -1,1 +1,0 @@
-import {RiderPanel} from "./RiderPanel";export function IncentiveTracker(){return <RiderPanel title="Weekend boost" action="₹420 bonus"><b style={{fontSize:11}}>12 / 16 deliveries</b><div className="progress"><i style={{width:"75%"}}/></div><span style={{fontSize:10,color:"var(--muted)"}}>Complete 4 more by Sunday to unlock.</span></RiderPanel>}

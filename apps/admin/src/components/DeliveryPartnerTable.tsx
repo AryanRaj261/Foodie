@@ -1,2 +1,0 @@
-import { DashboardPanel } from "./DashboardPanel";
-export function DeliveryPartnerTable() { return <DashboardPanel title="Delivery partners" action="View partners"><table><thead><tr><th>Partner</th><th>Availability</th><th>Rating</th></tr></thead><tbody><tr><td>Rohan Singh</td><td>Online</td><td>4.9</td></tr><tr><td>Alia Khan</td><td>On delivery</td><td>4.8</td></tr></tbody></table></DashboardPanel>; }

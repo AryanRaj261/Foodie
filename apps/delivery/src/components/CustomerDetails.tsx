@@ -1,1 +1,0 @@
-import {RiderPanel} from "./RiderPanel";export function CustomerDetails(){return <RiderPanel title="Customer details"><ul className="rows"><li><b>Riya Sharma</b><span>Call</span></li><li><b>Green Park, Block C</b><span>Unit 702</span></li><li><b>Leave at door</b><span>Note</span></li></ul></RiderPanel>}

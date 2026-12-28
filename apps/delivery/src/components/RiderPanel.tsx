@@ -1,1 +1,0 @@
-import type {ReactNode} from "react"; export function RiderPanel({title,action,children}:{title:string;action?:string;children:ReactNode}){return <section className="rider-panel"><header><h2>{title}</h2>{action&&<button>{action}</button>}</header>{children}</section>}

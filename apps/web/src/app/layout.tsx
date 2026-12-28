@@ -1,57 +1,57 @@
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
+import { Plus_Jakarta_Sans, Fraunces } from "next/font/google";
 import "./globals.css";
-import "./passion-fruit.css";
-import "./responsive.css";
-import "./pro-effects.css";
-import "./home-redesign.css";
-import "./assistant.css";
-import "./subpages.css";
-import "./menu-explorer.css";
-import "./zomato-landing.css";
-import "./theme-tokens.css";
-import "./midnight-citrus.css";
-import { ThemeTransition } from "../components/ThemeTransition";
-import { SmoothScroll } from "../components/animations/SmoothScroll";
-import { ThemeProvider } from "../providers/theme-provider";
+import { AppProvider } from "@/components/providers/AppProvider";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
+import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
+import { CartSheet } from "@/components/cart/CartSheet";
+import { FloatingAmbientBackdrop, PageStage3D } from "@/components/motion/Motion3D";
+
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-plus-jakarta",
+  display: "swap",
+});
+
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-fraunces",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: "Foodie — Midnight Citrus Culinary Marketplace",
-  description: "Immersive restaurant discovery, dynamic food atmospheres, live location tracking, and AI dining concierge.",
-  manifest: "/manifest.json",
-  icons: {
-    icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/icon.svg", type: "image/svg+xml" },
-      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
-      { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
-    ],
-    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
-  },
-  openGraph: {
-    title: "Foodie — Midnight Citrus Culinary Marketplace",
-    description: "Immersive restaurant discovery, dynamic food atmospheres, live location tracking, and AI dining concierge.",
-    images: [{ url: "/icons/icon-512.png", width: 512, height: 512, alt: "Foodie logo" }],
-  },
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"),
+  title: "FoodieHub — Curated Food Ordering & Live Delivery",
+  description:
+    "Order from top-rated neighborhood restaurants with multi-restaurant carts, scheduled delivery, loyalty rewards, GST invoices, and live Socket.IO tracking.",
 };
 
-export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-  viewportFit: "cover",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#faf5ea" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b2017" },
-  ],
-};
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('fh-theme');var d=t==='dark'||(t==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(d)document.documentElement.classList.add('dark');}catch(e){}})();`;
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body>
-        <ThemeProvider>
-          <ThemeTransition />
-          <SmoothScroll>{children}</SmoothScroll>
-        </ThemeProvider>
+    <html lang="en" suppressHydrationWarning className={`${plusJakarta.variable} ${fraunces.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className="min-h-screen flex flex-col bg-[#FAF6EE] text-[#1C1917]">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-[#EA580C] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+        >
+          Skip to main content
+        </a>
+        <AppProvider>
+          <FloatingAmbientBackdrop />
+          <Navbar />
+          <main id="main-content" tabIndex={-1} className="relative flex-1 focus:outline-none">
+            <PageStage3D>{children}</PageStage3D>
+          </main>
+          <Footer />
+          <MobileBottomNav />
+          <CartSheet />
+        </AppProvider>
       </body>
     </html>
   );

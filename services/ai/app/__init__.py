@@ -1,1 +1,0 @@
-"""Foodie AI application boundaries."""

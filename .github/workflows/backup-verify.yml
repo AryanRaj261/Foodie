@@ -1,0 +1,26 @@
+name: Automated Backup & Restore Verification
+
+on:
+  schedule:
+    - cron: "30 2 * * *" # Daily 02:30 UTC
+  workflow_dispatch:
+
+jobs:
+  backup-restore-drill:
+    name: MongoDB Backup & Restore Integrity Drill
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install MongoDB Database Tools
+        run: |
+          curl -fsSL https://fastdl.mongodb.org/tools/db/mongodb-database-tools-ubuntu2204-x86_64-100.10.0.deb -o mongo-tools.deb
+          sudo apt-get update && sudo apt-get install -y ./mongo-tools.deb
+
+      - name: Run backup & restore verification drill
+        if: ${{ secrets.STAGING_MONGODB_URI != '' }}
+        env:
+          MONGODB_URI: ${{ secrets.STAGING_MONGODB_URI }}
+          RESTORE_VERIFY_URI: ${{ secrets.STAGING_RESTORE_VERIFY_URI }}
+        run: bash scripts/backup-and-restore-test.sh

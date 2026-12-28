@@ -1,1 +1,0 @@
-"""Grounded support retrieval boundary."""

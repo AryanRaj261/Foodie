@@ -1,1 +1,0 @@
-import {RiderPanel} from "./RiderPanel";export function DeliveryVerification(){return <RiderPanel title="Delivery verification" action="Verify"><p style={{fontSize:10,color:"var(--muted)"}}>Ask the customer for the 4-digit delivery code.</p><div className="code">{["4","8","2","1"].map((x,i)=><i key={i}>{x}</i>)}</div></RiderPanel>}

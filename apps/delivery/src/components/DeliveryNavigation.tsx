@@ -1,1 +1,0 @@
-import {RiderPanel} from "./RiderPanel";export function DeliveryNavigation(){return <RiderPanel title="Delivery navigation" action="Open maps"><div className="map"/><div className="route">Green Park, Block C · Fastest route 14 min</div></RiderPanel>}

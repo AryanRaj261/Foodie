@@ -1,6 +1,0 @@
-import { Module } from "@nestjs/common";
-import { NotificationsController } from "./notifications.controller";
-import { NotificationsGuard } from "./guards/notifications.guard";
-import { NotificationsRepository } from "./notifications.repository";
-import { NotificationsService } from "./notifications.service";
-@Module({controllers:[NotificationsController],providers:[NotificationsService,NotificationsRepository,NotificationsGuard],exports:[NotificationsService]}) export class NotificationsModule {}

@@ -1,1 +1,0 @@
-import {RiderPanel} from "./RiderPanel";export function DeliverySupport(){return <RiderPanel title="Delivery support" action="Open support"><ul className="rows"><li><b>Safety centre</b><span>24/7</span></li><li><b>Order issue</b><span>Get help</span></li><li><b>Partner helpline</b><span className="success">Available</span></li></ul></RiderPanel>}
