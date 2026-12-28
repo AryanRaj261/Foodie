@@ -15,8 +15,8 @@ export function FoodCard({ food }: { food: FoodItem }) {
   const wishlisted = user?.wishlistFoods.includes(food._id) ?? false;
 
   return (
-    <TiltGlowCard glowTone={food.isVeg ? "emerald" : "orange"} maxTilt={6} lift={-5}>
-      <article className="group relative z-10 flex h-full flex-col overflow-hidden rounded-2xl">
+    <TiltGlowCard glowTone={food.isVeg ? "emerald" : "orange"} maxTilt={8} lift={-7} prism>
+      <article className="group fh-shine-sweep relative z-10 flex h-full flex-col overflow-hidden rounded-2xl">
         <div className="relative h-44 overflow-hidden bg-[#F3EADC]">
           <Link href={`/food/${food._id}`}>
             <img

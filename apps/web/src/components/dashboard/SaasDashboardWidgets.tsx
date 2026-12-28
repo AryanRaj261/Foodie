@@ -78,20 +78,20 @@ export function SaasDashboardLayout<T extends string>({
     .toUpperCase();
 
   return (
-    <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8">
-      <div className="fh-glass rounded-[2rem] p-3 shadow-[0_28px_72px_-24px_rgba(28,25,23,0.18)] sm:p-5">
-        <div className="grid gap-5 lg:grid-cols-12">
+    <div className="mx-auto max-w-[1440px] px-2.5 py-4 sm:px-6 sm:py-6 lg:px-8">
+      <div className="fh-glass rounded-[1.5rem] p-2.5 shadow-[0_28px_72px_-24px_rgba(28,25,23,0.18)] sm:rounded-[2rem] sm:p-5">
+        <div className="grid gap-4 sm:gap-5 lg:grid-cols-12">
           {/* Left Navigation Rail */}
-          <aside className="flex flex-col justify-between rounded-2xl border border-white/75 bg-white/70 p-3.5 backdrop-blur-md lg:col-span-2">
+          <aside className="flex flex-col justify-between rounded-2xl border border-white/75 bg-white/70 p-3 backdrop-blur-md sm:p-3.5 lg:col-span-2">
             <div>
-              <div className="mb-4 px-2">
+              <div className="mb-3 px-2 sm:mb-4">
                 <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#EA580C]">
                   {brandSubtitle}
                 </p>
                 <p className="font-display text-lg font-bold text-[#1C1917]">FoodieHub OS</p>
               </div>
 
-              <nav aria-label="Dashboard sections" className="flex gap-1.5 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0">
+              <nav aria-label="Dashboard sections" className="no-scrollbar flex snap-x gap-1.5 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible lg:pb-0">
                 {navItems.map((item) => {
                   const active = item.id === activeTab;
                   return (
@@ -139,15 +139,15 @@ export function SaasDashboardLayout<T extends string>({
           {/* Center + Right Content Area */}
           <div className={cn("space-y-5", rightRail ? "lg:col-span-10" : "lg:col-span-10")}>
             {/* Top SaaS Header Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/75 bg-white/65 px-5 py-3.5 backdrop-blur-md">
+            <div className="flex flex-col gap-3 rounded-2xl border border-white/75 bg-white/65 px-4 py-3.5 backdrop-blur-md sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-5">
               <div>
-                <h1 className="font-display text-2xl font-bold text-[#1C1917] sm:text-3xl">{title}</h1>
+                <h1 className="font-display text-xl font-bold text-[#1C1917] sm:text-3xl">{title}</h1>
                 <p className="text-xs font-medium text-[#78716C]">{greeting}</p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
                 {onSearchChange && (
-                  <div className="relative w-52 sm:w-64">
+                  <div className="relative w-full sm:w-64">
                     <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#78716C]" />
                     <input
                       value={searchValue ?? ""}
@@ -203,10 +203,10 @@ export function KpiMetricTile({
   icon: React.ElementType;
 }) {
   return (
-    <TiltGlowCard glowTone="orange" maxTilt={6} lift={-4}>
-      <div className="relative z-10 flex items-center justify-between gap-3 p-4">
+    <TiltGlowCard glowTone="orange" maxTilt={8} lift={-6} prism conicGlow>
+      <div className="group fh-shine-sweep relative z-10 flex items-center justify-between gap-3 rounded-2xl p-4">
         <div className="flex items-center gap-3.5">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-b from-[#FF8A2B] to-[#EA580C] text-white shadow-[0_8px_18px_-6px_rgba(234,88,12,0.72)]">
+          <span className="fh-beacon flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-b from-[#FF8A2B] to-[#EA580C] text-white shadow-[0_10px_22px_-6px_rgba(234,88,12,0.8)] transition-transform duration-300 group-hover:scale-110">
             <Icon className="h-5 w-5" />
           </span>
           <div>
@@ -452,33 +452,34 @@ export function TrendingMenusRail({ foods }: { foods: FoodItem[] }) {
       </div>
       <div className="space-y-3.5">
         {foods.slice(0, 3).map((food) => (
-          <Link
-            key={food._id}
-            href={`/food/${food._id}`}
-            className="fh-glow-tile group block overflow-hidden rounded-2xl border border-[#E7DECB]/80 bg-white/80 p-2.5 transition-all hover:-translate-y-0.5"
-          >
-            <div className="overflow-hidden rounded-xl bg-[#F3EADC]">
-              <img
-                src={food.images[0]}
-                alt={food.name}
-                loading="lazy"
-                className="h-28 w-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-            </div>
-            <h4 className="mt-2.5 line-clamp-1 text-xs font-bold text-[#1C1917] group-hover:text-[#EA580C]">
-              {food.name}
-            </h4>
-            <p className="text-[11px] text-[#78716C]">
-              {typeof food.categoryId === "object" ? food.categoryId.name : "Signature Dish"}
-            </p>
-            <div className="mt-2 flex items-center justify-between text-xs">
-              <span className="inline-flex items-center gap-1 font-semibold text-[#57534E]">
-                <Star className="h-3.5 w-3.5 fill-[#F59E0B] text-[#F59E0B]" />
-                {food.rating.toFixed(1)} · {food.reviewCount}
-              </span>
-              <span className="font-bold text-[#EA580C]">{formatINR(food.price)}</span>
-            </div>
-          </Link>
+          <TiltGlowCard key={food._id} glowTone="amber" maxTilt={7} lift={-4} prism>
+            <Link
+              href={`/food/${food._id}`}
+              className="group fh-shine-sweep relative z-10 block overflow-hidden rounded-2xl p-2.5"
+            >
+              <div className="overflow-hidden rounded-xl bg-[#F3EADC]">
+                <img
+                  src={food.images[0]}
+                  alt={food.name}
+                  loading="lazy"
+                  className="h-28 w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+              <h4 className="mt-2.5 line-clamp-1 text-xs font-bold text-[#1C1917] group-hover:text-[#EA580C]">
+                {food.name}
+              </h4>
+              <p className="text-[11px] text-[#78716C]">
+                {typeof food.categoryId === "object" ? food.categoryId.name : "Signature Dish"}
+              </p>
+              <div className="mt-2 flex items-center justify-between text-xs">
+                <span className="inline-flex items-center gap-1 font-semibold text-[#57534E]">
+                  <Star className="h-3.5 w-3.5 fill-[#F59E0B] text-[#F59E0B]" />
+                  {food.rating.toFixed(1)} · {food.reviewCount}
+                </span>
+                <span className="font-bold text-[#EA580C]">{formatINR(food.price)}</span>
+              </div>
+            </Link>
+          </TiltGlowCard>
         ))}
       </div>
     </Card>

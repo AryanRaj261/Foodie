@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { Types } from "mongoose";
+import mongoose, { Types } from "mongoose";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import request from "supertest";
 import { createApp } from "../src/app";
@@ -13,7 +13,9 @@ import { DeliveryAssignment } from "../src/models/DeliveryAssignment";
 import { env } from "../src/config/env";
 import { expireStaleUnpaidOrders } from "../src/services/payment.service";
 
-process.env.USE_MEMORY_DB = "true";
+if (!process.env.MONGODB_URI) {
+  process.env.USE_MEMORY_DB = "true";
+}
 process.env.NODE_ENV = "test";
 
 const app = createApp();
@@ -28,7 +30,10 @@ async function loginAs(email: string, password = "Password@123") {
 
 describe("FoodieHub API Integration Suite", () => {
   beforeAll(async () => {
-    await connectDatabase();
+    const { isInMemory } = await connectDatabase();
+    if (!isInMemory) {
+      await mongoose.connection.dropDatabase();
+    }
     await Restaurant.createIndexes();
     await seedDatabaseIfEmpty();
   }, 180_000);

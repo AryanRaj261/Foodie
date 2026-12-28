@@ -198,15 +198,15 @@ export default function CustomerDashboardPage() {
         <Button asChild><Link href="/restaurants">Order Food →</Link></Button>
       </div>
 
-      {/* Tabs */}
-      <div className="mb-8 flex flex-wrap gap-2 border-b border-[#E7DECB] pb-4">
+      {/* Tabs — smooth horizontal swipe rail on mobile, wrap cleanly on tablet/desktop */}
+      <div className="no-scrollbar mb-8 flex snap-x flex-nowrap gap-2 overflow-x-auto border-b border-[#E7DECB] pb-4 sm:flex-wrap sm:overflow-visible">
         {tabs.map((t) => (
           <button
             key={t.id}
             type="button"
             onClick={() => setTab(t.id)}
             className={cn(
-              "inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-colors",
+              "inline-flex shrink-0 snap-start cursor-pointer items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-colors",
               tab === t.id
                 ? "bg-[#1C1917] text-[#FAF6EE]"
                 : "border border-[#E7DECB] bg-[#FFFDF9] text-[#57534E] hover:border-[#EA580C]",

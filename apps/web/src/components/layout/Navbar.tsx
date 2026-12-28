@@ -179,7 +179,7 @@ export function Navbar() {
           <FoodieHubLogo />
 
           {/* City Location Selector */}
-          <div className="relative hidden md:flex items-center rounded-xl border border-[#E7DECB] bg-[#FFFDF9] px-2.5 py-1.5 text-xs font-semibold text-[#1C1917]">
+          <div className="relative hidden lg:flex items-center rounded-xl border border-[#E7DECB] bg-[#FFFDF9] px-2.5 py-1.5 text-xs font-semibold text-[#1C1917]">
             <MapPin className="mr-1 h-3.5 w-3.5 text-[#EA580C]" />
             <label htmlFor="nav-city" className="sr-only">Delivery city</label>
             <select
@@ -196,8 +196,8 @@ export function Navbar() {
           </div>
         </div>
 
-        {/* Desktop Global Autocomplete Search Bar */}
-        <div ref={searchBoxRef} className="relative hidden lg:flex flex-1 max-w-md items-center">
+        {/* Tablet & Desktop Global Autocomplete Search Bar */}
+        <div ref={searchBoxRef} className="relative hidden md:flex flex-1 max-w-xs lg:max-w-md items-center">
           <form onSubmit={handleSearch} className="w-full" role="search">
             <div className="relative w-full">
               <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#78716C]" />
@@ -285,7 +285,7 @@ export function Navbar() {
           </nav>
 
           {/* Language Switcher */}
-          <div className="relative flex items-center rounded-xl border border-[#E7DECB] bg-[#FFFDF9] px-2 py-1.5 text-xs font-semibold text-[#1C1917]">
+          <div className="relative hidden xl:flex items-center rounded-xl border border-[#E7DECB] bg-[#FFFDF9] px-2 py-1.5 text-xs font-semibold text-[#1C1917]">
             <Globe className="mr-1 h-3.5 w-3.5 text-[#EA580C]" />
             <label htmlFor="nav-locale" className="sr-only">Language</label>
             <select

@@ -6,7 +6,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { CartSheet } from "@/components/cart/CartSheet";
-import { FloatingAmbientBackdrop, PageStage3D } from "@/components/motion/Motion3D";
+import { CursorGlowAura, FloatingAmbientBackdrop, PageStage3D } from "@/components/motion/Motion3D";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -44,6 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <AppProvider>
           <FloatingAmbientBackdrop />
+          <CursorGlowAura />
           <Navbar />
           <main id="main-content" tabIndex={-1} className="relative flex-1 focus:outline-none">
             <PageStage3D>{children}</PageStage3D>

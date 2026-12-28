@@ -2,6 +2,12 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@property --fh-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
 @theme inline {
   --color-cream: #faf6ee;
   --color-cream-soft: #fffdf9;
@@ -54,13 +60,31 @@ html.dark {
 
 html {
   scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 body {
   background:
-    radial-gradient(circle at 12% 8%, rgba(251, 146, 60, 0.08), transparent 36%),
-    radial-gradient(circle at 88% 18%, rgba(245, 158, 11, 0.08), transparent 34%),
-    radial-gradient(circle at 50% 92%, rgba(21, 128, 61, 0.05), transparent 40%),
+    radial-gradient(circle at 12% 8%, rgba(251, 146, 60, 0.1), transparent 36%),
+    radial-gradient(circle at 88% 18%, rgba(245, 158, 11, 0.09), transparent 34%),
+    radial-gradient(circle at 50% 92%, rgba(21, 128, 61, 0.06), transparent 40%),
     var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
@@ -71,9 +95,9 @@ body {
 
 html.dark body {
   background:
-    radial-gradient(circle at 12% 8%, rgba(249, 115, 22, 0.13), transparent 38%),
-    radial-gradient(circle at 88% 18%, rgba(245, 158, 11, 0.09), transparent 35%),
-    radial-gradient(circle at 50% 90%, rgba(22, 163, 74, 0.09), transparent 42%),
+    radial-gradient(circle at 12% 8%, rgba(249, 115, 22, 0.15), transparent 38%),
+    radial-gradient(circle at 88% 18%, rgba(245, 158, 11, 0.11), transparent 35%),
+    radial-gradient(circle at 50% 90%, rgba(22, 163, 74, 0.1), transparent 42%),
     #13110f;
 }
 
@@ -82,7 +106,7 @@ html.dark body {
 }
 
 /* ============================================================================
-   3D-Premium Spatial Architecture, Sculpted Beveled Glass & Hover Glow System
+   Advanced 3D Spatial Architecture, Prismatic Glass & Tile Glow Engine
    ============================================================================ */
 
 .fh-perspective {
@@ -93,74 +117,227 @@ html.dark body {
   transform-style: preserve-3d;
 }
 
+/* True 3D Z-Layer Parallax Utilities */
+.fh-z-1 {
+  transform: translateZ(16px);
+}
+.fh-z-2 {
+  transform: translateZ(34px);
+}
+.fh-z-3 {
+  transform: translateZ(56px);
+}
+
+/* Kinetic Shimmer Gradient Headline Accent */
+.fh-text-shimmer {
+  background: linear-gradient(
+    110deg,
+    #ea580c 0%,
+    #f97316 28%,
+    #fbbf24 50%,
+    #f97316 72%,
+    #ea580c 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: fh-shimmer-text 5.5s linear infinite;
+}
+
+@keyframes fh-shimmer-text {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 220% center;
+  }
+}
+
 /* Subtle 3D Architectural Perspective Horizon Grid */
 .fh-3d-grid {
   background-image:
-    linear-gradient(to right, rgba(234, 88, 12, 0.075) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(234, 88, 12, 0.075) 1px, transparent 1px);
+    linear-gradient(to right, rgba(234, 88, 12, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(234, 88, 12, 0.08) 1px, transparent 1px);
   background-size: 56px 56px;
   transform: perspective(760px) rotateX(64deg) scale(1.65);
   transform-origin: center top;
-  mask-image: radial-gradient(ellipse 75% 65% at 50% 20%, rgba(0, 0, 0, 0.75), transparent 82%);
-  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 20%, rgba(0, 0, 0, 0.75), transparent 82%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 20%, rgba(0, 0, 0, 0.78), transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 20%, rgba(0, 0, 0, 0.78), transparent 82%);
 }
 
 html.dark .fh-3d-grid {
   background-image:
-    linear-gradient(to right, rgba(249, 115, 22, 0.11) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(249, 115, 22, 0.11) 1px, transparent 1px);
+    linear-gradient(to right, rgba(249, 115, 22, 0.13) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(249, 115, 22, 0.13) 1px, transparent 1px);
 }
 
 /* Sculpted 3D Beveled Warm Glass Surface */
 .fh-glass {
   background: linear-gradient(
     145deg,
-    rgba(255, 253, 249, 0.9) 0%,
-    rgba(252, 248, 240, 0.76) 55%,
+    rgba(255, 253, 249, 0.92) 0%,
+    rgba(252, 248, 240, 0.78) 55%,
     rgba(245, 236, 222, 0.72) 100%
   );
-  backdrop-filter: blur(20px) saturate(155%);
-  -webkit-backdrop-filter: blur(20px) saturate(155%);
-  border: 1px solid rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.92) inset,
+    0 1px 0 rgba(255, 255, 255, 0.94) inset,
     0 -2px 0 rgba(209, 192, 165, 0.45) inset,
     0 4px 0 -1px rgba(214, 198, 173, 0.55),
-    0 16px 36px -14px rgba(28, 25, 23, 0.14),
+    0 18px 40px -14px rgba(28, 25, 23, 0.15),
     0 4px 12px -4px rgba(28, 25, 23, 0.06);
 }
 
 html.dark .fh-glass {
   background: linear-gradient(
     145deg,
-    rgba(36, 31, 27, 0.9) 0%,
+    rgba(38, 33, 28, 0.92) 0%,
     rgba(28, 24, 21, 0.84) 55%,
-    rgba(23, 20, 17, 0.82) 100%
+    rgba(22, 19, 16, 0.82) 100%
   );
-  border: 1px solid rgba(255, 244, 229, 0.1);
+  border: 1px solid rgba(255, 244, 229, 0.12);
   box-shadow:
-    0 1px 0 rgba(255, 244, 229, 0.1) inset,
-    0 -2px 0 rgba(0, 0, 0, 0.48) inset,
-    0 4px 0 -1px rgba(8, 7, 6, 0.72),
-    0 20px 42px -16px rgba(0, 0, 0, 0.65),
+    0 1px 0 rgba(255, 244, 229, 0.12) inset,
+    0 -2px 0 rgba(0, 0, 0, 0.5) inset,
+    0 4px 0 -1px rgba(8, 7, 6, 0.75),
+    0 22px 46px -16px rgba(0, 0, 0, 0.7),
     0 4px 14px -4px rgba(0, 0, 0, 0.35);
+}
+
+/* Prismatic Frosted Glass (Iridescent Top Specular Edge) */
+.fh-glass-prism {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 253, 249, 0.94) 0%,
+    rgba(255, 245, 232, 0.82) 48%,
+    rgba(244, 250, 245, 0.78) 100%
+  );
+  backdrop-filter: blur(26px) saturate(185%);
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 1.5px 0 rgba(255, 255, 255, 0.98) inset,
+    0 -2px 0 rgba(234, 88, 12, 0.14) inset,
+    0 24px 54px -18px rgba(234, 88, 12, 0.2),
+    0 8px 20px -8px rgba(28, 25, 23, 0.1);
+}
+
+html.dark .fh-glass-prism {
+  background: linear-gradient(
+    135deg,
+    rgba(42, 35, 30, 0.92) 0%,
+    rgba(30, 24, 20, 0.86) 50%,
+    rgba(20, 32, 26, 0.84) 100%
+  );
+  border: 1px solid rgba(255, 237, 213, 0.16);
+  box-shadow:
+    0 1px 0 rgba(255, 237, 213, 0.15) inset,
+    0 -2px 0 rgba(249, 115, 22, 0.18) inset,
+    0 26px 58px -18px rgba(249, 115, 22, 0.28),
+    0 10px 24px -10px rgba(0, 0, 0, 0.72);
 }
 
 /* Obsidian 3D Luxury Glass Surface */
 .fh-glass-dark {
   background: linear-gradient(
     145deg,
-    rgba(36, 32, 30, 0.9) 0%,
-    rgba(24, 21, 19, 0.84) 100%
+    rgba(36, 32, 30, 0.92) 0%,
+    rgba(24, 21, 19, 0.86) 100%
   );
-  backdrop-filter: blur(22px) saturate(160%);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.2) inset,
+    0 1px 0 rgba(255, 255, 255, 0.22) inset,
     0 -2px 0 rgba(0, 0, 0, 0.45) inset,
     0 5px 0 -1px rgba(12, 10, 9, 0.65),
-    0 24px 48px -16px rgba(12, 10, 9, 0.52);
+    0 24px 48px -16px rgba(12, 10, 9, 0.55);
+}
+
+/* Animated Rotating Conic-Gradient Luminous Rim */
+.fh-conic-glow {
+  position: relative;
+  isolation: isolate;
+}
+
+.fh-conic-glow::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(
+    from var(--fh-angle),
+    transparent 0deg,
+    rgba(249, 115, 22, 0.92) 48deg,
+    rgba(251, 191, 36, 0.95) 95deg,
+    transparent 150deg,
+    transparent 210deg,
+    rgba(21, 128, 61, 0.72) 265deg,
+    rgba(249, 115, 22, 0.85) 315deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: fh-conic-spin 6.5s linear infinite;
+  opacity: 0.72;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.fh-conic-glow:hover::before {
+  opacity: 1;
+}
+
+@keyframes fh-conic-spin {
+  to {
+    --fh-angle: 360deg;
+  }
+}
+
+/* Specular Diagonal Glass Shine Sweep on Hover */
+.fh-shine-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.fh-shine-sweep::after {
+  content: "";
+  position: absolute;
+  top: -30%;
+  left: -75%;
+  width: 48%;
+  height: 160%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.38) 50%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  transition: left 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 4;
+}
+
+html.dark .fh-shine-sweep::after {
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 244, 229, 0.16) 50%,
+    transparent 100%
+  );
+}
+
+.fh-shine-sweep:hover::after {
+  left: 140%;
 }
 
 /* Recessed 3D Glass Input */
@@ -233,7 +410,7 @@ html.dark .fh-pill-3d {
   background: linear-gradient(
     115deg,
     transparent 20%,
-    rgba(255, 255, 255, 0.35) 50%,
+    rgba(255, 255, 255, 0.38) 50%,
     transparent 80%
   );
   transform: translateX(-125%);
@@ -245,7 +422,7 @@ html.dark .fh-pill-3d {
   transform: translateX(125%);
 }
 
-/* Cursor-Reactive Glowing Tile Rim + Specular Crystal Reflection */
+/* Cursor-Reactive Glowing Tile Rim + Volumetric Bloom + Crystal Specular Reflection */
 .fh-glow-tile {
   position: relative;
   isolation: isolate;
@@ -260,11 +437,11 @@ html.dark .fh-pill-3d {
   position: absolute;
   inset: -1.5px;
   border-radius: inherit;
-  padding: 1.75px;
+  padding: 2px;
   background: radial-gradient(
-    340px circle at var(--mx, 50%) var(--my, 50%),
-    var(--tile-glow-border, rgba(234, 88, 12, 0.85)),
-    rgba(249, 115, 22, 0.2) 46%,
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    var(--tile-glow-border, rgba(249, 115, 22, 0.95)),
+    rgba(251, 146, 60, 0.28) 44%,
     transparent 76%
   );
   -webkit-mask:
@@ -273,7 +450,7 @@ html.dark .fh-pill-3d {
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   opacity: 0;
-  transition: opacity 0.32s ease;
+  transition: opacity 0.28s ease;
   pointer-events: none;
   z-index: 3;
 }
@@ -285,17 +462,17 @@ html.dark .fh-pill-3d {
   border-radius: inherit;
   background:
     radial-gradient(
-      290px circle at var(--mx, 50%) var(--my, 50%),
-      var(--tile-glow-fill, rgba(249, 115, 22, 0.18)),
+      320px circle at var(--mx, 50%) var(--my, 50%),
+      var(--tile-glow-fill, rgba(249, 115, 22, 0.22)),
       transparent 68%
     ),
     radial-gradient(
       140px circle at var(--mx, 50%) var(--my, 50%),
-      rgba(255, 255, 255, 0.36),
+      rgba(255, 255, 255, 0.42),
       transparent 72%
     );
   opacity: 0;
-  transition: opacity 0.32s ease;
+  transition: opacity 0.28s ease;
   pointer-events: none;
   z-index: 2;
 }
@@ -303,33 +480,33 @@ html.dark .fh-pill-3d {
 html.dark .fh-glow-tile::after {
   background:
     radial-gradient(
-      290px circle at var(--mx, 50%) var(--my, 50%),
-      var(--tile-glow-fill, rgba(249, 115, 22, 0.22)),
+      340px circle at var(--mx, 50%) var(--my, 50%),
+      var(--tile-glow-fill, rgba(249, 115, 22, 0.28)),
       transparent 68%
     ),
     radial-gradient(
-      140px circle at var(--mx, 50%) var(--my, 50%),
-      rgba(255, 244, 229, 0.12),
+      150px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(255, 244, 229, 0.16),
       transparent 72%
     );
 }
 
 .fh-glow-tile:hover {
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.96) inset,
-    0 6px 0 -2px rgba(234, 88, 12, 0.24),
-    0 26px 54px -18px rgba(234, 88, 12, 0.32),
+    0 1px 0 rgba(255, 255, 255, 0.98) inset,
+    0 6px 0 -2px rgba(234, 88, 12, 0.28),
+    0 28px 60px -16px rgba(234, 88, 12, 0.38),
     0 12px 26px -12px rgba(28, 25, 23, 0.16),
-    0 0 0 1px rgba(234, 88, 12, 0.28);
+    0 0 0 1px rgba(234, 88, 12, 0.34);
 }
 
 html.dark .fh-glow-tile:hover {
   box-shadow:
-    0 1px 0 rgba(255, 244, 229, 0.14) inset,
-    0 6px 0 -2px rgba(249, 115, 22, 0.32),
-    0 26px 58px -16px rgba(249, 115, 22, 0.38),
-    0 12px 28px -12px rgba(0, 0, 0, 0.7),
-    0 0 0 1px rgba(249, 115, 22, 0.42);
+    0 1px 0 rgba(255, 244, 229, 0.16) inset,
+    0 6px 0 -2px rgba(249, 115, 22, 0.36),
+    0 28px 64px -14px rgba(249, 115, 22, 0.46),
+    0 14px 30px -12px rgba(0, 0, 0, 0.74),
+    0 0 0 1px rgba(249, 115, 22, 0.48);
 }
 
 .fh-glow-tile:hover::before,
@@ -338,31 +515,69 @@ html.dark .fh-glow-tile:hover {
 }
 
 .fh-glow-emerald {
-  --tile-glow-border: rgba(21, 128, 61, 0.85);
-  --tile-glow-fill: rgba(21, 128, 61, 0.16);
+  --tile-glow-border: rgba(22, 163, 74, 0.95);
+  --tile-glow-fill: rgba(22, 163, 74, 0.2);
 }
 
 .fh-glow-emerald:hover {
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.96) inset,
-    0 6px 0 -2px rgba(21, 128, 61, 0.24),
-    0 26px 54px -18px rgba(21, 128, 61, 0.3),
+    0 6px 0 -2px rgba(21, 128, 61, 0.28),
+    0 28px 60px -16px rgba(21, 128, 61, 0.36),
     0 12px 26px -12px rgba(28, 25, 23, 0.16),
-    0 0 0 1px rgba(21, 128, 61, 0.3);
+    0 0 0 1px rgba(21, 128, 61, 0.36);
 }
 
 html.dark .fh-glow-emerald:hover {
   box-shadow:
-    0 1px 0 rgba(255, 244, 229, 0.14) inset,
-    0 6px 0 -2px rgba(34, 197, 94, 0.3),
-    0 26px 56px -16px rgba(34, 197, 94, 0.34),
-    0 12px 28px -12px rgba(0, 0, 0, 0.72),
-    0 0 0 1px rgba(34, 197, 94, 0.42);
+    0 1px 0 rgba(255, 244, 229, 0.16) inset,
+    0 6px 0 -2px rgba(34, 197, 94, 0.36),
+    0 28px 62px -14px rgba(34, 197, 94, 0.42),
+    0 14px 30px -12px rgba(0, 0, 0, 0.74),
+    0 0 0 1px rgba(34, 197, 94, 0.48);
 }
 
 .fh-glow-amber {
-  --tile-glow-border: rgba(245, 158, 11, 0.9);
-  --tile-glow-fill: rgba(251, 191, 36, 0.18);
+  --tile-glow-border: rgba(245, 158, 11, 0.95);
+  --tile-glow-fill: rgba(251, 191, 36, 0.22);
+}
+
+/* Pulsing Status Glow Beacon */
+.fh-beacon {
+  box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.65);
+  animation: fh-beacon-pulse 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+@keyframes fh-beacon-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.65);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(249, 115, 22, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(249, 115, 22, 0);
+  }
+}
+
+/* Infinite Kinetic Marquee Strip (Pauses on Hover) */
+.fh-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: fh-marquee-scroll 34s linear infinite;
+}
+
+.fh-marquee-wrap:hover .fh-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes fh-marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
 }
 
 /* Smooth Shimmer Skeleton Loader (Warm Parchment in Light, Warm Charcoal in Dark) */
@@ -390,7 +605,6 @@ html.dark .fh-shimmer {
 
 /* ============================================================================
    Cohesive Dark-Theme Token Adaptation for Warm Cream Palette Surfaces
-   Ensures every page, card, sidebar, table, and modal harmonizes in Dark Mode
    ============================================================================ */
 
 html.dark .bg-\[\#FAF6EE\],
@@ -488,7 +702,6 @@ html.dark .to-\[\#FFEBD6\] {
   --tw-gradient-to: #13110f !important;
 }
 
-/* Keep light-text-on-dark badges & primary orange buttons razor-sharp */
 html.dark .text-white {
   color: #ffffff !important;
 }
@@ -498,14 +711,21 @@ html.dark option {
   color: #faf6ee;
 }
 
-/* 3D Orbiting Ring Halo */
+/* Dual Counter-Rotating 3D Orbital Halo Rings */
 .fh-3d-orbit-ring {
   transform: perspective(900px) rotateX(72deg);
-  border: 2px solid rgba(234, 88, 12, 0.28);
+  border: 2px solid rgba(249, 115, 22, 0.36);
   box-shadow:
-    0 0 42px rgba(249, 115, 22, 0.28),
-    inset 0 0 36px rgba(245, 158, 11, 0.16);
-  animation: fh-ring-spin 18s linear infinite;
+    0 0 46px rgba(249, 115, 22, 0.34),
+    inset 0 0 38px rgba(245, 158, 11, 0.18);
+  animation: fh-ring-spin 16s linear infinite;
+}
+
+.fh-3d-orbit-ring-reverse {
+  transform: perspective(900px) rotateX(68deg) rotateY(-12deg);
+  border: 1.5px dashed rgba(255, 255, 255, 0.48);
+  box-shadow: 0 0 34px rgba(251, 191, 36, 0.28);
+  animation: fh-ring-spin-rev 22s linear infinite;
 }
 
 @keyframes fh-ring-spin {
@@ -517,13 +737,22 @@ html.dark option {
   }
 }
 
+@keyframes fh-ring-spin-rev {
+  0% {
+    transform: perspective(900px) rotateX(68deg) rotateY(-12deg) rotateZ(360deg);
+  }
+  100% {
+    transform: perspective(900px) rotateX(68deg) rotateY(-12deg) rotateZ(0deg);
+  }
+}
+
 @keyframes fh-float-slow {
   0%,
   100% {
     transform: translate3d(0, 0px, 36px);
   }
   50% {
-    transform: translate3d(0, -11px, 46px);
+    transform: translate3d(0, -13px, 48px);
   }
 }
 
@@ -533,7 +762,7 @@ html.dark option {
     transform: translate3d(0, 0px, 18px) rotate(0deg);
   }
   50% {
-    transform: translate3d(0, -8px, 28px) rotate(1deg);
+    transform: translate3d(0, -9px, 30px) rotate(3deg);
   }
 }
 
@@ -543,20 +772,30 @@ html.dark option {
     transform: translate3d(0, 0, 0) scale(1);
   }
   50% {
-    transform: translate3d(26px, -20px, 0) scale(1.08);
+    transform: translate3d(30px, -22px, 0) scale(1.1);
   }
 }
 
 .fh-float-slow {
-  animation: fh-float-slow 6.2s ease-in-out infinite;
+  animation: fh-float-slow 5.8s ease-in-out infinite;
 }
 
 .fh-float-mid {
-  animation: fh-float-mid 5s ease-in-out infinite;
+  animation: fh-float-mid 4.8s ease-in-out infinite;
 }
 
 .fh-orb-drift {
-  animation: fh-orb-drift 16s ease-in-out infinite;
+  animation: fh-orb-drift 15s ease-in-out infinite;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .fh-glow-tile:hover::before,
+  .fh-glow-tile:hover::after {
+    opacity: 0;
+  }
+  .fh-glow-tile:active {
+    transform: scale(0.985);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -567,10 +806,16 @@ html.dark option {
   .fh-float-mid,
   .fh-orb-drift,
   .fh-3d-orbit-ring,
+  .fh-3d-orbit-ring-reverse,
+  .fh-conic-glow::before,
+  .fh-text-shimmer,
+  .fh-beacon,
+  .fh-marquee-track,
   .fh-shimmer {
     animation: none !important;
   }
-  .fh-btn-3d::after {
+  .fh-btn-3d::after,
+  .fh-shine-sweep::after {
     display: none;
   }
   .fh-glow-tile {

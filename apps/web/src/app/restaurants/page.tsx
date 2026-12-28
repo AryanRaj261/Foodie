@@ -11,9 +11,11 @@ import {
   LayoutGrid,
   Plus,
   Search,
+  SlidersHorizontal,
   Star,
   Store,
   UtensilsCrossed,
+  X,
 } from "lucide-react";
 import { apiFetch } from "@/lib/api";
 import { useApp } from "@/components/providers/AppProvider";
@@ -45,6 +47,7 @@ function RestaurantAndMenuInner() {
   const [vegOnly, setVegOnly] = useState(params.get("vegOnly") === "true");
   const [bestSellersOnly, setBestSellersOnly] = useState(false);
   const [openOnly, setOpenOnly] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [sort, setSort] = useState(params.get("sort") || "popular");
   const [page, setPage] = useState(1);
 
@@ -213,8 +216,8 @@ function RestaurantAndMenuInner() {
 
       {/* 2. Sticky Category Pill Bar + Sort & Dishes/Kitchens View Toggle */}
       <div className="border-b border-[#E7DECB]/90 bg-[#FAF6EE]/85 backdrop-blur-lg">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center gap-2">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3.5 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+          <div className="no-scrollbar flex flex-nowrap items-center gap-2 overflow-x-auto pb-0.5 lg:flex-wrap lg:overflow-visible lg:pb-0">
             <button
               type="button"
               onClick={() => {
@@ -222,7 +225,7 @@ function RestaurantAndMenuInner() {
                 setPage(1);
               }}
               className={cn(
-                "fh-pill-3d cursor-pointer rounded-full px-4 py-1.5 text-xs font-bold transition-all hover:-translate-y-0.5",
+                "fh-pill-3d shrink-0 cursor-pointer rounded-full px-4 py-1.5 text-xs font-bold transition-all hover:-translate-y-0.5",
                 selectedCategory === "All"
                   ? "bg-[#143028] text-[#FAF6EE] shadow-[0_8px_18px_-6px_rgba(20,48,40,0.65)]"
                   : "border border-white/80 bg-white/80 text-[#57534E] hover:border-[#143028] hover:text-[#143028]",
@@ -240,7 +243,7 @@ function RestaurantAndMenuInner() {
                   setPage(1);
                 }}
                 className={cn(
-                  "fh-pill-3d cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition-all hover:-translate-y-0.5",
+                  "fh-pill-3d shrink-0 cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition-all hover:-translate-y-0.5",
                   selectedCategory === cat.slug
                     ? "bg-[#143028] text-[#FAF6EE] shadow-[0_8px_18px_-6px_rgba(20,48,40,0.65)]"
                     : "border border-white/80 bg-white/80 text-[#57534E] hover:border-[#EA580C] hover:text-[#EA580C]",
@@ -251,7 +254,30 @@ function RestaurantAndMenuInner() {
             ))}
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 sm:justify-end">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => setFiltersOpen((v) => !v)}
+              aria-expanded={filtersOpen}
+              className="h-9 rounded-full lg:hidden"
+            >
+              <SlidersHorizontal className="h-3.5 w-3.5 text-[#EA580C]" />
+              <span>Filters</span>
+              {(selectedCategory !== "All" ||
+                maxPrice < 1000 ||
+                Boolean(spiceLevel) ||
+                vegOnly ||
+                bestSellersOnly ||
+                openOnly ||
+                Boolean(selectedRestaurantId)) && (
+                <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#EA580C] px-1 text-[10px] font-bold text-white">
+                  •
+                </span>
+              )}
+            </Button>
+
             <select
               value={sort}
               onChange={(e) => {
@@ -332,11 +358,17 @@ function RestaurantAndMenuInner() {
           </ScrollReveal>
         )}
 
-        {/* 4. Left Sidebar Filter Rail + Right 3-Column 3D Catalog */}
+        {/* 4. Left Sidebar Filter Rail (Drawer on Mobile/Tablet, Sticky on Desktop) + Right 3-Column 3D Catalog */}
         <div className="grid gap-8 lg:grid-cols-12">
           {/* Left Sticky Frosted Filter Sidebar */}
-          <aside className="lg:col-span-3">
+          <aside className={cn("lg:col-span-3 lg:block", filtersOpen ? "block" : "hidden")}>
             <div className="fh-glass sticky top-24 space-y-6 rounded-3xl p-5">
+              <div className="flex items-center justify-between lg:hidden">
+                <span className="font-display text-base font-bold text-[#1C1917]">Filter Menu</span>
+                <Button type="button" variant="ghost" size="icon" onClick={() => setFiltersOpen(false)} aria-label="Close filters">
+                  <X className="h-4 w-4" />
+                </Button>
+              </div>
               {/* CATEGORY */}
               <div>
                 <h3 className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#57534E]">CATEGORY</h3>
@@ -574,10 +606,11 @@ function RestaurantAndMenuInner() {
                       <TiltGlowCard
                         key={food._id}
                         glowTone={food.isVeg ? "emerald" : "orange"}
-                        maxTilt={6}
-                        lift={-5}
+                        maxTilt={8}
+                        lift={-6}
+                        prism
                       >
-                        <article className="group relative z-10 flex h-full flex-col overflow-hidden rounded-2xl p-2.5">
+                        <article className="group fh-shine-sweep relative z-10 flex h-full flex-col overflow-hidden rounded-2xl p-2.5">
                           {/* Photo */}
                           <div className="relative h-44 overflow-hidden rounded-xl bg-[#F3EADC]">
                             <Link href={`/food/${food._id}`}>

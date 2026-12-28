@@ -14,8 +14,8 @@ export function RestaurantCard({ restaurant }: { restaurant: Restaurant }) {
   const priceLabel = "₹".repeat(restaurant.priceTier || 2);
 
   return (
-    <TiltGlowCard glowTone={restaurant.isVegOnly ? "emerald" : "orange"} maxTilt={6} lift={-6}>
-      <article className="group relative z-10 flex h-full flex-col overflow-hidden rounded-2xl">
+    <TiltGlowCard glowTone={restaurant.isVegOnly ? "emerald" : "orange"} maxTilt={8} lift={-7} prism>
+      <article className="group fh-shine-sweep relative z-10 flex h-full flex-col overflow-hidden rounded-2xl">
         <div className="relative h-48 overflow-hidden bg-[#F3EADC]">
           <Link href={`/restaurants/${restaurant.slug}`}>
             <img

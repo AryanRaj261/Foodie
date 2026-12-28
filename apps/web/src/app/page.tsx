@@ -21,7 +21,15 @@ import { apiFetch } from "@/lib/api";
 import { useApp } from "@/components/providers/AppProvider";
 import { RestaurantCard } from "@/components/home/RestaurantCard";
 import { FoodCard } from "@/components/home/FoodCard";
-import { Hero3DShowcase, ScrollReveal, TiltGlowCard } from "@/components/motion/Motion3D";
+import {
+  Hero3DShowcase,
+  KineticMarquee,
+  MagneticButton,
+  ScrollReveal,
+  StaggerGrid3D,
+  StaggerTile3D,
+  TiltGlowCard,
+} from "@/components/motion/Motion3D";
 import { Button } from "@/components/ui/button";
 import { Badge, Input, Skeleton } from "@/components/ui/primitives";
 import type { FoodCategory, FoodItem, PromoBanner, Restaurant, ReviewItem } from "@/types";
@@ -116,8 +124,8 @@ export default function HomePage() {
           className="pointer-events-none absolute -right-12 top-24 h-80 w-80 rounded-full bg-gradient-to-br from-[#FFAE19]/35 to-[#EA580C]/25 blur-3xl lg:hidden"
         />
 
-        <div className="relative z-10 mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 lg:px-8 lg:pb-20 lg:pt-16">
-          <div className="grid items-center gap-12 lg:grid-cols-12">
+        <div className="relative z-10 mx-auto max-w-7xl px-4 pb-12 pt-8 sm:px-6 sm:pb-16 sm:pt-12 lg:px-8 lg:pb-20 lg:pt-16">
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Left Airy Editorial Column */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -130,29 +138,33 @@ export default function HomePage() {
                 {user ? `Welcome back, ${user.name.split(" ")[0]} · ${city}` : `${t("hero.badge")} · ${city}`}
               </Badge>
 
-              <h1 className="font-display text-4xl font-bold leading-[1.08] tracking-tight text-[#2D2A26] sm:text-5xl lg:text-[3.65rem]">
+              <h1 className="font-display text-3xl font-bold leading-[1.1] tracking-tight text-[#2D2A26] sm:text-5xl lg:text-[3.65rem]">
                 {t("hero.title")}
               </h1>
 
-              <p className="max-w-md text-base leading-relaxed text-[#6B655E] sm:text-[17px]">
+              <p className="max-w-md text-sm leading-relaxed text-[#6B655E] sm:text-[17px]">
                 {t("hero.subtitle")}
               </p>
 
               {/* Signature Vibrant Pill CTA + Secondary Action */}
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <Button
-                  asChild
-                  size="lg"
-                  className="h-13 rounded-full bg-gradient-to-r from-[#FFA726] via-[#F97316] to-[#EA580C] px-8 text-base font-bold shadow-[0_14px_30px_-8px_rgba(249,115,22,0.7)]"
-                >
-                  <Link href="/restaurants">
-                    Order Now
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </Button>
-                <Button asChild variant="outline" size="lg" className="h-13 rounded-full px-6">
-                  <Link href="/restaurants?vegOnly=true">Pure Veg Picks</Link>
-                </Button>
+              <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center">
+                <MagneticButton className="w-full sm:w-auto">
+                  <Button
+                    asChild
+                    size="lg"
+                    className="h-12 w-full rounded-full bg-gradient-to-r from-[#FFA726] via-[#F97316] to-[#EA580C] px-8 text-base font-bold shadow-[0_14px_32px_-8px_rgba(249,115,22,0.78)] sm:h-13 sm:w-auto"
+                  >
+                    <Link href="/restaurants">
+                      Order Now
+                      <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  </Button>
+                </MagneticButton>
+                <MagneticButton strength={7} className="w-full sm:w-auto">
+                  <Button asChild variant="outline" size="lg" className="h-12 w-full rounded-full px-6 sm:h-13 sm:w-auto">
+                    <Link href="/restaurants?vegOnly=true">Pure Veg Picks</Link>
+                  </Button>
+                </MagneticButton>
               </div>
 
               {/* Compact Frosted Glass Quick Search Bar */}
@@ -186,7 +198,7 @@ export default function HomePage() {
           </div>
 
           {/* Signature 3-Column Floating 3D Info Strip (Working Hours · Location · Call Online) */}
-          <div className="mt-14 grid gap-5 sm:grid-cols-3 lg:mt-16">
+          <StaggerGrid3D className="mt-14 grid gap-5 sm:grid-cols-3 lg:mt-16">
             {[
               {
                 icon: Clock,
@@ -207,22 +219,27 @@ export default function HomePage() {
                 href: "/dashboard",
               },
             ].map((card) => (
-              <TiltGlowCard key={card.subtitle} glowTone="amber" maxTilt={6} lift={-5} className="rounded-3xl">
-                <Link
-                  href={card.href}
-                  className="relative z-10 flex flex-col items-center justify-center px-6 py-7 text-center"
-                >
-                  <span className="mb-3.5 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-b from-[#FFA726] to-[#EA580C] text-white shadow-[0_10px_24px_-6px_rgba(249,115,22,0.7)]">
-                    <card.icon className="h-5 w-5" />
-                  </span>
-                  <p className="text-base font-bold text-[#1C1917]">{card.title}</p>
-                  <p className="mt-1 text-xs font-medium text-[#78716C]">{card.subtitle}</p>
-                </Link>
-              </TiltGlowCard>
+              <StaggerTile3D key={card.subtitle}>
+                <TiltGlowCard glowTone="amber" maxTilt={8} lift={-7} prism className="rounded-3xl">
+                  <Link
+                    href={card.href}
+                    className="group fh-shine-sweep relative z-10 flex flex-col items-center justify-center rounded-3xl px-6 py-7 text-center"
+                  >
+                    <span className="mb-3.5 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-b from-[#FFA726] to-[#EA580C] text-white shadow-[0_12px_26px_-6px_rgba(249,115,22,0.78)] transition-transform duration-300 group-hover:scale-110">
+                      <card.icon className="h-5 w-5" />
+                    </span>
+                    <p className="text-base font-bold text-[#1C1917]">{card.title}</p>
+                    <p className="mt-1 text-xs font-medium text-[#78716C]">{card.subtitle}</p>
+                  </Link>
+                </TiltGlowCard>
+              </StaggerTile3D>
             ))}
-          </div>
+          </StaggerGrid3D>
         </div>
       </section>
+
+      {/* 1b. Infinite Kinetic 3D Glass Perks Ribbon */}
+      <KineticMarquee />
 
       {/* 2. 3D Tilting & Glowing Category Tiles */}
       <ScrollReveal className="mx-auto max-w-7xl px-4 pt-18 sm:px-6 lg:px-8">
@@ -236,31 +253,33 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+        <StaggerGrid3D className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
           {loading
             ? Array.from({ length: 6 }).map((_, i) => <Skeleton key={i} className="h-36 w-full rounded-2xl" />)
             : categories.map((cat) => (
-                <TiltGlowCard key={cat._id} glowTone="amber" maxTilt={9} lift={-6}>
-                  <Link
-                    href={`/restaurants?search=${encodeURIComponent(cat.name.split(" ")[0])}`}
-                    className="group relative z-10 flex h-full flex-col items-center p-4 text-center"
-                  >
-                    <div className="relative">
-                      <div className="absolute -inset-1 rounded-full bg-gradient-to-tr from-[#EA580C]/40 to-[#F59E0B]/30 opacity-0 blur-md transition-opacity duration-300 group-hover:opacity-100" />
-                      <img
-                        src={cat.image}
-                        alt={cat.name}
-                        loading="lazy"
-                        className="relative h-20 w-20 rounded-full object-cover ring-2 ring-white/80 shadow-md transition-transform duration-500 group-hover:scale-110"
-                      />
-                    </div>
-                    <span className="mt-3 text-sm font-bold text-[#1C1917] transition-colors group-hover:text-[#EA580C]">
-                      {cat.name}
-                    </span>
-                  </Link>
-                </TiltGlowCard>
+                <StaggerTile3D key={cat._id}>
+                  <TiltGlowCard glowTone="amber" maxTilt={10} lift={-7} prism>
+                    <Link
+                      href={`/restaurants?search=${encodeURIComponent(cat.name.split(" ")[0])}`}
+                      className="group fh-shine-sweep relative z-10 flex h-full flex-col items-center rounded-2xl p-4 text-center"
+                    >
+                      <div className="relative">
+                        <div className="absolute -inset-1.5 rounded-full bg-gradient-to-tr from-[#EA580C]/55 to-[#F59E0B]/40 opacity-0 blur-md transition-opacity duration-300 group-hover:opacity-100" />
+                        <img
+                          src={cat.image}
+                          alt={cat.name}
+                          loading="lazy"
+                          className="relative h-20 w-20 rounded-full object-cover ring-2 ring-white/85 shadow-md transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3"
+                        />
+                      </div>
+                      <span className="mt-3 text-sm font-bold text-[#1C1917] transition-colors group-hover:text-[#EA580C]">
+                        {cat.name}
+                      </span>
+                    </Link>
+                  </TiltGlowCard>
+                </StaggerTile3D>
               ))}
-        </div>
+        </StaggerGrid3D>
       </ScrollReveal>
 
       {/* 3. Featured Restaurants */}
@@ -290,8 +309,9 @@ export default function HomePage() {
               <TiltGlowCard
                 key={banner._id}
                 glowTone="orange"
-                maxTilt={5}
-                lift={-5}
+                maxTilt={6}
+                lift={-6}
+                conicGlow
                 className="overflow-hidden rounded-3xl border-white/15 bg-[#1C1917] p-7 text-[#FAF6EE] shadow-xl"
               >
                 <img
@@ -461,9 +481,9 @@ export default function HomePage() {
         </ScrollReveal>
       )}
 
-      {/* 8. Frosted Glass Newsletter Card */}
+      {/* 8. Conic-Glow Prismatic Frosted Glass Newsletter Card */}
       <ScrollReveal className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
-        <div className="fh-glass fh-glow-tile rounded-3xl p-8 shadow-[0_24px_56px_-24px_rgba(234,88,12,0.22)] sm:p-12">
+        <div className="fh-glass-prism fh-glow-tile fh-conic-glow rounded-3xl p-8 shadow-[0_28px_64px_-22px_rgba(234,88,12,0.28)] sm:p-12">
           <div className="relative z-10 mx-auto max-w-2xl text-center">
             <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#EA580C] to-[#F97316] text-white shadow-[0_10px_24px_-8px_rgba(234,88,12,0.75)]">
               <Mail className="h-6 w-6" />

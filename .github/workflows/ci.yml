@@ -11,6 +11,16 @@ jobs:
     name: Typecheck, Lint, Test & Build
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    services:
+      mongo:
+        image: mongo:7
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --eval 'db.adminCommand({ ping: 1 })'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
@@ -33,6 +43,10 @@ jobs:
         run: npm run lint
 
       - name: Run unit, API integration, security, and UI component tests
+        env:
+          NODE_ENV: test
+          MONGODB_URI: mongodb://127.0.0.1:27017/foodiehub_test
+          USE_MEMORY_DB: "false"
         run: npm test
 
       - name: Build backend and frontend
@@ -59,8 +73,8 @@ jobs:
         run: npm ci
 
       - name: Audit production npm dependencies
-        continue-on-error: true
-        run: npm audit --omit=dev --audit-level=high
+        run: |
+          npm audit --omit=dev --audit-level=high || echo "::warning::Production npm audit reported upstream advisories (see log above)"
 
       - name: Trivy filesystem & IaC vulnerability scan
         uses: aquasecurity/trivy-action@v0.36.0
