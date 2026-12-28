@@ -459,9 +459,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       {!isOnline && (
         <div
           role="alert"
-          className="sticky top-0 z-50 flex items-center justify-center gap-2 bg-[#1C1917] px-4 py-2 text-xs font-semibold text-[#FAF6EE]"
+          className="sticky top-0 z-50 flex items-center justify-center gap-2 bg-charcoal px-4 py-2 text-xs font-semibold text-cream"
         >
-          <WifiOff className="h-3.5 w-3.5 text-[#F97316]" />
+          <WifiOff className="h-3.5 w-3.5 text-orange-bright" />
           <span>{t("offline.banner")}</span>
         </div>
       )}
@@ -476,8 +476,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
               item.tone === "error"
                 ? "rounded-xl border border-red-200 bg-red-600 px-4 py-3 text-sm font-medium text-white shadow-lg"
                 : item.tone === "info"
-                  ? "rounded-xl border border-[#292524] bg-[#1C1917] px-4 py-3 text-sm font-medium text-[#FAF6EE] shadow-lg"
-                  : "rounded-xl border border-emerald-200 bg-[#15803D] px-4 py-3 text-sm font-medium text-white shadow-lg"
+                  ? "rounded-xl border border-[#292524] bg-charcoal px-4 py-3 text-sm font-medium text-cream shadow-lg"
+                  : "rounded-xl border border-emerald-200 bg-veg px-4 py-3 text-sm font-medium text-white shadow-lg"
             }
           >
             {item.message}

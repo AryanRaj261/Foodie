@@ -76,7 +76,7 @@ export default function FoodDetailPage() {
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
       <Link
         href={restaurant ? `/restaurants/${restaurant.slug}` : "/restaurants"}
-        className="mb-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#57534E] hover:text-[#EA580C]"
+        className="mb-6 inline-flex items-center gap-1.5 text-sm font-semibold text-charcoal-muted hover:text-orange-primary"
       >
         <ArrowLeft className="h-4 w-4" />
         {restaurant ? `Back to ${restaurant.name}` : "Back to restaurants"}
@@ -90,7 +90,7 @@ export default function FoodDetailPage() {
               <img
                 src={food.images[activeImage] || food.images[0]}
                 alt={food.name}
-                className="h-80 w-full object-cover transition-transform duration-700 hover:scale-105 sm:h-[420px]"
+                className="h-80 w-full object-cover transition-transform duration-700 hover:scale-105 sm:h-105"
               />
             </div>
           </TiltGlowCard>
@@ -103,7 +103,7 @@ export default function FoodDetailPage() {
                   onClick={() => setActiveImage(idx)}
                   className={cn(
                     "overflow-hidden rounded-xl border-2 transition-all",
-                    idx === activeImage ? "border-[#EA580C]" : "border-transparent opacity-70 hover:opacity-100",
+                    idx === activeImage ? "border-orange-primary" : "border-transparent opacity-70 hover:opacity-100",
                   )}
                 >
                   <img src={src} alt="" className="h-16 w-20 object-cover" />
@@ -121,37 +121,37 @@ export default function FoodDetailPage() {
               {food.isBestSeller && <Badge variant="orange">Bestseller</Badge>}
             </div>
             <Button type="button" variant="outline" size="sm" onClick={() => void toggleWishlist(food._id)}>
-              <Heart className={cn("h-4 w-4", wishlisted && "fill-[#EA580C] text-[#EA580C]")} />
+              <Heart className={cn("h-4 w-4", wishlisted && "fill-orange-primary text-orange-primary")} />
               {wishlisted ? "Saved" : "Wishlist"}
             </Button>
           </div>
 
           <div>
-            <h1 className="font-display text-3xl font-bold text-[#1C1917] sm:text-4xl">{food.name}</h1>
+            <h1 className="font-display text-3xl font-bold text-charcoal sm:text-4xl">{food.name}</h1>
             {restaurant && (
-              <Link href={`/restaurants/${restaurant.slug}`} className="mt-1 inline-block text-sm font-semibold text-[#EA580C] hover:underline">
+              <Link href={`/restaurants/${restaurant.slug}`} className="mt-1 inline-block text-sm font-semibold text-orange-primary hover:underline">
                 Prepared by {restaurant.name} · {restaurant.city}
               </Link>
             )}
           </div>
 
           <div className="flex flex-wrap items-center gap-4 text-sm">
-            <span className="inline-flex items-center gap-1 font-bold text-[#15803D]">
+            <span className="inline-flex items-center gap-1 font-bold text-veg">
               <Star className="h-4 w-4 fill-current" /> {food.rating.toFixed(1)} ({food.reviewCount})
             </span>
-            <span className="inline-flex items-center gap-1 text-[#57534E]">
-              <Clock className="h-4 w-4 text-[#EA580C]" /> {food.preparationTime} min prep
+            <span className="inline-flex items-center gap-1 text-charcoal-muted">
+              <Clock className="h-4 w-4 text-orange-primary" /> {food.preparationTime} min prep
             </span>
-            <span className="inline-flex items-center gap-1 text-[#57534E]">
-              <Flame className="h-4 w-4 text-[#EA580C]" /> {food.spiceLevel}
+            <span className="inline-flex items-center gap-1 text-charcoal-muted">
+              <Flame className="h-4 w-4 text-orange-primary" /> {food.spiceLevel}
             </span>
           </div>
 
-          <p className="text-sm leading-relaxed text-[#57534E]">{food.description}</p>
+          <p className="text-sm leading-relaxed text-charcoal-muted">{food.description}</p>
 
           {food.ingredients.length > 0 && (
             <div>
-              <h2 className="mb-2 text-xs font-bold uppercase tracking-wider text-[#57534E]">Key Ingredients</h2>
+              <h2 className="mb-2 text-xs font-bold uppercase tracking-wider text-charcoal-muted">Key Ingredients</h2>
               <div className="flex flex-wrap gap-2">
                 {food.ingredients.map((ing) => (
                   <Badge key={ing} variant="default">{ing}</Badge>
@@ -162,7 +162,7 @@ export default function FoodDetailPage() {
 
           {food.addons.length > 0 && (
             <div className="space-y-2.5">
-              <h2 className="text-xs font-bold uppercase tracking-wider text-[#57534E]">Add-ons &amp; Customizations</h2>
+              <h2 className="text-xs font-bold uppercase tracking-wider text-charcoal-muted">Add-ons &amp; Customizations</h2>
               {food.addons.map((addon) => {
                 const checked = selectedAddons.some((a) => a.name === addon.name);
                 return (
@@ -170,10 +170,10 @@ export default function FoodDetailPage() {
                     key={addon.name}
                     className={cn(
                       "flex cursor-pointer items-center justify-between rounded-xl border p-3 text-sm",
-                      checked ? "border-[#EA580C] bg-orange-50/50" : "border-[#E7DECB] bg-[#FFFDF9]",
+                      checked ? "border-orange-primary bg-orange-50/50" : "border-border-warm bg-cream-soft",
                     )}
                   >
-                    <span className="flex items-center gap-2 font-medium text-[#1C1917]">
+                    <span className="flex items-center gap-2 font-medium text-charcoal">
                       <input
                         type="checkbox"
                         checked={checked}
@@ -182,7 +182,7 @@ export default function FoodDetailPage() {
                             checked ? prev.filter((a) => a.name !== addon.name) : [...prev, addon],
                           )
                         }
-                        className="accent-[#EA580C]"
+                        className="accent-orange-primary"
                       />
                       {addon.name}
                     </span>
@@ -193,13 +193,13 @@ export default function FoodDetailPage() {
             </div>
           )}
 
-          <div className="flex flex-wrap items-center gap-4 border-t border-[#E7DECB] pt-5">
-            <div className="inline-flex items-center gap-3 rounded-xl border border-[#E7DECB] bg-[#FFFDF9] px-3 py-2">
+          <div className="flex flex-wrap items-center gap-4 border-t border-border-warm pt-5">
+            <div className="inline-flex items-center gap-3 rounded-xl border border-border-warm bg-cream-soft px-3 py-2">
               <button
                 type="button"
                 onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                 aria-label="Decrease quantity"
-                className="p-1 hover:text-[#EA580C]"
+                className="p-1 hover:text-orange-primary"
               >
                 <Minus className="h-4 w-4" />
               </button>
@@ -208,7 +208,7 @@ export default function FoodDetailPage() {
                 type="button"
                 onClick={() => setQuantity((q) => Math.min(20, q + 1))}
                 aria-label="Increase quantity"
-                className="p-1 hover:text-[#EA580C]"
+                className="p-1 hover:text-orange-primary"
               >
                 <Plus className="h-4 w-4" />
               </button>
@@ -229,8 +229,8 @@ export default function FoodDetailPage() {
 
       {/* Related Dishes */}
       {related.length > 0 && (
-        <section className="mt-16 border-t border-[#E7DECB] pt-10">
-          <h2 className="mb-6 font-display text-2xl font-bold text-[#1C1917]">Pairs Well With</h2>
+        <section className="mt-16 border-t border-border-warm pt-10">
+          <h2 className="mb-6 font-display text-2xl font-bold text-charcoal">Pairs Well With</h2>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {related.map((item) => (
               <FoodCard key={item._id} food={item} />

@@ -55,8 +55,8 @@ function VerifyEmailInner() {
         <CardContent>
           {verified ? (
             <div className="space-y-4 text-center">
-              <CheckCircle2 className="mx-auto h-12 w-12 text-[#15803D]" />
-              <p className="font-semibold text-[#1C1917]">Your email is verified!</p>
+              <CheckCircle2 className="mx-auto h-12 w-12 text-veg" />
+              <p className="font-semibold text-charcoal">Your email is verified!</p>
               <Button asChild><Link href="/dashboard">Go to Dashboard</Link></Button>
             </div>
           ) : (

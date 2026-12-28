@@ -55,8 +55,8 @@ export default function CartPage() {
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-[#EA580C]">Shopping Cart</p>
-          <h1 className="font-display text-4xl font-bold text-[#1C1917]">
+          <p className="text-xs font-bold uppercase tracking-widest text-orange-primary">Shopping Cart</p>
+          <h1 className="font-display text-4xl font-bold text-charcoal">
             Your Bag {cart.restaurant ? `· ${cart.restaurant.name}` : ""}
           </h1>
         </div>
@@ -91,24 +91,24 @@ export default function CartPage() {
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
                       <VegIndicator isVeg={item.isVeg} />
-                      <h3 className="font-display text-lg font-bold text-[#1C1917]">{item.name}</h3>
+                      <h3 className="font-display text-lg font-bold text-charcoal">{item.name}</h3>
                     </div>
                     {item.selectedAddons.length > 0 && (
-                      <p className="mt-1 text-xs text-[#57534E]">
+                      <p className="mt-1 text-xs text-charcoal-muted">
                         Add-ons: {item.selectedAddons.map((a) => `${a.name} (+${formatINR(a.price)})`).join(", ")}
                       </p>
                     )}
-                    <p className="mt-2 text-sm font-bold text-[#1C1917]">
+                    <p className="mt-2 text-sm font-bold text-charcoal">
                       {formatINR((item.unitPrice + addonsTotal) * item.quantity)}
                     </p>
                   </div>
                   <div className="flex items-center gap-3">
-                    <div className="inline-flex items-center gap-2 rounded-xl border border-[#E7DECB] bg-[#FAF6EE] px-2 py-1">
+                    <div className="inline-flex items-center gap-2 rounded-xl border border-border-warm bg-cream px-2 py-1">
                       <button
                         type="button"
                         onClick={() => void updateCartQty(item._id, item.quantity - 1)}
                         aria-label="Decrease"
-                        className="p-1 hover:text-[#EA580C]"
+                        className="p-1 hover:text-orange-primary"
                       >
                         <Minus className="h-4 w-4" />
                       </button>
@@ -117,7 +117,7 @@ export default function CartPage() {
                         type="button"
                         onClick={() => void updateCartQty(item._id, item.quantity + 1)}
                         aria-label="Increase"
-                        className="p-1 hover:text-[#EA580C]"
+                        className="p-1 hover:text-orange-primary"
                       >
                         <Plus className="h-4 w-4" />
                       </button>
@@ -151,7 +151,7 @@ export default function CartPage() {
                   className="flex gap-2"
                 >
                   <div className="relative flex-1">
-                    <Tag className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#EA580C]" />
+                    <Tag className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-orange-primary" />
                     <Input
                       value={couponInput}
                       onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
@@ -164,14 +164,14 @@ export default function CartPage() {
 
                 {coupons.length > 0 && (
                   <div className="space-y-1.5">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#57534E]">Available Offers</p>
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-charcoal-muted">Available Offers</p>
                     <div className="flex flex-wrap gap-2">
                       {coupons.map((c) => (
                         <button
                           key={c._id}
                           type="button"
                           onClick={() => void handleApply(c.code)}
-                          className="rounded-lg border border-dashed border-[#EA580C] bg-orange-50/70 px-2.5 py-1 text-xs font-bold text-[#C2410C] hover:bg-orange-100"
+                          className="rounded-lg border border-dashed border-orange-primary bg-orange-50/70 px-2.5 py-1 text-xs font-bold text-[#C2410C] hover:bg-orange-100"
                         >
                           {c.code} · {c.discountType === "PERCENT" ? `${c.value}% OFF` : `₹${c.value} OFF`}
                         </button>
@@ -180,30 +180,30 @@ export default function CartPage() {
                   </div>
                 )}
 
-                <div className="space-y-2 border-t border-[#E7DECB] pt-4 text-sm">
-                  <div className="flex justify-between text-[#57534E]">
+                <div className="space-y-2 border-t border-border-warm pt-4 text-sm">
+                  <div className="flex justify-between text-charcoal-muted">
                     <span>Item Subtotal</span>
                     <span>{formatINR(cart.pricing.subtotal)}</span>
                   </div>
                   {cart.pricing.discount > 0 && (
-                    <div className="flex justify-between font-semibold text-[#15803D]">
+                    <div className="flex justify-between font-semibold text-veg">
                       <span>Coupon Discount ({cart.couponCode})</span>
                       <span>-{formatINR(cart.pricing.discount)}</span>
                     </div>
                   )}
-                  <div className="flex justify-between text-[#57534E]">
+                  <div className="flex justify-between text-charcoal-muted">
                     <span>Delivery Fee</span>
                     <span>{cart.pricing.deliveryFee === 0 ? "FREE" : formatINR(cart.pricing.deliveryFee)}</span>
                   </div>
-                  <div className="flex justify-between text-[#57534E]">
+                  <div className="flex justify-between text-charcoal-muted">
                     <span>GST (5%)</span>
                     <span>{formatINR(cart.pricing.tax)}</span>
                   </div>
-                  <div className="flex justify-between text-[#57534E]">
+                  <div className="flex justify-between text-charcoal-muted">
                     <span>Platform Fee</span>
                     <span>{formatINR(cart.pricing.platformFee)}</span>
                   </div>
-                  <div className="flex justify-between border-t border-[#E7DECB] pt-3 text-lg font-bold text-[#1C1917]">
+                  <div className="flex justify-between border-t border-border-warm pt-3 text-lg font-bold text-charcoal">
                     <span>Total Payable</span>
                     <span>{formatINR(cart.pricing.total)}</span>
                   </div>

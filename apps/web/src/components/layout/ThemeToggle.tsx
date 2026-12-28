@@ -28,7 +28,7 @@ export function ThemeToggle({ variant = "pill", className }: ThemeToggleProps) {
         role="radiogroup"
         aria-label="Theme preference"
         className={cn(
-          "inline-flex items-center gap-1 rounded-xl border border-[#E7DECB] bg-[#F3EADC] p-1",
+          "inline-flex items-center gap-1 rounded-xl border border-border-warm bg-cream-warm p-1",
           className,
         )}
       >
@@ -44,13 +44,13 @@ export function ThemeToggle({ variant = "pill", className }: ThemeToggleProps) {
               onClick={() => setTheme(m.id)}
               className={cn(
                 "relative inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors",
-                active ? "text-white" : "text-[#57534E] hover:text-[#1C1917]",
+                active ? "text-white" : "text-charcoal-muted hover:text-charcoal",
               )}
             >
               {active && (
                 <motion.span
                   layoutId="fh-theme-segment"
-                  className="absolute inset-0 -z-0 rounded-lg bg-gradient-to-b from-[#F97316] to-[#EA580C] shadow-sm"
+                  className="absolute inset-0 z-0 rounded-lg bg-linear-to-b from-orange-bright to-orange-primary shadow-sm"
                   transition={{ type: "spring", stiffness: 400, damping: 30 }}
                 />
               )}
@@ -74,7 +74,7 @@ export function ThemeToggle({ variant = "pill", className }: ThemeToggleProps) {
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       title={isDark ? "Dark mode active — click for Light mode" : "Light mode active — click for Dark mode"}
       className={cn(
-        "fh-pill-3d inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border border-[#E7DECB] bg-[#FFFDF9] px-3 text-xs font-bold text-[#1C1917] transition-all hover:border-[#EA580C]/70 hover:text-[#EA580C]",
+        "fh-pill-3d inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border border-border-warm bg-cream-soft px-3 text-xs font-bold text-charcoal transition-all hover:border-orange-primary/70 hover:text-orange-primary",
         className,
       )}
     >
@@ -88,7 +88,7 @@ export function ThemeToggle({ variant = "pill", className }: ThemeToggleProps) {
         {isDark ? (
           <Sun className="h-3.5 w-3.5 text-[#F59E0B]" />
         ) : (
-          <Moon className="h-3.5 w-3.5 text-[#EA580C]" />
+          <Moon className="h-3.5 w-3.5 text-orange-primary" />
         )}
       </motion.span>
       <span>{isDark ? "Light" : "Dark"}</span>

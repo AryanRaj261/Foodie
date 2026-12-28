@@ -369,14 +369,14 @@ export default function RestaurantDashboardPage() {
           {/* Recent Orders Photo Table */}
           <Card className="p-5">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-sm font-bold text-[#1C1917]">Recent Kitchen Orders</h3>
+              <h3 className="text-sm font-bold text-charcoal">Recent Kitchen Orders</h3>
               <Button type="button" size="sm" variant="outline" onClick={() => setTab("orders")}>
                 See All Orders
               </Button>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="border-b border-[#E7DECB] text-[#78716C]">
+                <thead className="border-b border-border-warm text-[#78716C]">
                   <tr>
                     <th className="pb-2.5">Order ID</th>
                     <th className="pb-2.5">Dish</th>
@@ -385,25 +385,25 @@ export default function RestaurantDashboardPage() {
                     <th className="pb-2.5 text-right">Kitchen Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E7DECB]/60">
+                <tbody className="divide-y divide-border-warm/60">
                   {filteredOrders.slice(0, 5).map((order) => {
                     const firstItem = order.items[0];
                     const meta = ORDER_STATUS_META[order.status] ?? { label: order.status, color: "bg-stone-100", step: 0 };
                     return (
-                      <tr key={order._id} className="hover:bg-[#FAF6EE]/60">
-                        <td className="py-3 font-bold text-[#1C1917]">{order.orderNumber}</td>
+                      <tr key={order._id} className="hover:bg-cream/60">
+                        <td className="py-3 font-bold text-charcoal">{order.orderNumber}</td>
                         <td className="py-3">
                           <div className="flex items-center gap-2.5">
                             {firstItem?.image && (
                               <img src={firstItem.image} alt="" className="h-9 w-9 rounded-lg object-cover" />
                             )}
                             <div>
-                              <p className="font-semibold text-[#1C1917]">{firstItem?.name || "Order Items"}</p>
+                              <p className="font-semibold text-charcoal">{firstItem?.name || "Order Items"}</p>
                               <p className="text-[11px] text-[#78716C]">{order.items.length} line(s)</p>
                             </div>
                           </div>
                         </td>
-                        <td className="py-3 font-bold text-[#1C1917]">{formatINR(order.total)}</td>
+                        <td className="py-3 font-bold text-charcoal">{formatINR(order.total)}</td>
                         <td className="py-3">
                           <span className={cn("rounded-full border px-2.5 py-0.5 text-[10px] font-bold", meta.color)}>
                             {meta.label}
@@ -441,7 +441,7 @@ export default function RestaurantDashboardPage() {
       {data && tab === "orders" && (
         <div className="space-y-4">
           {filteredOrders.length === 0 ? (
-            <Card className="p-10 text-center text-sm text-[#57534E]">No orders found.</Card>
+            <Card className="p-10 text-center text-sm text-charcoal-muted">No orders found.</Card>
           ) : (
             filteredOrders.map((order) => {
               const meta = ORDER_STATUS_META[order.status] ?? { label: order.status, color: "bg-stone-100", step: 0 };
@@ -456,10 +456,10 @@ export default function RestaurantDashboardPage() {
                           {meta.label}
                         </span>
                       </div>
-                      <p className="mt-1 text-xs text-[#57534E]">
+                      <p className="mt-1 text-xs text-charcoal-muted">
                         {rest?.name} · {formatDateTime(order.createdAt)} · {order.paymentMethod} ({order.paymentStatus})
                       </p>
-                      <ul className="mt-2 space-y-0.5 text-sm text-[#1C1917]">
+                      <ul className="mt-2 space-y-0.5 text-sm text-charcoal">
                         {order.items.map((i, idx) => (
                           <li key={idx}>{i.quantity}× {i.name} — {formatINR(i.lineTotal)}</li>
                         ))}
@@ -500,7 +500,7 @@ export default function RestaurantDashboardPage() {
         <div className="grid gap-6 lg:grid-cols-12">
           <Card className="h-fit lg:col-span-5">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2"><Plus className="h-5 w-5 text-[#EA580C]" /> Add New Dish</CardTitle>
+              <CardTitle className="flex items-center gap-2"><Plus className="h-5 w-5 text-orange-primary" /> Add New Dish</CardTitle>
             </CardHeader>
             <CardContent>
               <form onSubmit={handleCreateFood} className="space-y-3">
@@ -538,7 +538,7 @@ export default function RestaurantDashboardPage() {
                 <div>
                   <Label>Dish Image URL or Upload</Label>
                   <Input required value={foodForm.image} onChange={(e) => setFoodForm({ ...foodForm, image: e.target.value })} className="mt-1" />
-                  <label className="mt-2 inline-flex cursor-pointer items-center gap-1.5 text-xs font-bold text-[#EA580C]">
+                  <label className="mt-2 inline-flex cursor-pointer items-center gap-1.5 text-xs font-bold text-orange-primary">
                     <Upload className="h-3.5 w-3.5" />
                     {uploading ? "Uploading..." : "Upload image file (max 5 MB)"}
                     <input type="file" accept="image/*" onChange={handleImageUpload} className="hidden" />
@@ -546,11 +546,11 @@ export default function RestaurantDashboardPage() {
                 </div>
                 <div className="flex gap-4 text-xs font-semibold">
                   <label className="inline-flex items-center gap-1.5">
-                    <input type="checkbox" checked={foodForm.isVeg} onChange={(e) => setFoodForm({ ...foodForm, isVeg: e.target.checked })} className="accent-[#15803D]" />
+                    <input type="checkbox" checked={foodForm.isVeg} onChange={(e) => setFoodForm({ ...foodForm, isVeg: e.target.checked })} className="accent-veg" />
                     Vegetarian
                   </label>
                   <label className="inline-flex items-center gap-1.5">
-                    <input type="checkbox" checked={foodForm.isBestSeller} onChange={(e) => setFoodForm({ ...foodForm, isBestSeller: e.target.checked })} className="accent-[#EA580C]" />
+                    <input type="checkbox" checked={foodForm.isBestSeller} onChange={(e) => setFoodForm({ ...foodForm, isBestSeller: e.target.checked })} className="accent-orange-primary" />
                     Mark Bestseller
                   </label>
                 </div>
@@ -570,7 +570,7 @@ export default function RestaurantDashboardPage() {
                       <VegIndicator isVeg={food.isVeg} />
                       <h3 className="truncate text-sm font-bold">{food.name}</h3>
                     </div>
-                    <p className="text-xs text-[#57534E]">
+                    <p className="text-xs text-charcoal-muted">
                       {formatINR(food.price)} · {food.isAvailable ? `In stock (${food.stockCount ?? 0})` : "Sold out / Paused"}
                     </p>
                   </div>
@@ -601,7 +601,7 @@ export default function RestaurantDashboardPage() {
                     <h3 className="font-display text-lg font-bold">{r.name}</h3>
                     <Badge variant={r.approvalStatus === "APPROVED" ? "veg" : "orange"}>{r.approvalStatus}</Badge>
                   </div>
-                  <p className="text-xs text-[#57534E]">{r.address}, {r.city}</p>
+                  <p className="text-xs text-charcoal-muted">{r.address}, {r.city}</p>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <Button type="button" size="sm" variant="secondary" onClick={() => void toggleTempClosure(r)}>

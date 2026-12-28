@@ -296,14 +296,14 @@ export default function AdminDashboardPage() {
           {data.queueHealth && (
             <Card className="p-5">
               <div className="mb-3 flex items-center justify-between">
-                <h3 className="text-sm font-bold text-[#1C1917]">Background Job &amp; Notification Queue Health</h3>
+                <h3 className="text-sm font-bold text-charcoal">Background Job &amp; Notification Queue Health</h3>
                 <Badge variant="veg">{data.queueHealth.engine || "durable"}</Badge>
               </div>
               <div className="grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
-                <div className="rounded-xl bg-[#FAF6EE] p-3"><span className="text-xs text-[#57534E]">Completed</span><p className="font-bold text-[#15803D]">{data.queueHealth.completed}</p></div>
-                <div className="rounded-xl bg-[#FAF6EE] p-3"><span className="text-xs text-[#57534E]">Pending</span><p className="font-bold">{data.queueHealth.pending}</p></div>
-                <div className="rounded-xl bg-[#FAF6EE] p-3"><span className="text-xs text-[#57534E]">Retrying</span><p className="font-bold text-amber-700">{data.queueHealth.failed}</p></div>
-                <div className="rounded-xl bg-[#FAF6EE] p-3"><span className="text-xs text-[#57534E]">Dead Letter</span><p className="font-bold text-red-600">{data.queueHealth.deadLetter}</p></div>
+                <div className="rounded-xl bg-cream p-3"><span className="text-xs text-charcoal-muted">Completed</span><p className="font-bold text-veg">{data.queueHealth.completed}</p></div>
+                <div className="rounded-xl bg-cream p-3"><span className="text-xs text-charcoal-muted">Pending</span><p className="font-bold">{data.queueHealth.pending}</p></div>
+                <div className="rounded-xl bg-cream p-3"><span className="text-xs text-charcoal-muted">Retrying</span><p className="font-bold text-amber-700">{data.queueHealth.failed}</p></div>
+                <div className="rounded-xl bg-cream p-3"><span className="text-xs text-charcoal-muted">Dead Letter</span><p className="font-bold text-red-600">{data.queueHealth.deadLetter}</p></div>
               </div>
             </Card>
           )}
@@ -311,12 +311,12 @@ export default function AdminDashboardPage() {
           {/* Recent Orders Summary Table */}
           <Card className="p-5">
             <div className="mb-4 flex items-center justify-between">
-              <h3 className="text-sm font-bold text-[#1C1917]">Recent Marketplace Orders</h3>
+              <h3 className="text-sm font-bold text-charcoal">Recent Marketplace Orders</h3>
               <Button type="button" size="sm" variant="outline" onClick={() => setTab("orders")}>See All Orders</Button>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="border-b border-[#E7DECB] text-[#78716C]">
+                <thead className="border-b border-border-warm text-[#78716C]">
                   <tr>
                     <th className="pb-2.5">Order ID</th>
                     <th className="pb-2.5">Items</th>
@@ -325,20 +325,20 @@ export default function AdminDashboardPage() {
                     <th className="pb-2.5 text-right">Details</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E7DECB]/60">
+                <tbody className="divide-y divide-border-warm/60">
                   {filteredOrders.slice(0, 5).map((o) => {
                     const meta = ORDER_STATUS_META[o.status] ?? { label: o.status, color: "bg-stone-100", step: 0 };
                     const first = o.items[0];
                     return (
-                      <tr key={o._id} className="hover:bg-[#FAF6EE]/60">
-                        <td className="py-3 font-bold text-[#1C1917]">{o.orderNumber}</td>
+                      <tr key={o._id} className="hover:bg-cream/60">
+                        <td className="py-3 font-bold text-charcoal">{o.orderNumber}</td>
                         <td className="py-3">
                           <div className="flex items-center gap-2">
                             {first?.image && <img src={first.image} alt="" className="h-8 w-8 rounded-lg object-cover" />}
-                            <span className="font-semibold text-[#1C1917]">{first?.name || "Order"}</span>
+                            <span className="font-semibold text-charcoal">{first?.name || "Order"}</span>
                           </div>
                         </td>
-                        <td className="py-3 font-bold text-[#1C1917]">{formatINR(o.total)}</td>
+                        <td className="py-3 font-bold text-charcoal">{formatINR(o.total)}</td>
                         <td className="py-3">
                           <span className={cn("rounded-full border px-2.5 py-0.5 text-[10px] font-bold", meta.color)}>
                             {meta.label}
@@ -367,7 +367,7 @@ export default function AdminDashboardPage() {
               <Card key={o._id} className="flex flex-wrap items-center justify-between gap-4 p-4">
                 <div>
                   <p className="font-bold">{o.orderNumber} · {formatINR(o.total)}</p>
-                  <p className="text-xs text-[#57534E]">
+                  <p className="text-xs text-charcoal-muted">
                     {formatDateTime(o.createdAt)} · {o.status} · {o.paymentMethod} ({o.paymentStatus})
                   </p>
                 </div>
@@ -390,7 +390,7 @@ export default function AdminDashboardPage() {
                           notify(err instanceof Error ? err.message : "Assignment failed", "error");
                         }
                       }}
-                      className="fh-input-3d h-9 rounded-xl px-2.5 text-xs font-semibold text-[#1C1917]"
+                      className="fh-input-3d h-9 rounded-xl px-2.5 text-xs font-semibold text-charcoal"
                     >
                       <option value="">Manual Assign Partner...</option>
                       {partners.map((p) => (
@@ -419,7 +419,7 @@ export default function AdminDashboardPage() {
                     {r.approvalStatus}
                   </Badge>
                 </div>
-                <p className="text-xs text-[#57534E]">{r.city} · {r.cuisines.join(", ")}</p>
+                <p className="text-xs text-charcoal-muted">{r.city} · {r.cuisines.join(", ")}</p>
               </div>
               <div className="flex gap-2">
                 <Button size="sm" variant="veg" onClick={() => void setApproval(r._id, "APPROVED")}>
@@ -440,7 +440,7 @@ export default function AdminDashboardPage() {
             <Card key={u._id} className="flex flex-wrap items-center justify-between gap-4 p-4">
               <div>
                 <p className="font-bold">{u.name}</p>
-                <p className="text-xs text-[#57534E]">{u.email}</p>
+                <p className="text-xs text-charcoal-muted">{u.email}</p>
               </div>
               <select
                 value={u.role}
@@ -466,7 +466,7 @@ export default function AdminDashboardPage() {
                 <p className="font-bold">
                   {p.orderId?.orderNumber || "Order"} · {formatINR(p.amount)} ({p.gateway})
                 </p>
-                <p className="text-xs text-[#57534E]">
+                <p className="text-xs text-charcoal-muted">
                   {p.userId?.email} · Status: <b>{p.status}</b> {p.refundId ? `· Ref ${p.refundId}` : ""}
                 </p>
               </div>
@@ -483,15 +483,15 @@ export default function AdminDashboardPage() {
       {data && tab === "tickets" && (
         <div className="space-y-3">
           {(data.tickets ?? []).length === 0 ? (
-            <Card className="p-8 text-center text-sm text-[#57534E]">No support tickets raised yet.</Card>
+            <Card className="p-8 text-center text-sm text-charcoal-muted">No support tickets raised yet.</Card>
           ) : (
             (data.tickets ?? []).map((tkt) => (
               <Card key={tkt._id} className="space-y-3 p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p className="text-xs font-bold text-[#EA580C]">{tkt.ticketNumber} · {tkt.category} · {tkt.priority}</p>
+                    <p className="text-xs font-bold text-orange-primary">{tkt.ticketNumber} · {tkt.category} · {tkt.priority}</p>
                     <h3 className="font-display text-lg font-bold">{tkt.subject}</h3>
-                    <p className="text-xs text-[#57534E]">{tkt.description}</p>
+                    <p className="text-xs text-charcoal-muted">{tkt.description}</p>
                   </div>
                   <div className="flex items-center gap-2">
                     <Badge variant={tkt.status === "RESOLVED" ? "veg" : "orange"}>{tkt.status}</Badge>
@@ -525,10 +525,10 @@ export default function AdminDashboardPage() {
             <CardTitle className="mb-3 text-lg">Feature Flags &amp; Safe Rollouts</CardTitle>
             <div className="space-y-3">
               {(data.featureFlags ?? []).map((flag) => (
-                <div key={flag.key} className="flex items-center justify-between gap-3 rounded-xl border border-[#E7DECB] bg-[#FAF6EE]/70 p-3">
+                <div key={flag.key} className="flex items-center justify-between gap-3 rounded-xl border border-border-warm bg-cream/70 p-3">
                   <div className="min-w-0">
-                    <p className="text-sm font-bold text-[#1C1917]">{flag.name}</p>
-                    <p className="text-xs text-[#57534E]">{flag.description}</p>
+                    <p className="text-sm font-bold text-charcoal">{flag.name}</p>
+                    <p className="text-xs text-charcoal-muted">{flag.description}</p>
                     <p className="mt-0.5 text-[11px] font-semibold text-[#78716C]">Rollout: {flag.rolloutPercentage}% · key: <code>{flag.key}</code></p>
                   </div>
                   <Button
@@ -555,14 +555,14 @@ export default function AdminDashboardPage() {
             <CardTitle className="mb-3 text-lg">Audit Logs (Admin &amp; Restaurant Activity)</CardTitle>
             <div className="max-h-96 space-y-2 overflow-y-auto">
               {(data.auditLogs ?? []).length === 0 ? (
-                <p className="text-sm text-[#57534E]">No audit events recorded yet.</p>
+                <p className="text-sm text-charcoal-muted">No audit events recorded yet.</p>
               ) : (
                 (data.auditLogs ?? []).map((log) => (
-                  <div key={log._id} className="flex items-start justify-between gap-3 border-b border-[#E7DECB]/60 pb-2 text-xs last:border-0">
+                  <div key={log._id} className="flex items-start justify-between gap-3 border-b border-border-warm/60 pb-2 text-xs last:border-0">
                     <div>
-                      <span className="font-bold text-[#EA580C]">{log.action}</span>{" "}
-                      <span className="text-[#1C1917]">on {log.resourceType}</span>
-                      <p className="text-[#57534E]">{log.actorEmail} ({log.actorRole})</p>
+                      <span className="font-bold text-orange-primary">{log.action}</span>{" "}
+                      <span className="text-charcoal">on {log.resourceType}</span>
+                      <p className="text-charcoal-muted">{log.actorEmail} ({log.actorRole})</p>
                     </div>
                     <span className="shrink-0 text-[#78716C]">{formatDateTime(log.createdAt)}</span>
                   </div>
@@ -590,12 +590,12 @@ export default function AdminDashboardPage() {
                 </div>
                 <Button type="submit" size="sm" className="w-full">Add Coupon</Button>
               </form>
-              <div className="space-y-2 border-t border-[#E7DECB] pt-3">
+              <div className="space-y-2 border-t border-border-warm pt-3">
                 {data.coupons.map((c) => (
                   <div key={c._id} className="flex items-center justify-between text-xs">
                     <span><b>{c.code}</b> ({c.isActive ? "Active" : "Paused"})</span>
                     <div className="flex gap-1">
-                      <button type="button" onClick={() => void apiFetch(`/admin/coupons/${c._id}/toggle`, { method: "PATCH" }).then(load)} className="font-bold text-[#EA580C]">Toggle</button>
+                      <button type="button" onClick={() => void apiFetch(`/admin/coupons/${c._id}/toggle`, { method: "PATCH" }).then(load)} className="font-bold text-orange-primary">Toggle</button>
                       <button type="button" onClick={() => void apiFetch(`/admin/coupons/${c._id}`, { method: "DELETE" }).then(load)} aria-label="Delete coupon"><Trash2 className="h-3.5 w-3.5 text-red-600" /></button>
                     </div>
                   </div>
@@ -612,7 +612,7 @@ export default function AdminDashboardPage() {
                 <div><Label>Image URL</Label><Input required value={categoryForm.image} onChange={(e) => setCategoryForm({ ...categoryForm, image: e.target.value })} /></div>
                 <Button type="submit" size="sm" className="w-full">Add Category</Button>
               </form>
-              <div className="space-y-2 border-t border-[#E7DECB] pt-3">
+              <div className="space-y-2 border-t border-border-warm pt-3">
                 {data.categories.map((c) => (
                   <div key={c._id} className="flex items-center justify-between text-xs">
                     <span className="font-semibold">{c.name}</span>
@@ -632,7 +632,7 @@ export default function AdminDashboardPage() {
                 <Input placeholder="Coupon code" value={bannerForm.couponCode} onChange={(e) => setBannerForm({ ...bannerForm, couponCode: e.target.value.toUpperCase() })} />
                 <Button type="submit" size="sm" className="w-full">Publish Banner</Button>
               </form>
-              <div className="space-y-2 border-t border-[#E7DECB] pt-3">
+              <div className="space-y-2 border-t border-border-warm pt-3">
                 {data.banners.map((b) => (
                   <div key={b._id} className="flex items-center justify-between gap-2 text-xs">
                     <span className="truncate font-semibold">{b.title}</span>

@@ -33,16 +33,16 @@ export default function ForgotPasswordPage() {
     <div className="mx-auto max-w-md px-4 py-14">
       <Card>
         <CardHeader>
-          <p className="text-xs font-bold uppercase tracking-widest text-[#EA580C]">Account Recovery</p>
+          <p className="text-xs font-bold uppercase tracking-widest text-orange-primary">Account Recovery</p>
           <CardTitle className="text-3xl">Forgot Password</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           {sent ? (
-            <div className="space-y-3 rounded-xl border border-[#E7DECB] bg-[#FAF6EE] p-4 text-sm">
-              <p className="font-semibold text-[#1C1917]">Reset instructions generated.</p>
+            <div className="space-y-3 rounded-xl border border-border-warm bg-cream p-4 text-sm">
+              <p className="font-semibold text-charcoal">Reset instructions generated.</p>
               {devResetToken && (
                 <>
-                  <p className="text-xs text-[#57534E]">Dev reset token:</p>
+                  <p className="text-xs text-charcoal-muted">Dev reset token:</p>
                   <code className="block break-all rounded-lg bg-white p-2 text-xs">{devResetToken}</code>
                   <Button asChild size="sm">
                     <Link href={`/reset-password?token=${encodeURIComponent(devResetToken)}`}>
@@ -61,8 +61,8 @@ export default function ForgotPasswordPage() {
               <Button type="submit" size="lg" className="w-full">Send Reset Token</Button>
             </form>
           )}
-          <p className="text-center text-sm text-[#57534E]">
-            <Link href="/login" className="font-bold text-[#EA580C] hover:underline">Back to Sign in</Link>
+          <p className="text-center text-sm text-charcoal-muted">
+            <Link href="/login" className="font-bold text-orange-primary hover:underline">Back to Sign in</Link>
           </p>
         </CardContent>
       </Card>

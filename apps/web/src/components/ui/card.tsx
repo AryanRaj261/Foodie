@@ -15,7 +15,7 @@ export function Card({ className, onMouseMove, ...props }: React.HTMLAttributes<
     <div
       onMouseMove={handleMouseMove}
       className={cn(
-        "fh-glow-tile fh-glass rounded-2xl text-[#1C1917]",
+        "fh-glow-tile fh-glass rounded-2xl text-charcoal",
         className,
       )}
       {...props}

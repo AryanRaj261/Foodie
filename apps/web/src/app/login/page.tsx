@@ -50,7 +50,7 @@ export default function LoginPage() {
     <div className="mx-auto max-w-md px-4 py-14">
       <Card>
         <CardHeader>
-          <p className="text-xs font-bold uppercase tracking-widest text-[#EA580C]">Welcome Back</p>
+          <p className="text-xs font-bold uppercase tracking-widest text-orange-primary">Welcome Back</p>
           <CardTitle className="text-3xl">Sign in to FoodieHub</CardTitle>
         </CardHeader>
         <CardContent className="space-y-5">
@@ -70,7 +70,7 @@ export default function LoginPage() {
             <div>
               <div className="flex items-center justify-between">
                 <Label htmlFor="login-password">Password</Label>
-                <Link href="/forgot-password" className="text-xs font-semibold text-[#EA580C] hover:underline">
+                <Link href="/forgot-password" className="text-xs font-semibold text-orange-primary hover:underline">
                   Forgot password?
                 </Link>
               </div>
@@ -90,8 +90,8 @@ export default function LoginPage() {
             </Button>
           </form>
 
-          <div className="rounded-xl border border-[#E7DECB] bg-[#FAF6EE] p-3.5 space-y-2">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#57534E]">
+          <div className="rounded-xl border border-border-warm bg-cream p-3.5 space-y-2">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-charcoal-muted">
               Development Seed Accounts (Password@123)
             </p>
             <div className="grid grid-cols-2 gap-2">
@@ -103,7 +103,7 @@ export default function LoginPage() {
                     setEmail(acc.email);
                     setPassword("Password@123");
                   }}
-                  className="rounded-lg border border-[#E7DECB] bg-[#FFFDF9] px-2.5 py-1.5 text-left text-xs font-semibold text-[#1C1917] hover:border-[#EA580C]"
+                  className="rounded-lg border border-border-warm bg-cream-soft px-2.5 py-1.5 text-left text-xs font-semibold text-charcoal hover:border-orange-primary"
                 >
                   {acc.label}
                 </button>
@@ -111,9 +111,9 @@ export default function LoginPage() {
             </div>
           </div>
 
-          <p className="text-center text-sm text-[#57534E]">
+          <p className="text-center text-sm text-charcoal-muted">
             New to FoodieHub?{" "}
-            <Link href="/register" className="font-bold text-[#EA580C] hover:underline">
+            <Link href="/register" className="font-bold text-orange-primary hover:underline">
               Create an account
             </Link>
           </p>

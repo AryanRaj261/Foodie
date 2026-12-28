@@ -9,18 +9,18 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-gradient-to-b from-[#F97316] to-[#EA580C] text-white border border-orange-400/50 shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_3px_0_#B43C09,0_12px_24px_-8px_rgba(234,88,12,0.72)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.55),0_4px_0_#B43C09,0_16px_32px_-8px_rgba(234,88,12,0.85)] active:shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_1px_0_#B43C09]",
+          "bg-linear-to-b from-orange-bright to-orange-primary text-white border border-orange-400/50 shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_3px_0_#B43C09,0_12px_24px_-8px_rgba(234,88,12,0.72)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.55),0_4px_0_#B43C09,0_16px_32px_-8px_rgba(234,88,12,0.85)] active:shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_1px_0_#B43C09]",
         dark:
-          "bg-gradient-to-b from-[#292524] to-[#1C1917] text-[#FAF6EE] border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_3px_0_#0C0A09,0_12px_24px_-10px_rgba(12,10,9,0.65)] hover:brightness-110",
+          "bg-linear-to-b from-[#292524] to-charcoal text-cream border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_3px_0_#0C0A09,0_12px_24px_-10px_rgba(12,10,9,0.65)] hover:brightness-110",
         outline:
-          "border border-white/80 bg-[#FFFDF9]/82 backdrop-blur-md text-[#1C1917] shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_2.5px_0_rgba(214,198,173,0.7),0_8px_20px_-10px_rgba(28,25,23,0.14)] hover:border-[#EA580C]/70 hover:text-[#EA580C] hover:shadow-[0_3px_0_rgba(234,88,12,0.25),0_12px_26px_-10px_rgba(234,88,12,0.3)]",
+          "border border-white/80 bg-cream-soft/82 backdrop-blur-md text-charcoal shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_2.5px_0_rgba(214,198,173,0.7),0_8px_20px_-10px_rgba(28,25,23,0.14)] hover:border-orange-primary/70 hover:text-orange-primary hover:shadow-[0_3px_0_rgba(234,88,12,0.25),0_12px_26px_-10px_rgba(234,88,12,0.3)]",
         secondary:
-          "bg-gradient-to-b from-[#F7F0E4] to-[#EDE2CF] text-[#1C1917] border border-white/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_2.5px_0_rgba(209,192,165,0.7)] hover:brightness-[0.98]",
-        ghost: "text-[#1C1917] hover:bg-[#F3EADC]/80",
+          "bg-linear-to-b from-[#F7F0E4] to-[#EDE2CF] text-charcoal border border-white/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_2.5px_0_rgba(209,192,165,0.7)] hover:brightness-[0.98]",
+        ghost: "text-charcoal hover:bg-cream-warm/80",
         destructive:
-          "bg-gradient-to-b from-red-500 to-red-600 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_3px_0_#991B1B,0_10px_22px_-8px_rgba(220,38,38,0.65)] hover:brightness-105",
+          "bg-linear-to-b from-red-500 to-red-600 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_3px_0_#991B1B,0_10px_22px_-8px_rgba(220,38,38,0.65)] hover:brightness-105",
         veg:
-          "bg-gradient-to-b from-[#16A34A] to-[#15803D] text-white border border-emerald-400/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_3px_0_#14532D,0_12px_24px_-8px_rgba(21,128,61,0.65)] hover:brightness-105",
+          "bg-linear-to-b from-[#16A34A] to-veg text-white border border-emerald-400/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_3px_0_#14532D,0_12px_24px_-8px_rgba(21,128,61,0.65)] hover:brightness-105",
       },
       size: {
         default: "h-10 px-4 py-2",

@@ -122,7 +122,7 @@ export function TiltGlowCard({
           <motion.div
             aria-hidden="true"
             style={{ background: glareBg }}
-            className="pointer-events-none absolute inset-0 z-[1] rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+            className="pointer-events-none absolute inset-0 z-1 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
           />
         )}
         {children}
@@ -205,7 +205,7 @@ export function CursorGlowAura() {
     <motion.div
       aria-hidden="true"
       style={{ x, y }}
-      className="pointer-events-none fixed left-0 top-0 -z-10 hidden h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(249,115,22,0.13)_0%,rgba(245,158,11,0.06)_42%,transparent_72%)] blur-2xl lg:block"
+      className="pointer-events-none fixed left-0 top-0 -z-10 hidden h-105 w-105 rounded-full bg-[radial-gradient(circle,rgba(249,115,22,0.13)_0%,rgba(245,158,11,0.06)_42%,transparent_72%)] blur-2xl lg:block"
     />
   );
 }
@@ -271,11 +271,11 @@ export function StaggerTile3D({
 }
 
 const MARQUEE_PERKS = [
-  { icon: Flame, label: "Wood-Fired Artisanal Kitchens", tone: "text-[#EA580C]" },
-  { icon: Truck, label: "Live Socket.IO Order Tracking", tone: "text-[#15803D]" },
+  { icon: Flame, label: "Wood-Fired Artisanal Kitchens", tone: "text-orange-primary" },
+  { icon: Truck, label: "Live Socket.IO Order Tracking", tone: "text-veg" },
   { icon: Sparkles, label: "Multi-Restaurant Smart Cart", tone: "text-[#F59E0B]" },
-  { icon: ShieldCheck, label: "Server-Verified GST & Payments", tone: "text-[#EA580C]" },
-  { icon: Leaf, label: "Pure Veg & Spice-Level Filters", tone: "text-[#15803D]" },
+  { icon: ShieldCheck, label: "Server-Verified GST & Payments", tone: "text-orange-primary" },
+  { icon: Leaf, label: "Pure Veg & Spice-Level Filters", tone: "text-veg" },
   { icon: Zap, label: "Scheduled & 1-Click Reorder", tone: "text-[#F59E0B]" },
 ];
 
@@ -287,15 +287,15 @@ export function KineticMarquee() {
   return (
     <div
       aria-label="FoodieHub highlights"
-      className="fh-marquee-wrap relative overflow-hidden border-y border-[#E7DECB]/75 bg-white/55 py-3.5 backdrop-blur-md"
+      className="fh-marquee-wrap relative overflow-hidden border-y border-border-warm/75 bg-white/55 py-3.5 backdrop-blur-md"
     >
-      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#FAF6EE] to-transparent dark:from-[#13110F]" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#FAF6EE] to-transparent dark:from-[#13110F]" />
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-linear-to-r from-cream to-transparent dark:from-[#13110F]" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-linear-to-l from-cream to-transparent dark:from-[#13110F]" />
       <div className="fh-marquee-track gap-4">
         {items.map((item, idx) => (
           <span
             key={`${item.label}-${idx}`}
-            className="fh-glass fh-pill-3d inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold text-[#1C1917]"
+            className="fh-glass fh-pill-3d inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold text-charcoal"
           >
             <item.icon className={cn("h-3.5 w-3.5", item.tone)} />
             {item.label}
@@ -370,7 +370,7 @@ export function ScrollProgressBar() {
     <motion.div
       aria-hidden="true"
       style={{ scaleX }}
-      className="fixed inset-x-0 top-0 z-50 h-[3px] origin-left bg-gradient-to-r from-[#EA580C] via-[#F97316] to-[#F59E0B] shadow-[0_0_18px_rgba(234,88,12,0.9)]"
+      className="fixed inset-x-0 top-0 z-50 h-0.75 origin-left bg-linear-to-r from-orange-primary via-orange-bright to-[#F59E0B] shadow-[0_0_18px_rgba(234,88,12,0.9)]"
     />
   );
 }
@@ -383,23 +383,23 @@ export function FloatingAmbientBackdrop() {
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
       {/* Subtle 3D Architectural Perspective Grid */}
-      <div className="fh-3d-grid absolute -inset-x-24 -top-12 h-[540px] opacity-70" />
+      <div className="fh-3d-grid absolute -inset-x-24 -top-12 h-135 opacity-70" />
 
       {/* Volumetric Ambient Light Orbs */}
-      <div className="fh-orb-drift absolute -left-24 top-12 h-[28rem] w-[28rem] rounded-full bg-[#F97316]/16 blur-[115px]" />
+      <div className="fh-orb-drift absolute -left-24 top-12 h-112 w-md rounded-full bg-orange-bright/16 blur-[115px]" />
       <div
-        className="fh-orb-drift absolute -right-24 top-1/4 h-[32rem] w-[32rem] rounded-full bg-[#F59E0B]/14 blur-[125px]"
+        className="fh-orb-drift absolute -right-24 top-1/4 h-128 w-lg rounded-full bg-[#F59E0B]/14 blur-[125px]"
         style={{ animationDelay: "-5s" }}
       />
       <div
-        className="fh-orb-drift absolute bottom-0 left-1/3 h-96 w-96 rounded-full bg-[#15803D]/10 blur-[115px]"
+        className="fh-orb-drift absolute bottom-0 left-1/3 h-96 w-96 rounded-full bg-veg/10 blur-[115px]"
         style={{ animationDelay: "-10s" }}
       />
 
       {/* Levitating 3D Glass Prisms */}
-      <div className="fh-float-slow absolute right-[7%] top-28 hidden h-16 w-16 rounded-full border border-white/75 bg-gradient-to-br from-white/75 via-orange-100/35 to-orange-400/25 shadow-[0_20px_42px_-12px_rgba(234,88,12,0.36)] backdrop-blur-md lg:block" />
-      <div className="fh-float-mid absolute left-[4%] top-[56%] hidden h-12 w-12 rounded-2xl rotate-12 border border-white/70 bg-gradient-to-br from-white/65 via-emerald-100/30 to-emerald-300/20 shadow-[0_16px_34px_-10px_rgba(21,128,61,0.28)] backdrop-blur-md lg:block" />
-      <div className="fh-float-slow absolute bottom-[18%] right-[12%] hidden h-10 w-10 rounded-xl -rotate-12 border border-white/65 bg-gradient-to-br from-amber-100/50 via-orange-200/30 to-transparent shadow-[0_14px_30px_-8px_rgba(245,158,11,0.32)] backdrop-blur-md xl:block" />
+      <div className="fh-float-slow absolute right-[7%] top-28 hidden h-16 w-16 rounded-full border border-white/75 bg-linear-to-br from-white/75 via-orange-100/35 to-orange-400/25 shadow-[0_20px_42px_-12px_rgba(234,88,12,0.36)] backdrop-blur-md lg:block" />
+      <div className="fh-float-mid absolute left-[4%] top-[56%] hidden h-12 w-12 rounded-2xl rotate-12 border border-white/70 bg-linear-to-br from-white/65 via-emerald-100/30 to-emerald-300/20 shadow-[0_16px_34px_-10px_rgba(21,128,61,0.28)] backdrop-blur-md lg:block" />
+      <div className="fh-float-slow absolute bottom-[18%] right-[12%] hidden h-10 w-10 rounded-xl -rotate-12 border border-white/65 bg-linear-to-br from-amber-100/50 via-orange-200/30 to-transparent shadow-[0_14px_30px_-8px_rgba(245,158,11,0.32)] backdrop-blur-md xl:block" />
     </div>
   );
 }
@@ -471,7 +471,7 @@ export function Hero3DShowcase() {
       ref={stageRef}
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
-      className="fh-perspective relative mx-auto flex max-w-[500px] flex-col items-center justify-center py-4"
+      className="fh-perspective relative mx-auto flex max-w-125 flex-col items-center justify-center py-4"
     >
       {/* Dual Counter-Rotating 3D Orbital Halo Rings */}
       <div
@@ -486,7 +486,7 @@ export function Hero3DShowcase() {
       {/* Soft Realistic Floating Plate Drop Shadow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-10 left-1/2 h-16 w-72 -translate-x-1/2 rounded-full bg-[#1C1917]/35 blur-2xl"
+        className="pointer-events-none absolute bottom-10 left-1/2 h-16 w-72 -translate-x-1/2 rounded-full bg-charcoal/35 blur-2xl"
       />
 
       {/* 3D Tilting Floating Gourmet Bowl */}
@@ -504,7 +504,7 @@ export function Hero3DShowcase() {
       >
         <div
           style={prefersReduced ? undefined : { transform: "translateZ(36px)" }}
-          className="fh-glow-tile fh-conic-glow relative h-60 w-60 rounded-full border-[8px] border-white/88 bg-[#FAF6EE] p-1.5 shadow-[0_34px_76px_-16px_rgba(28,25,23,0.48),inset_0_2px_10px_rgba(255,255,255,0.96)] sm:h-[360px] sm:w-[360px] sm:border-[10px] lg:h-[420px] lg:w-[420px]"
+          className="fh-glow-tile fh-conic-glow relative h-60 w-60 rounded-full border-8 border-white/88 bg-cream p-1.5 shadow-[0_34px_76px_-16px_rgba(28,25,23,0.48),inset_0_2px_10px_rgba(255,255,255,0.96)] sm:h-90 sm:w-90 sm:border-10 lg:h-105 lg:w-105"
         >
           <div className="relative h-full w-full overflow-hidden rounded-full shadow-inner">
             <AnimatePresence mode="wait">
@@ -520,7 +520,7 @@ export function Hero3DShowcase() {
               />
             </AnimatePresence>
             {/* Subtle specular ceramic rim sheen */}
-            <div className="pointer-events-none absolute inset-0 rounded-full bg-gradient-to-tr from-black/12 via-transparent to-white/28" />
+            <div className="pointer-events-none absolute inset-0 rounded-full bg-linear-to-tr from-black/12 via-transparent to-white/28" />
           </div>
         </div>
 
@@ -533,12 +533,12 @@ export function Hero3DShowcase() {
           }
           className="fh-glass-prism fh-glow-tile absolute left-0 top-2 flex items-center gap-2 rounded-2xl px-2.5 py-1.5 shadow-xl sm:-left-6 sm:top-8 sm:gap-2.5 sm:px-3.5 sm:py-2"
         >
-          <span className="fh-beacon flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-b from-[#FFA726] to-[#EA580C] text-white shadow-md">
+          <span className="fh-beacon flex h-8 w-8 items-center justify-center rounded-full bg-linear-to-b from-[#FFA726] to-orange-primary text-white shadow-md">
             <Star className="h-4 w-4 fill-current" />
           </span>
           <div className="text-xs leading-tight">
-            <p className="font-bold text-[#1C1917]">{current.rating} ★ Rated</p>
-            <p className="text-[11px] text-[#57534E]">{current.tag}</p>
+            <p className="font-bold text-charcoal">{current.rating} ★ Rated</p>
+            <p className="text-[11px] text-charcoal-muted">{current.tag}</p>
           </div>
         </motion.div>
 
@@ -549,7 +549,7 @@ export function Hero3DShowcase() {
               ? undefined
               : { x: counterShiftX, y: counterShiftY, transform: "translateZ(62px)" }
           }
-          className="fh-glass-prism absolute -right-1 top-14 hidden items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-bold text-[#15803D] shadow-lg sm:flex"
+          className="fh-glass-prism absolute -right-1 top-14 hidden items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-bold text-veg shadow-lg sm:flex"
         >
           <Leaf className="h-3.5 w-3.5" />
           <span>{current.kcal} · Fresh</span>
@@ -562,7 +562,7 @@ export function Hero3DShowcase() {
               ? undefined
               : { x: hudShiftX, y: hudShiftY, transform: "translateZ(78px)" }
           }
-          className="fh-glass-dark absolute bottom-3 right-0 flex max-w-[215px] items-center gap-2 rounded-2xl px-3 py-2 text-[11px] text-[#FAF6EE] shadow-2xl sm:-right-4 sm:bottom-10 sm:max-w-none sm:gap-2.5 sm:px-4 sm:py-2.5 sm:text-xs"
+          className="fh-glass-dark absolute bottom-3 right-0 flex max-w-53.75 items-center gap-2 rounded-2xl px-3 py-2 text-[11px] text-cream shadow-2xl sm:-right-4 sm:bottom-10 sm:max-w-none sm:gap-2.5 sm:px-4 sm:py-2.5 sm:text-xs"
         >
           <Flame className="h-4 w-4 text-[#FFA726]" />
           <div>
@@ -574,7 +574,7 @@ export function Hero3DShowcase() {
 
       {/* Interactive Circular Dish Switcher */}
       <div className="fh-glass-prism relative z-10 mt-6 inline-flex items-center gap-2 rounded-full px-3 py-1.5 shadow-lg">
-        <Sparkles className="h-3.5 w-3.5 text-[#EA580C]" />
+        <Sparkles className="h-3.5 w-3.5 text-orange-primary" />
         {HERO_BOWLS.map((bowl, i) => (
           <button
             key={bowl.name}
@@ -584,8 +584,8 @@ export function Hero3DShowcase() {
             className={cn(
               "flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold transition-all cursor-pointer",
               i === activeIdx
-                ? "bg-gradient-to-r from-[#F97316] to-[#EA580C] text-white shadow-[0_6px_16px_-4px_rgba(234,88,12,0.75)]"
-                : "text-[#57534E] hover:text-[#1C1917]",
+                ? "bg-linear-to-r from-orange-bright to-orange-primary text-white shadow-[0_6px_16px_-4px_rgba(234,88,12,0.75)]"
+                : "text-charcoal-muted hover:text-charcoal",
             )}
           >
             <img src={bowl.image} alt="" className="h-4 w-4 rounded-full object-cover" />

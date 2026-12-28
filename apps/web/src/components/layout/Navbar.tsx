@@ -172,15 +172,15 @@ export function Navbar() {
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/60 bg-[#FAF6EE]/75 shadow-[0_6px_28px_-14px_rgba(28,25,23,0.14)] backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-white/60 bg-cream/75 shadow-[0_6px_28px_-14px_rgba(28,25,23,0.14)] backdrop-blur-xl">
       <ScrollProgressBar />
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-3">
           <FoodieHubLogo />
 
           {/* City Location Selector */}
-          <div className="relative hidden lg:flex items-center rounded-xl border border-[#E7DECB] bg-[#FFFDF9] px-2.5 py-1.5 text-xs font-semibold text-[#1C1917]">
-            <MapPin className="mr-1 h-3.5 w-3.5 text-[#EA580C]" />
+          <div className="relative hidden lg:flex items-center rounded-xl border border-border-warm bg-cream-soft px-2.5 py-1.5 text-xs font-semibold text-charcoal">
+            <MapPin className="mr-1 h-3.5 w-3.5 text-orange-primary" />
             <label htmlFor="nav-city" className="sr-only">Delivery city</label>
             <select
               id="nav-city"
@@ -192,7 +192,7 @@ export function Navbar() {
                 <option key={c} value={c}>{c}</option>
               ))}
             </select>
-            <ChevronDown className="pointer-events-none -ml-3 h-3.5 w-3.5 text-[#57534E]" />
+            <ChevronDown className="pointer-events-none -ml-3 h-3.5 w-3.5 text-charcoal-muted" />
           </div>
         </div>
 
@@ -212,7 +212,7 @@ export function Navbar() {
                 aria-autocomplete="list"
                 aria-expanded={suggestOpen}
                 aria-controls="global-search-listbox"
-                className="h-10 w-full rounded-xl border border-[#E7DECB] bg-[#FFFDF9] pl-10 pr-4 text-sm text-[#1C1917] placeholder:text-[#78716C] focus:border-[#EA580C] focus:outline-none focus:ring-2 focus:ring-[#EA580C]/25"
+                className="h-10 w-full rounded-xl border border-border-warm bg-cream-soft pl-10 pr-4 text-sm text-charcoal placeholder:text-[#78716C] focus:border-orange-primary focus:outline-none focus:ring-2 focus:ring-orange-primary/25"
               />
             </div>
           </form>
@@ -221,7 +221,7 @@ export function Navbar() {
             <ul
               id="global-search-listbox"
               role="listbox"
-              className="absolute left-0 right-0 top-12 z-50 max-h-96 overflow-y-auto rounded-2xl border border-[#E7DECB] bg-[#FFFDF9] p-1.5 shadow-xl"
+              className="absolute left-0 right-0 top-12 z-50 max-h-96 overflow-y-auto rounded-2xl border border-border-warm bg-cream-soft p-1.5 shadow-xl"
             >
               {suggestions.map((item, idx) => (
                 <li key={`${item.kind}-${item.id}`} role="option" aria-selected={idx === activeIndex}>
@@ -233,10 +233,10 @@ export function Navbar() {
                     }}
                     className={cn(
                       "flex items-center gap-3 rounded-xl px-3 py-2 text-sm transition-colors",
-                      idx === activeIndex ? "bg-[#FFF3E6] text-[#EA580C]" : "hover:bg-[#FAF6EE]",
+                      idx === activeIndex ? "bg-[#FFF3E6] text-orange-primary" : "hover:bg-cream",
                     )}
                   >
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#F3EADC] text-[#EA580C]">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-cream-warm text-orange-primary">
                       {item.kind === "restaurant" ? (
                         <Store className="h-4 w-4" />
                       ) : item.kind === "food" ? (
@@ -246,7 +246,7 @@ export function Navbar() {
                       )}
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate font-semibold text-[#1C1917]">{item.label}</span>
+                      <span className="block truncate font-semibold text-charcoal">{item.label}</span>
                       <span className="block truncate text-xs text-[#78716C]">{item.sublabel}</span>
                     </span>
                   </Link>
@@ -266,17 +266,17 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "relative flex flex-col items-center rounded-lg px-3 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]",
+                    "relative flex flex-col items-center rounded-lg px-3 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-primary",
                     active
-                      ? "text-[#1C1917]"
-                      : "text-[#57534E] hover:bg-[#F3EADC]/60 hover:text-[#1C1917]",
+                      ? "text-charcoal"
+                      : "text-charcoal-muted hover:bg-cream-warm/60 hover:text-charcoal",
                   )}
                 >
                   <span>{item.label}</span>
                   {active && (
                     <span
                       aria-hidden="true"
-                      className="mt-0.5 h-1.5 w-1.5 rounded-full bg-[#F97316] shadow-[0_0_8px_rgba(249,115,22,0.85)]"
+                      className="mt-0.5 h-1.5 w-1.5 rounded-full bg-orange-bright shadow-[0_0_8px_rgba(249,115,22,0.85)]"
                     />
                   )}
                 </Link>
@@ -285,8 +285,8 @@ export function Navbar() {
           </nav>
 
           {/* Language Switcher */}
-          <div className="relative hidden xl:flex items-center rounded-xl border border-[#E7DECB] bg-[#FFFDF9] px-2 py-1.5 text-xs font-semibold text-[#1C1917]">
-            <Globe className="mr-1 h-3.5 w-3.5 text-[#EA580C]" />
+          <div className="relative hidden xl:flex items-center rounded-xl border border-border-warm bg-cream-soft px-2 py-1.5 text-xs font-semibold text-charcoal">
+            <Globe className="mr-1 h-3.5 w-3.5 text-orange-primary" />
             <label htmlFor="nav-locale" className="sr-only">Language</label>
             <select
               id="nav-locale"
@@ -315,9 +315,9 @@ export function Navbar() {
             title={pushEnabled ? "Live push notifications active" : "Enable browser push notifications"}
           >
             {pushEnabled ? (
-              <BellRing className="h-4 w-4 text-[#15803D]" />
+              <BellRing className="h-4 w-4 text-veg" />
             ) : (
-              <Bell className="h-4 w-4 text-[#57534E]" />
+              <Bell className="h-4 w-4 text-charcoal-muted" />
             )}
           </Button>
 
@@ -329,9 +329,9 @@ export function Navbar() {
             aria-label={`Open shopping cart with ${cartCount} items`}
             className="relative"
           >
-            <ShoppingBag className="h-4 w-4 text-[#EA580C]" />
+            <ShoppingBag className="h-4 w-4 text-orange-primary" />
             <span>{t("nav.cart")}</span>
-            <span className="ml-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#EA580C] px-1.5 text-[11px] font-bold text-white">
+            <span className="ml-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-orange-primary px-1.5 text-[11px] font-bold text-white">
               {cartCount}
             </span>
           </Button>
@@ -342,7 +342,7 @@ export function Navbar() {
                 <Link
                   href="/dashboard"
                   title="FoodieHub Loyalty Points"
-                  className="hidden xl:inline-flex items-center gap-1 rounded-xl border border-[#E7DECB] bg-[#FFF7ED] px-2.5 py-1.5 text-xs font-bold text-[#EA580C]"
+                  className="hidden xl:inline-flex items-center gap-1 rounded-xl border border-border-warm bg-[#FFF7ED] px-2.5 py-1.5 text-xs font-bold text-orange-primary"
                 >
                   <Crown className="h-3.5 w-3.5" />
                   {user.loyalty.points} pts
@@ -350,12 +350,12 @@ export function Navbar() {
               )}
               <Button asChild variant="secondary" size="sm">
                 <Link href={roleDashboardLink.href}>
-                  <roleDashboardLink.icon className="h-4 w-4 text-[#EA580C]" />
+                  <roleDashboardLink.icon className="h-4 w-4 text-orange-primary" />
                   <span>{roleDashboardLink.label}</span>
                 </Link>
               </Button>
               <Button type="button" variant="ghost" size="icon" onClick={() => void logout()} aria-label="Sign out">
-                <LogOut className="h-4 w-4 text-[#57534E]" />
+                <LogOut className="h-4 w-4 text-charcoal-muted" />
               </Button>
             </div>
           ) : (
@@ -382,7 +382,7 @@ export function Navbar() {
             {resolvedTheme === "dark" ? (
               <Sun className="h-4 w-4 text-[#F59E0B]" />
             ) : (
-              <Moon className="h-4 w-4 text-[#57534E]" />
+              <Moon className="h-4 w-4 text-charcoal-muted" />
             )}
           </Button>
           <Button
@@ -393,9 +393,9 @@ export function Navbar() {
             aria-label="Open cart"
             className="relative"
           >
-            <ShoppingBag className="h-4 w-4 text-[#EA580C]" />
+            <ShoppingBag className="h-4 w-4 text-orange-primary" />
             {cartCount > 0 && (
-              <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#EA580C] px-1 text-[10px] font-bold text-white">
+              <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-orange-primary px-1 text-[10px] font-bold text-white">
                 {cartCount}
               </span>
             )}
@@ -414,23 +414,23 @@ export function Navbar() {
 
       {/* Mobile Dropdown */}
       {mobileOpen && (
-        <div className="border-t border-[#E7DECB] bg-[#FFFDF9] px-4 py-4 md:hidden">
+        <div className="border-t border-border-warm bg-cream-soft px-4 py-4 md:hidden">
           <form onSubmit={handleSearch} className="mb-3 flex gap-2">
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={t("nav.searchPlaceholder")}
-              className="h-10 flex-1 rounded-xl border border-[#E7DECB] bg-[#FAF6EE] px-3 text-sm"
+              className="h-10 flex-1 rounded-xl border border-border-warm bg-cream px-3 text-sm"
             />
             <Button type="submit" size="sm">Go</Button>
           </form>
-          <div className="mb-3 flex flex-wrap items-center gap-2 text-xs font-semibold text-[#57534E]">
+          <div className="mb-3 flex flex-wrap items-center gap-2 text-xs font-semibold text-charcoal-muted">
             <div className="flex items-center gap-1">
-              <MapPin className="h-4 w-4 text-[#EA580C]" />
+              <MapPin className="h-4 w-4 text-orange-primary" />
               <select
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
-                className="rounded-lg border border-[#E7DECB] bg-[#FAF6EE] px-2.5 py-1.5 text-sm text-[#1C1917]"
+                className="rounded-lg border border-border-warm bg-cream px-2.5 py-1.5 text-sm text-charcoal"
               >
                 {CITIES.map((c) => (
                   <option key={c} value={c}>{c}</option>
@@ -438,11 +438,11 @@ export function Navbar() {
               </select>
             </div>
             <div className="flex items-center gap-1">
-              <Globe className="h-4 w-4 text-[#EA580C]" />
+              <Globe className="h-4 w-4 text-orange-primary" />
               <select
                 value={locale}
                 onChange={(e) => setLocale(e.target.value as Locale)}
-                className="rounded-lg border border-[#E7DECB] bg-[#FAF6EE] px-2.5 py-1.5 text-sm text-[#1C1917]"
+                className="rounded-lg border border-border-warm bg-cream px-2.5 py-1.5 text-sm text-charcoal"
               >
                 {LOCALES.map((loc) => (
                   <option key={loc.code} value={loc.code}>{loc.native}</option>
@@ -457,7 +457,7 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-lg px-3 py-2 text-sm font-semibold text-[#1C1917] hover:bg-[#F3EADC]"
+                className="rounded-lg px-3 py-2 text-sm font-semibold text-charcoal hover:bg-cream-warm"
               >
                 {item.label}
               </Link>
@@ -467,7 +467,7 @@ export function Navbar() {
                 <Link
                   href={roleDashboardLink.href}
                   onClick={() => setMobileOpen(false)}
-                  className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-[#EA580C] hover:bg-[#F3EADC]"
+                  className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-orange-primary hover:bg-cream-warm"
                 >
                   <UserIcon className="h-4 w-4" />
                   {roleDashboardLink.label} ({user.name})

@@ -607,6 +607,12 @@ html.dark .fh-shimmer {
    Cohesive Dark-Theme Token Adaptation for Warm Cream Palette Surfaces
    ============================================================================ */
 
+html.dark .bg-cream,
+html.dark .bg-cream\/70,
+html.dark .bg-cream\/75,
+html.dark .bg-cream\/80,
+html.dark .bg-cream\/85,
+html.dark .bg-cream\/92,
 html.dark .bg-\[\#FAF6EE\],
 html.dark .bg-\[\#FAF6EE\]\/75,
 html.dark .bg-\[\#FAF6EE\]\/92,
@@ -616,6 +622,14 @@ html.dark .bg-\[\#FAF7F2\] {
   background-color: #161311 !important;
 }
 
+html.dark .hover\:bg-cream:hover {
+  background-color: #241f1b !important;
+}
+
+html.dark .bg-cream-soft,
+html.dark .bg-cream-soft\/82,
+html.dark .bg-cream-soft\/90,
+html.dark .bg-cream-soft\/95,
 html.dark .bg-\[\#FFFDF9\],
 html.dark .bg-\[\#FFFDF9\]\/82,
 html.dark .bg-\[\#FFFDF9\]\/90,
@@ -633,6 +647,10 @@ html.dark .bg-white\/60 {
   background-color: #1f1b18 !important;
 }
 
+html.dark .bg-cream-warm,
+html.dark .bg-cream-warm\/60,
+html.dark .bg-cream-warm\/70,
+html.dark .bg-cream-warm\/80,
 html.dark .bg-\[\#F3EADC\],
 html.dark .bg-\[\#F3EADC\]\/60,
 html.dark .bg-\[\#F3EADC\]\/80,
@@ -640,6 +658,11 @@ html.dark .bg-\[\#F3EADC\]\/70,
 html.dark .bg-\[\#F5EEE3\],
 html.dark .bg-\[\#EFE7DA\] {
   background-color: #292420 !important;
+}
+
+html.dark .hover\:bg-cream-warm:hover,
+html.dark .hover\:bg-cream-warm\/60:hover {
+  background-color: #302a25 !important;
 }
 
 html.dark .bg-\[\#FFF7ED\],
@@ -660,6 +683,8 @@ html.dark .bg-emerald-50 {
   background-color: rgba(21, 128, 61, 0.18) !important;
 }
 
+html.dark .text-charcoal,
+html.dark .hover\:text-charcoal:hover,
 html.dark .text-\[\#1C1917\],
 html.dark .text-\[\#292524\],
 html.dark .text-\[\#2D2A26\],
@@ -668,6 +693,7 @@ html.dark .text-stone-900 {
   color: #faf6ee !important;
 }
 
+html.dark .text-charcoal-muted,
 html.dark .text-\[\#57534E\],
 html.dark .text-\[\#6B655E\],
 html.dark .text-\[\#78716C\],
@@ -675,6 +701,12 @@ html.dark .text-stone-600 {
   color: #b8afa4 !important;
 }
 
+html.dark .border-border-warm,
+html.dark .border-border-warm\/60,
+html.dark .border-border-warm\/70,
+html.dark .border-border-warm\/75,
+html.dark .border-border-warm\/80,
+html.dark .border-border-warm\/90,
 html.dark .border-\[\#E7DECB\],
 html.dark .border-\[\#EFE7DA\],
 html.dark .border-\[\#EADFD0\],
@@ -689,11 +721,14 @@ html.dark .border-white\/60 {
 
 html.dark .from-\[\#FFFFFF\],
 html.dark .from-white,
+html.dark .from-cream,
 html.dark .from-\[\#F7F0E4\],
 html.dark .from-\[\#FFF7EE\] {
   --tw-gradient-from: #1d1916 !important;
 }
 
+html.dark .via-cream-soft,
+html.dark .to-cream,
 html.dark .via-\[\#FFFDF9\],
 html.dark .to-\[\#FAF6EE\],
 html.dark .to-\[\#EDE2CF\],

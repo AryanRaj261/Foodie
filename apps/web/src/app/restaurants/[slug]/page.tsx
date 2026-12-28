@@ -134,18 +134,18 @@ export default function RestaurantDetailPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       {/* 3D Sculpted Restaurant Banner */}
-      <div className="fh-glass-dark relative overflow-hidden rounded-3xl text-[#FAF6EE] shadow-[0_28px_64px_-20px_rgba(28,25,23,0.48)]">
+      <div className="fh-glass-dark relative overflow-hidden rounded-3xl text-cream shadow-[0_28px_64px_-20px_rgba(28,25,23,0.48)]">
         <img
           src={restaurant.bannerImage}
           alt={restaurant.name}
           className="h-64 w-full object-cover opacity-55 sm:h-80"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#1C1917] via-[#1C1917]/50 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-t from-charcoal via-charcoal/50 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="space-y-2">
               <div className="flex flex-wrap gap-2">
-                <Badge variant="veg" className="bg-[#15803D] text-white border-0">
+                <Badge variant="veg" className="bg-veg text-white border-0">
                   <Star className="h-3.5 w-3.5 fill-current" />
                   {restaurant.rating.toFixed(1)} ({restaurant.reviewCount} reviews)
                 </Badge>
@@ -155,9 +155,9 @@ export default function RestaurantDetailPage() {
               <h1 className="font-display text-3xl font-bold sm:text-5xl">{restaurant.name}</h1>
               <p className="max-w-2xl text-sm text-[#E7E5E4]">{restaurant.description}</p>
               <div className="flex flex-wrap gap-4 pt-1 text-xs text-[#D6D3D1]">
-                <span className="inline-flex items-center gap-1"><MapPin className="h-3.5 w-3.5 text-[#F97316]" />{restaurant.address}, {restaurant.city}</span>
-                <span className="inline-flex items-center gap-1"><Clock className="h-3.5 w-3.5 text-[#F97316]" />{restaurant.estimatedDeliveryTime}</span>
-                <span className="inline-flex items-center gap-1"><Phone className="h-3.5 w-3.5 text-[#F97316]" />{restaurant.phone}</span>
+                <span className="inline-flex items-center gap-1"><MapPin className="h-3.5 w-3.5 text-orange-bright" />{restaurant.address}, {restaurant.city}</span>
+                <span className="inline-flex items-center gap-1"><Clock className="h-3.5 w-3.5 text-orange-bright" />{restaurant.estimatedDeliveryTime}</span>
+                <span className="inline-flex items-center gap-1"><Phone className="h-3.5 w-3.5 text-orange-bright" />{restaurant.phone}</span>
               </div>
             </div>
 
@@ -167,7 +167,7 @@ export default function RestaurantDetailPage() {
               onClick={() => void toggleFavorite(restaurant._id)}
               className="bg-white/95"
             >
-              <Heart className={cn("h-4 w-4", isFav && "fill-[#EA580C] text-[#EA580C]")} />
+              <Heart className={cn("h-4 w-4", isFav && "fill-orange-primary text-orange-primary")} />
               {isFav ? "Saved" : "Save"}
             </Button>
           </div>
@@ -175,7 +175,7 @@ export default function RestaurantDetailPage() {
       </div>
 
       {/* Category & Diet Filters */}
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-b border-[#E7DECB] pb-4">
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-b border-border-warm pb-4">
         <div className="flex flex-wrap gap-2">
           {categoryNames.map((cat) => (
             <button
@@ -184,8 +184,8 @@ export default function RestaurantDetailPage() {
               onClick={() => setActiveCategory(cat)}
               className={
                 activeCategory === cat
-                  ? "rounded-full bg-[#1C1917] px-4 py-1.5 text-xs font-bold text-[#FAF6EE]"
-                  : "rounded-full border border-[#E7DECB] bg-[#FFFDF9] px-4 py-1.5 text-xs font-semibold text-[#57534E]"
+                  ? "rounded-full bg-charcoal px-4 py-1.5 text-xs font-bold text-cream"
+                  : "rounded-full border border-border-warm bg-cream-soft px-4 py-1.5 text-xs font-semibold text-charcoal-muted"
               }
             >
               {cat}
@@ -193,12 +193,12 @@ export default function RestaurantDetailPage() {
           ))}
         </div>
 
-        <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#E7DECB] bg-[#FFFDF9] px-3.5 py-1.5 text-xs font-semibold text-[#15803D]">
+        <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-border-warm bg-cream-soft px-3.5 py-1.5 text-xs font-semibold text-veg">
           <input
             type="checkbox"
             checked={vegOnly}
             onChange={(e) => setVegOnly(e.target.checked)}
-            className="accent-[#15803D]"
+            className="accent-veg"
           />
           Veg Only
         </label>
@@ -216,17 +216,17 @@ export default function RestaurantDetailPage() {
                     {item.isBestSeller && <Badge variant="orange">Bestseller</Badge>}
                   </div>
                   <Link href={`/food/${item._id}`}>
-                    <h3 className="mt-1.5 font-display text-lg font-bold text-[#1C1917] hover:text-[#EA580C]">
+                    <h3 className="mt-1.5 font-display text-lg font-bold text-charcoal hover:text-orange-primary">
                       {item.name}
                     </h3>
                   </Link>
-                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#57534E]">{item.description}</p>
+                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-charcoal-muted">{item.description}</p>
                 </div>
                 <div className="mt-3 flex items-center justify-between gap-2">
                   <div>
-                    <span className="text-base font-bold text-[#1C1917]">{formatINR(item.price)}</span>
+                    <span className="text-base font-bold text-charcoal">{formatINR(item.price)}</span>
                     {item.addons.length > 0 && (
-                      <span className="ml-2 text-[11px] font-medium text-[#EA580C]">Customizable</span>
+                      <span className="ml-2 text-[11px] font-medium text-orange-primary">Customizable</span>
                     )}
                   </div>
                   <Button
@@ -262,28 +262,28 @@ export default function RestaurantDetailPage() {
       </div>
 
       {/* Ratings & Reviews Section */}
-      <section className="mt-14 grid gap-8 border-t border-[#E7DECB] pt-10 lg:grid-cols-12">
+      <section className="mt-14 grid gap-8 border-t border-border-warm pt-10 lg:grid-cols-12">
         <div className="space-y-4 lg:col-span-7">
           <h2 className="font-display text-2xl font-bold">Guest Reviews ({reviews.length})</h2>
           {reviews.length === 0 ? (
-            <p className="text-sm text-[#57534E]">No reviews yet — be the first to share your experience!</p>
+            <p className="text-sm text-charcoal-muted">No reviews yet — be the first to share your experience!</p>
           ) : (
             reviews.map((rev) => (
-              <div key={rev._id} className="rounded-2xl border border-[#E7DECB] bg-[#FFFDF9] p-4">
+              <div key={rev._id} className="rounded-2xl border border-border-warm bg-cream-soft p-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-bold text-[#1C1917]">{rev.userId?.name || "Guest"}</span>
-                  <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2 py-0.5 text-xs font-bold text-[#15803D]">
+                  <span className="text-sm font-bold text-charcoal">{rev.userId?.name || "Guest"}</span>
+                  <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2 py-0.5 text-xs font-bold text-veg">
                     <Star className="h-3 w-3 fill-current" /> {rev.rating}
                   </span>
                 </div>
-                <p className="mt-2 text-sm text-[#57534E]">{rev.comment}</p>
+                <p className="mt-2 text-sm text-charcoal-muted">{rev.comment}</p>
                 <p className="mt-2 text-[11px] text-[#78716C]">{formatDateTime(rev.createdAt)}</p>
               </div>
             ))
           )}
         </div>
 
-        <form onSubmit={submitReview} className="space-y-4 rounded-2xl border border-[#E7DECB] bg-[#FFFDF9] p-6 lg:col-span-5 h-fit">
+        <form onSubmit={submitReview} className="space-y-4 rounded-2xl border border-border-warm bg-cream-soft p-6 lg:col-span-5 h-fit">
           <h3 className="font-display text-xl font-bold">Write a Review</h3>
           <div className="flex items-center gap-2">
             {[1, 2, 3, 4, 5].map((star) => (
@@ -294,7 +294,7 @@ export default function RestaurantDetailPage() {
                 aria-label={`Rate ${star} stars`}
                 className="p-1"
               >
-                <Star className={cn("h-6 w-6", star <= reviewRating ? "fill-[#F97316] text-[#F97316]" : "text-[#D6D3D1]")} />
+                <Star className={cn("h-6 w-6", star <= reviewRating ? "fill-orange-bright text-orange-bright" : "text-[#D6D3D1]")} />
               </button>
             ))}
           </div>
@@ -314,17 +314,17 @@ export default function RestaurantDetailPage() {
       {/* Add-on Customization Modal */}
       {customizing && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1C1917]/50 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-charcoal/50 p-4 backdrop-blur-xs"
           onMouseDown={() => setCustomizing(null)}
         >
           <div
-            className="w-full max-w-md rounded-3xl border border-[#E7DECB] bg-[#FFFDF9] p-6 shadow-2xl"
+            className="w-full max-w-md rounded-3xl border border-border-warm bg-cream-soft p-6 shadow-2xl"
             onMouseDown={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-2">
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-[#EA580C]">Customize Dish</p>
-                <h3 className="font-display text-xl font-bold text-[#1C1917]">{customizing.name}</h3>
+                <p className="text-xs font-bold uppercase tracking-wider text-orange-primary">Customize Dish</p>
+                <h3 className="font-display text-xl font-bold text-charcoal">{customizing.name}</h3>
               </div>
               <Button type="button" variant="ghost" size="icon" onClick={() => setCustomizing(null)}>
                 <X className="h-4 w-4" />
@@ -339,10 +339,10 @@ export default function RestaurantDetailPage() {
                     key={addon.name}
                     className={cn(
                       "flex cursor-pointer items-center justify-between rounded-xl border p-3 text-sm",
-                      checked ? "border-[#EA580C] bg-orange-50/50" : "border-[#E7DECB] bg-[#FAF6EE]",
+                      checked ? "border-orange-primary bg-orange-50/50" : "border-border-warm bg-cream",
                     )}
                   >
-                    <span className="flex items-center gap-2 font-medium text-[#1C1917]">
+                    <span className="flex items-center gap-2 font-medium text-charcoal">
                       <input
                         type="checkbox"
                         checked={checked}
@@ -351,11 +351,11 @@ export default function RestaurantDetailPage() {
                             checked ? prev.filter((a) => a.name !== addon.name) : [...prev, addon],
                           )
                         }
-                        className="accent-[#EA580C]"
+                        className="accent-orange-primary"
                       />
                       {addon.name}
                     </span>
-                    <span className="font-bold text-[#1C1917]">+{formatINR(addon.price)}</span>
+                    <span className="font-bold text-charcoal">+{formatINR(addon.price)}</span>
                   </label>
                 );
               })}

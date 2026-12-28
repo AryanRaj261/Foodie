@@ -16,7 +16,7 @@ export function RestaurantCard({ restaurant }: { restaurant: Restaurant }) {
   return (
     <TiltGlowCard glowTone={restaurant.isVegOnly ? "emerald" : "orange"} maxTilt={8} lift={-7} prism>
       <article className="group fh-shine-sweep relative z-10 flex h-full flex-col overflow-hidden rounded-2xl">
-        <div className="relative h-48 overflow-hidden bg-[#F3EADC]">
+        <div className="relative h-48 overflow-hidden bg-cream-warm">
           <Link href={`/restaurants/${restaurant.slug}`}>
             <img
               src={restaurant.bannerImage}
@@ -25,7 +25,7 @@ export function RestaurantCard({ restaurant }: { restaurant: Restaurant }) {
               className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
             />
           </Link>
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1C1917]/40 via-transparent to-transparent opacity-80 transition-opacity group-hover:opacity-60" />
+          <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-charcoal/40 via-transparent to-transparent opacity-80 transition-opacity group-hover:opacity-60" />
 
           <div className="absolute inset-x-3 top-3 flex items-center justify-between">
             <div className="flex gap-1.5">
@@ -38,7 +38,7 @@ export function RestaurantCard({ restaurant }: { restaurant: Restaurant }) {
               aria-label={isFav ? `Remove ${restaurant.name} from favorites` : `Save ${restaurant.name}`}
               className={cn(
                 "flex h-9 w-9 items-center justify-center rounded-full border border-white/60 bg-white/80 shadow-md backdrop-blur-md transition-all duration-200 hover:scale-110",
-                isFav ? "text-[#EA580C]" : "text-[#57534E]",
+                isFav ? "text-orange-primary" : "text-charcoal-muted",
               )}
             >
               <Heart className={cn("h-4 w-4", isFav && "fill-current")} />
@@ -47,7 +47,7 @@ export function RestaurantCard({ restaurant }: { restaurant: Restaurant }) {
 
           <div className="fh-glass-dark absolute bottom-3 left-3 rounded-xl px-2.5 py-1 text-xs font-semibold text-white">
             <span className="inline-flex items-center gap-1">
-              <Clock className="h-3.5 w-3.5 text-[#F97316]" />
+              <Clock className="h-3.5 w-3.5 text-orange-bright" />
               {restaurant.estimatedDeliveryTime}
             </span>
           </div>
@@ -56,17 +56,17 @@ export function RestaurantCard({ restaurant }: { restaurant: Restaurant }) {
         <div className="flex flex-1 flex-col p-4">
           <div className="flex items-start justify-between gap-2">
             <Link href={`/restaurants/${restaurant.slug}`} className="min-w-0">
-              <h3 className="truncate font-display text-lg font-bold text-[#1C1917] transition-colors group-hover:text-[#EA580C]">
+              <h3 className="truncate font-display text-lg font-bold text-charcoal transition-colors group-hover:text-orange-primary">
                 {restaurant.name}
               </h3>
             </Link>
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-emerald-500/12 px-2 py-0.5 text-xs font-bold text-[#15803D] ring-1 ring-emerald-500/20">
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-emerald-500/12 px-2 py-0.5 text-xs font-bold text-veg ring-1 ring-emerald-500/20">
               <Star className="h-3.5 w-3.5 fill-current" />
               {restaurant.rating.toFixed(1)}
             </span>
           </div>
-          <p className="mt-1 truncate text-xs text-[#57534E]">{restaurant.cuisines.join(" · ")}</p>
-          <div className="mt-auto flex items-center justify-between border-t border-[#E7DECB]/70 pt-3 text-xs text-[#57534E]">
+          <p className="mt-1 truncate text-xs text-charcoal-muted">{restaurant.cuisines.join(" · ")}</p>
+          <div className="mt-auto flex items-center justify-between border-t border-border-warm/70 pt-3 text-xs text-charcoal-muted">
             <span>{restaurant.city} · {priceLabel}</span>
             <span>Min order ₹{restaurant.minOrderAmount}</span>
           </div>

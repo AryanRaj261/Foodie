@@ -236,7 +236,7 @@ export default function DeliveryDashboardPage() {
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <h3 className="font-display text-lg font-bold text-[#1C1917]">{order?.orderNumber}</h3>
+              <h3 className="font-display text-lg font-bold text-charcoal">{order?.orderNumber}</h3>
               <Badge
                 variant={
                   a.status === "DELIVERED"
@@ -250,21 +250,21 @@ export default function DeliveryDashboardPage() {
               </Badge>
               <Badge variant="default">Payout {formatINR(a.payoutAmount)}</Badge>
             </div>
-            <p className="text-xs text-[#57534E]">
-              Pickup: <b className="text-[#1C1917]">{rest?.name ?? "Partner Kitchen"}</b>
+            <p className="text-xs text-charcoal-muted">
+              Pickup: <b className="text-charcoal">{rest?.name ?? "Partner Kitchen"}</b>
               {rest?.address ? ` (${rest.address}, ${rest.city})` : ""}
             </p>
             {order?.addressSnapshot && (
-              <p className="inline-flex items-center gap-1.5 text-xs text-[#57534E]">
-                <MapPin className="h-3.5 w-3.5 shrink-0 text-[#EA580C]" />
+              <p className="inline-flex items-center gap-1.5 text-xs text-charcoal-muted">
+                <MapPin className="h-3.5 w-3.5 shrink-0 text-orange-primary" />
                 <span>
-                  Customer: <b className="text-[#1C1917]">{order.addressSnapshot.recipientName}</b> (
+                  Customer: <b className="text-charcoal">{order.addressSnapshot.recipientName}</b> (
                   {order.addressSnapshot.phone}) · {order.addressSnapshot.line1}, {order.addressSnapshot.city}
                 </span>
               </p>
             )}
             {a.lastLocation?.lat && a.lastLocation?.lng && (
-              <p className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#15803D]">
+              <p className="inline-flex items-center gap-1 text-[11px] font-semibold text-veg">
                 <Compass className="h-3.5 w-3.5" />
                 Live GPS pinged ({a.lastLocation.lat.toFixed(4)}, {a.lastLocation.lng.toFixed(4)})
               </p>
@@ -297,7 +297,7 @@ export default function DeliveryDashboardPage() {
                 disabled={gpsBusyId === a._id}
                 onClick={() => void shareLiveGps(a._id)}
               >
-                <Navigation className="h-3.5 w-3.5 text-[#EA580C]" />
+                <Navigation className="h-3.5 w-3.5 text-orange-primary" />
                 {gpsBusyId === a._id ? "Pinging GPS..." : "Share Live GPS"}
               </Button>
             )}
@@ -373,8 +373,8 @@ export default function DeliveryDashboardPage() {
       rightRail={
         <div className="space-y-5">
           <Card className="p-4">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#EA580C]">Duty Status</p>
-            <p className="mt-1 text-xs text-[#57534E]">
+            <p className="text-xs font-bold uppercase tracking-wider text-orange-primary">Duty Status</p>
+            <p className="mt-1 text-xs text-charcoal-muted">
               Toggle availability to receive live Socket.IO dispatch offers.
             </p>
             <Button
@@ -423,17 +423,17 @@ export default function DeliveryDashboardPage() {
               {data.openOrders.length > 0 && (
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <h2 className="font-display text-xl font-bold text-[#1C1917]">
+                    <h2 className="font-display text-xl font-bold text-charcoal">
                       Ready-for-Pickup Open Pool ({data.openOrders.length})
                     </h2>
                   </div>
                   {data.openOrders.map((order) => (
                     <Card key={order._id} className="flex flex-wrap items-center justify-between gap-4 p-4">
                       <div>
-                        <p className="font-bold text-[#1C1917]">
+                        <p className="font-bold text-charcoal">
                           {order.orderNumber} · {formatINR(order.total)}
                         </p>
-                        <p className="text-xs text-[#57534E]">
+                        <p className="text-xs text-charcoal-muted">
                           Drop: {order.addressSnapshot.line1}, {order.addressSnapshot.city}
                         </p>
                       </div>
@@ -444,7 +444,7 @@ export default function DeliveryDashboardPage() {
               )}
 
               <div className="space-y-3">
-                <h2 className="font-display text-xl font-bold text-[#1C1917]">Current &amp; Recent Assignments</h2>
+                <h2 className="font-display text-xl font-bold text-charcoal">Current &amp; Recent Assignments</h2>
                 {filteredAssignments.length === 0 ? (
                   <EmptyState
                     compact
@@ -491,10 +491,10 @@ export default function DeliveryDashboardPage() {
                 data.openOrders.map((order) => (
                   <Card key={order._id} className="flex flex-wrap items-center justify-between gap-4 p-5">
                     <div>
-                      <p className="font-display text-lg font-bold text-[#1C1917]">
+                      <p className="font-display text-lg font-bold text-charcoal">
                         {order.orderNumber} · {formatINR(order.total)}
                       </p>
-                      <p className="mt-1 text-xs text-[#57534E]">
+                      <p className="mt-1 text-xs text-charcoal-muted">
                         Drop: {order.addressSnapshot.recipientName} · {order.addressSnapshot.line1},{" "}
                         {order.addressSnapshot.city}
                       </p>

@@ -40,7 +40,7 @@ export function MobileBottomNav() {
   const navItemClass = (active: boolean) =>
     cn(
       "relative flex flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl py-2 text-[11px] font-semibold transition-colors",
-      active ? "text-[#EA580C]" : "text-[#57534E] hover:text-[#1C1917]",
+      active ? "text-orange-primary" : "text-charcoal-muted hover:text-charcoal",
     );
 
   return (
@@ -48,7 +48,7 @@ export function MobileBottomNav() {
       aria-label="Mobile bottom navigation"
       className="fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(0.65rem,env(safe-area-inset-bottom))] pt-1 md:hidden pointer-events-none"
     >
-      <div className="fh-glass pointer-events-auto mx-auto flex max-w-md items-center justify-between gap-1 rounded-[1.5rem] px-2 py-1.5 shadow-[0_18px_40px_-10px_rgba(28,25,23,0.28)]">
+      <div className="fh-glass pointer-events-auto mx-auto flex max-w-md items-center justify-between gap-1 rounded-3xl px-2 py-1.5 shadow-[0_18px_40px_-10px_rgba(28,25,23,0.28)]">
         <Link href="/" className={navItemClass(isHome)} aria-current={isHome ? "page" : undefined}>
           {isHome && (
             <motion.span
@@ -77,12 +77,12 @@ export function MobileBottomNav() {
           type="button"
           onClick={() => setCartOpen(true)}
           aria-label={`Open cart with ${cartCount} items`}
-          className="relative flex flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl py-2 text-[11px] font-semibold text-[#57534E] transition-colors hover:text-[#EA580C] cursor-pointer"
+          className="relative flex flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl py-2 text-[11px] font-semibold text-charcoal-muted transition-colors hover:text-orange-primary cursor-pointer"
         >
           <span className="relative flex items-center justify-center">
-            <ShoppingBag className="h-4.5 w-4.5 text-[#EA580C]" />
+            <ShoppingBag className="h-4.5 w-4.5 text-orange-primary" />
             {cartCount > 0 && (
-              <span className="absolute -right-2.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-gradient-to-b from-[#F97316] to-[#EA580C] px-1 text-[10px] font-bold text-white shadow-sm">
+              <span className="absolute -right-2.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-linear-to-b from-orange-bright to-orange-primary px-1 text-[10px] font-bold text-white shadow-sm">
                 {cartCount}
               </span>
             )}
@@ -106,7 +106,7 @@ export function MobileBottomNav() {
           type="button"
           onClick={toggleTheme}
           aria-label={resolvedTheme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-          className="flex flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl py-2 text-[11px] font-semibold text-[#57534E] transition-colors hover:text-[#EA580C] cursor-pointer"
+          className="flex flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl py-2 text-[11px] font-semibold text-charcoal-muted transition-colors hover:text-orange-primary cursor-pointer"
         >
           {resolvedTheme === "dark" ? (
             <Sun className="h-4.5 w-4.5 text-[#F59E0B]" />

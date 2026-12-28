@@ -52,7 +52,7 @@ function ResetInner() {
             </Button>
           </form>
           <p className="mt-4 text-center text-sm">
-            <Link href="/login" className="font-bold text-[#EA580C] hover:underline">Back to Sign in</Link>
+            <Link href="/login" className="font-bold text-orange-primary hover:underline">Back to Sign in</Link>
           </p>
         </CardContent>
       </Card>

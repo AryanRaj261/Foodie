@@ -8,9 +8,9 @@ export default function PartnerOnboardingPage() {
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-[#EA580C]">Partner With FoodieHub</p>
-          <h1 className="font-display text-4xl font-bold text-[#1C1917]">Restaurant Onboarding Requirements</h1>
-          <p className="mt-1 text-sm text-[#57534E]">Compliance, food-safety, GST, and operational checklist for new kitchens</p>
+          <p className="text-xs font-bold uppercase tracking-widest text-orange-primary">Partner With FoodieHub</p>
+          <h1 className="font-display text-4xl font-bold text-charcoal">Restaurant Onboarding Requirements</h1>
+          <p className="mt-1 text-sm text-charcoal-muted">Compliance, food-safety, GST, and operational checklist for new kitchens</p>
         </div>
         <Button asChild size="lg">
           <Link href="/register">Register Restaurant Account →</Link>
@@ -48,12 +48,12 @@ export default function PartnerOnboardingPage() {
           },
         ].map((col) => (
           <Card key={col.title} className="p-6 space-y-3">
-            <col.icon className="h-6 w-6 text-[#EA580C]" />
-            <h2 className="font-display text-xl font-bold text-[#1C1917]">{col.title}</h2>
-            <ul className="space-y-2 text-sm text-[#57534E]">
+            <col.icon className="h-6 w-6 text-orange-primary" />
+            <h2 className="font-display text-xl font-bold text-charcoal">{col.title}</h2>
+            <ul className="space-y-2 text-sm text-charcoal-muted">
               {col.items.map((item) => (
                 <li key={item} className="flex items-start gap-2">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#15803D]" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-veg" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -62,8 +62,8 @@ export default function PartnerOnboardingPage() {
         ))}
       </div>
 
-      <Card className="p-6 text-sm text-[#57534E]">
-        <p className="font-bold text-[#1C1917]">Approval Workflow</p>
+      <Card className="p-6 text-sm text-charcoal-muted">
+        <p className="font-bold text-charcoal">Approval Workflow</p>
         <p className="mt-1">
           Every newly registered restaurant enters our <strong>PENDING</strong> verification queue and is reviewed by a
           FoodieHub Administrator in the Admin Console before appearing in public search results. All onboarding

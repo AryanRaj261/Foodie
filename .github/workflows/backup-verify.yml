@@ -1,3 +1,7 @@
+# Optional GitHub Secrets (Repo Settings -> Secrets and variables -> Actions):
+#   STAGING_MONGODB_URI, STAGING_RESTORE_VERIFY_URI
+# Once a 'staging' environment is created in GitHub Settings -> Environments,
+# you may also add `environment: staging` under the job below.
 name: Automated Backup & Restore Verification
 
 on:
@@ -9,7 +13,6 @@ jobs:
   backup-restore-drill:
     name: MongoDB Backup & Restore Integrity Drill
     runs-on: ubuntu-latest
-    # environment: staging  # Uncomment after creating 'staging' in GitHub Repo Settings -> Environments
     steps:
       - uses: actions/checkout@v5
 

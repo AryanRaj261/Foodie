@@ -3,7 +3,7 @@ import Link from "next/link";
 export function FoodieHubLogo({ compact = false }: { compact?: boolean }) {
   return (
     <Link href="/" className="inline-flex items-center gap-2.5 group focus-visible:outline-none">
-      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#F97316] to-[#C2410C] shadow-sm transition-transform duration-200 group-hover:scale-105">
+      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-linear-to-br from-orange-bright to-[#C2410C] shadow-sm transition-transform duration-200 group-hover:scale-105">
         <svg width="22" height="22" viewBox="0 0 128 128" fill="none" aria-hidden="true">
           <circle cx="64" cy="38" r="7" fill="#FFFDF9" />
           <path d="M26 82 C26 55, 43 44, 64 44 C85 44, 102 55, 102 82 Z" fill="#FFFDF9" />
@@ -12,8 +12,8 @@ export function FoodieHubLogo({ compact = false }: { compact?: boolean }) {
         </svg>
       </span>
       {!compact && (
-        <span className="font-display text-2xl font-bold tracking-tight text-[#1C1917]">
-          Foodie<span className="text-[#EA580C]">Hub</span>
+        <span className="font-display text-2xl font-bold tracking-tight text-charcoal">
+          Foodie<span className="text-orange-primary">Hub</span>
         </span>
       )}
     </Link>

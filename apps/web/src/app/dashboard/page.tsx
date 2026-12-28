@@ -189,9 +189,9 @@ export default function CustomerDashboardPage() {
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-[#EA580C]">Customer Dashboard</p>
-          <h1 className="font-display text-4xl font-bold text-[#1C1917]">Welcome, {user.name}</h1>
-          <p className="mt-1 text-sm text-[#57534E]">
+          <p className="text-xs font-bold uppercase tracking-widest text-orange-primary">Customer Dashboard</p>
+          <h1 className="font-display text-4xl font-bold text-charcoal">Welcome, {user.name}</h1>
+          <p className="mt-1 text-sm text-charcoal-muted">
             {user.email} · {user.isEmailVerified ? "Verified email" : "Email unverified"}
           </p>
         </div>
@@ -199,7 +199,7 @@ export default function CustomerDashboardPage() {
       </div>
 
       {/* Tabs — smooth horizontal swipe rail on mobile, wrap cleanly on tablet/desktop */}
-      <div className="no-scrollbar mb-8 flex snap-x flex-nowrap gap-2 overflow-x-auto border-b border-[#E7DECB] pb-4 sm:flex-wrap sm:overflow-visible">
+      <div className="no-scrollbar mb-8 flex snap-x flex-nowrap gap-2 overflow-x-auto border-b border-border-warm pb-4 sm:flex-wrap sm:overflow-visible">
         {tabs.map((t) => (
           <button
             key={t.id}
@@ -208,8 +208,8 @@ export default function CustomerDashboardPage() {
             className={cn(
               "inline-flex shrink-0 snap-start cursor-pointer items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-colors",
               tab === t.id
-                ? "bg-[#1C1917] text-[#FAF6EE]"
-                : "border border-[#E7DECB] bg-[#FFFDF9] text-[#57534E] hover:border-[#EA580C]",
+                ? "bg-charcoal text-cream"
+                : "border border-border-warm bg-cream-soft text-charcoal-muted hover:border-orange-primary",
             )}
           >
             <t.icon className="h-4 w-4" />
@@ -221,7 +221,7 @@ export default function CustomerDashboardPage() {
       {tab === "orders" && (
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <p className="text-sm text-[#57534E]">Track live deliveries, view GST invoices, or reorder in 1 click.</p>
+            <p className="text-sm text-charcoal-muted">Track live deliveries, view GST invoices, or reorder in 1 click.</p>
             <Button
               type="button"
               size="sm"
@@ -259,12 +259,12 @@ export default function CustomerDashboardPage() {
                         </span>
                         {order.isFavoriteOrder && <Badge variant="orange">Favorite</Badge>}
                       </div>
-                      <p className="mt-1 text-sm text-[#57534E]">
+                      <p className="mt-1 text-sm text-charcoal-muted">
                         {rest?.name} · {order.items.length} item(s) · {formatDateTime(order.createdAt)}
                       </p>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="mr-2 text-lg font-bold text-[#1C1917]">{formatINR(order.total)}</span>
+                      <span className="mr-2 text-lg font-bold text-charcoal">{formatINR(order.total)}</span>
                       <Button type="button" size="sm" variant="secondary" onClick={() => void reorderOrder(order._id)}>
                         <RotateCcw className="h-3.5 w-3.5" /> Reorder
                       </Button>
@@ -284,14 +284,14 @@ export default function CustomerDashboardPage() {
         <div className="space-y-6">
           <div className="grid gap-4 md:grid-cols-3">
             <Card className="p-5">
-              <p className="text-xs font-bold uppercase text-[#57534E]">Available Points</p>
-              <p className="mt-2 font-display text-3xl font-bold text-[#EA580C]">{loyalty.points} pts</p>
-              <p className="mt-1 text-xs text-[#57534E]">Worth {formatINR(loyalty.points)} · {loyalty.tier} Tier</p>
+              <p className="text-xs font-bold uppercase text-charcoal-muted">Available Points</p>
+              <p className="mt-2 font-display text-3xl font-bold text-orange-primary">{loyalty.points} pts</p>
+              <p className="mt-1 text-xs text-charcoal-muted">Worth {formatINR(loyalty.points)} · {loyalty.tier} Tier</p>
             </Card>
             <Card className="p-5">
-              <p className="text-xs font-bold uppercase text-[#57534E]">Your Referral Code</p>
+              <p className="text-xs font-bold uppercase text-charcoal-muted">Your Referral Code</p>
               <div className="mt-2 flex items-center gap-2">
-                <code className="rounded-lg bg-[#FAF6EE] px-3 py-1.5 text-lg font-bold text-[#1C1917] border border-[#E7DECB]">
+                <code className="rounded-lg bg-cream px-3 py-1.5 text-lg font-bold text-charcoal border border-border-warm">
                   {loyalty.referralCode}
                 </code>
                 <Button
@@ -307,10 +307,10 @@ export default function CustomerDashboardPage() {
                   <Copy className="h-4 w-4" />
                 </Button>
               </div>
-              <p className="mt-1 text-xs text-[#57534E]">Earn 100 pts when friends sign up with your code.</p>
+              <p className="mt-1 text-xs text-charcoal-muted">Earn 100 pts when friends sign up with your code.</p>
             </Card>
-            <Card className="bg-gradient-to-br from-[#1C1917] to-[#292524] p-5 text-[#FAF6EE]">
-              <p className="text-xs font-bold uppercase text-[#F97316]">FoodieHub Plus</p>
+            <Card className="bg-linear-to-br from-charcoal to-[#292524] p-5 text-cream">
+              <p className="text-xs font-bold uppercase text-orange-bright">FoodieHub Plus</p>
               <p className="mt-2 font-display text-xl font-bold">
                 {loyalty.isPlusMember ? "Active Member" : "Free Delivery & 2× Points"}
               </p>
@@ -331,15 +331,15 @@ export default function CustomerDashboardPage() {
             <CardHeader><CardTitle>Points Ledger</CardTitle></CardHeader>
             <CardContent className="space-y-2">
               {loyalty.transactions.length === 0 ? (
-                <p className="text-sm text-[#57534E]">Complete an order to start earning reward points.</p>
+                <p className="text-sm text-charcoal-muted">Complete an order to start earning reward points.</p>
               ) : (
                 loyalty.transactions.map((tx) => (
-                  <div key={tx._id} className="flex items-center justify-between border-b border-[#E7DECB]/60 py-2 text-sm last:border-0">
+                  <div key={tx._id} className="flex items-center justify-between border-b border-border-warm/60 py-2 text-sm last:border-0">
                     <div>
-                      <p className="font-semibold text-[#1C1917]">{tx.description}</p>
+                      <p className="font-semibold text-charcoal">{tx.description}</p>
                       <p className="text-xs text-[#78716C]">{formatDateTime(tx.createdAt)}</p>
                     </div>
-                    <span className={cn("font-bold", tx.points >= 0 ? "text-[#15803D]" : "text-[#EA580C]")}>
+                    <span className={cn("font-bold", tx.points >= 0 ? "text-veg" : "text-orange-primary")}>
                       {tx.points >= 0 ? `+${tx.points}` : tx.points} pts
                     </span>
                   </div>
@@ -354,22 +354,22 @@ export default function CustomerDashboardPage() {
         <div className="grid gap-6 lg:grid-cols-12">
           <div className="space-y-3 lg:col-span-7">
             {tickets.length === 0 ? (
-              <Card className="p-8 text-center text-sm text-[#57534E]">No support tickets yet.</Card>
+              <Card className="p-8 text-center text-sm text-charcoal-muted">No support tickets yet.</Card>
             ) : (
               tickets.map((tkt) => (
                 <Card key={tkt._id} className="p-5 space-y-3">
                   <div className="flex items-center justify-between gap-2">
                     <div>
-                      <p className="text-xs font-bold text-[#EA580C]">{tkt.ticketNumber} · {tkt.category.replace(/_/g, " ")}</p>
+                      <p className="text-xs font-bold text-orange-primary">{tkt.ticketNumber} · {tkt.category.replace(/_/g, " ")}</p>
                       <h3 className="font-display text-lg font-bold">{tkt.subject}</h3>
                     </div>
                     <Badge variant={tkt.status === "RESOLVED" ? "veg" : "orange"}>{tkt.status}</Badge>
                   </div>
-                  <div className="space-y-2 border-t border-[#E7DECB] pt-3">
+                  <div className="space-y-2 border-t border-border-warm pt-3">
                     {tkt.messages.map((m, idx) => (
-                      <div key={idx} className="rounded-xl bg-[#FAF6EE] p-3 text-xs">
-                        <p className="font-bold text-[#1C1917]">{m.senderName} ({m.senderRole})</p>
-                        <p className="mt-1 text-[#57534E]">{m.body}</p>
+                      <div key={idx} className="rounded-xl bg-cream p-3 text-xs">
+                        <p className="font-bold text-charcoal">{m.senderName} ({m.senderRole})</p>
+                        <p className="mt-1 text-charcoal-muted">{m.body}</p>
                       </div>
                     ))}
                   </div>
@@ -387,7 +387,7 @@ export default function CustomerDashboardPage() {
                   <select
                     value={ticketForm.category}
                     onChange={(e) => setTicketForm({ ...ticketForm, category: e.target.value })}
-                    className="mt-1 h-10 w-full rounded-xl border border-[#E7DECB] bg-[#FFFDF9] px-3 text-sm"
+                    className="mt-1 h-10 w-full rounded-xl border border-border-warm bg-cream-soft px-3 text-sm"
                   >
                     <option value="ORDER_ISSUE">Order Issue</option>
                     <option value="MISSING_ITEM">Missing Item</option>
@@ -401,7 +401,7 @@ export default function CustomerDashboardPage() {
                   <select
                     value={ticketForm.orderId}
                     onChange={(e) => setTicketForm({ ...ticketForm, orderId: e.target.value })}
-                    className="mt-1 h-10 w-full rounded-xl border border-[#E7DECB] bg-[#FFFDF9] px-3 text-sm"
+                    className="mt-1 h-10 w-full rounded-xl border border-border-warm bg-cream-soft px-3 text-sm"
                   >
                     <option value="">General Inquiry</option>
                     {orders.map((o) => (
@@ -431,10 +431,10 @@ export default function CustomerDashboardPage() {
               <Card key={addr._id} className="flex items-start justify-between gap-4 p-4">
                 <div className="text-sm">
                   <div className="flex items-center gap-2">
-                    <span className="font-bold text-[#1C1917]">{addr.label}</span>
+                    <span className="font-bold text-charcoal">{addr.label}</span>
                     {addr.isDefault && <Badge variant="orange">Default</Badge>}
                   </div>
-                  <p className="mt-1 text-[#57534E]">
+                  <p className="mt-1 text-charcoal-muted">
                     {addr.recipientName} · {addr.line1}, {addr.city}, {addr.state} {addr.postalCode}
                   </p>
                   <p className="text-xs text-[#78716C]">{addr.phone}</p>
@@ -473,7 +473,7 @@ export default function CustomerDashboardPage() {
           <div>
             <h2 className="mb-4 font-display text-2xl font-bold">Favorite Restaurants ({savedRestaurants.length})</h2>
             {savedRestaurants.length === 0 ? (
-              <p className="text-sm text-[#57534E]">Tap the heart icon on any restaurant to save it here.</p>
+              <p className="text-sm text-charcoal-muted">Tap the heart icon on any restaurant to save it here.</p>
             ) : (
               <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {savedRestaurants.map((r) => <RestaurantCard key={r._id} restaurant={r} />)}
@@ -483,7 +483,7 @@ export default function CustomerDashboardPage() {
           <div>
             <h2 className="mb-4 font-display text-2xl font-bold">Dish Wishlist ({wishlistFoods.length})</h2>
             {wishlistFoods.length === 0 ? (
-              <p className="text-sm text-[#57534E]">Save dishes to your wishlist to reorder anytime.</p>
+              <p className="text-sm text-charcoal-muted">Save dishes to your wishlist to reorder anytime.</p>
             ) : (
               <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                 {wishlistFoods.map((f) => <FoodCard key={f._id} food={f} />)}
@@ -496,15 +496,15 @@ export default function CustomerDashboardPage() {
       {tab === "reviews" && (
         <div className="space-y-3">
           {reviews.length === 0 ? (
-            <p className="text-sm text-[#57534E]">You haven&apos;t submitted any reviews yet.</p>
+            <p className="text-sm text-charcoal-muted">You haven&apos;t submitted any reviews yet.</p>
           ) : (
             reviews.map((r) => (
               <Card key={r._id} className="p-4">
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-[#1C1917]">{r.restaurantId?.name}</span>
+                  <span className="font-bold text-charcoal">{r.restaurantId?.name}</span>
                   <Badge variant="veg">★ {r.rating}</Badge>
                 </div>
-                <p className="mt-2 text-sm text-[#57534E]">{r.comment}</p>
+                <p className="mt-2 text-sm text-charcoal-muted">{r.comment}</p>
               </Card>
             ))
           )}
@@ -520,31 +520,31 @@ export default function CustomerDashboardPage() {
                 <div><Label>Full Name</Label><Input value={profileName} onChange={(e) => setProfileName(e.target.value)} required className="mt-1" /></div>
                 <div><Label>Phone</Label><Input value={profilePhone} onChange={(e) => setProfilePhone(e.target.value)} className="mt-1" /></div>
                 <div><Label>Role</Label><Input value={user.role} disabled className="mt-1" /></div>
-                <div className="space-y-2 rounded-xl border border-[#E7DECB] bg-[#FAF6EE] p-3 text-xs">
+                <div className="space-y-2 rounded-xl border border-border-warm bg-cream p-3 text-xs">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <p className="font-bold text-[#1C1917]">Appearance Theme</p>
-                      <p className="text-[11px] text-[#57534E]">Switch between Warm Cream Light, Dark Charcoal, or System</p>
+                      <p className="font-bold text-charcoal">Appearance Theme</p>
+                      <p className="text-[11px] text-charcoal-muted">Switch between Warm Cream Light, Dark Charcoal, or System</p>
                     </div>
                     <ThemeToggle variant="segmented" />
                   </div>
                 </div>
-                <div className="space-y-2 rounded-xl border border-[#E7DECB] bg-[#FAF6EE] p-3 text-xs">
-                  <p className="font-bold text-[#1C1917]">Notification Preferences</p>
+                <div className="space-y-2 rounded-xl border border-border-warm bg-cream p-3 text-xs">
+                  <p className="font-bold text-charcoal">Notification Preferences</p>
                   {[
                     { key: "orderUpdates", label: "Real-time order & delivery status updates" },
                     { key: "promotions", label: "Promotional offers, vouchers & loyalty drops" },
                     { key: "emailNotifications", label: "Email receipts & GST invoices" },
                     { key: "pushNotifications", label: "Browser push alerts" },
                   ].map((opt) => (
-                    <label key={opt.key} className="flex items-center gap-2 text-[#57534E]">
+                    <label key={opt.key} className="flex items-center gap-2 text-charcoal-muted">
                       <input
                         type="checkbox"
                         checked={notifPrefs[opt.key as keyof typeof notifPrefs]}
                         onChange={(e) =>
                           setNotifPrefs((prev) => ({ ...prev, [opt.key]: e.target.checked }))
                         }
-                        className="accent-[#EA580C]"
+                        className="accent-orange-primary"
                       />
                       {opt.label}
                     </label>
@@ -557,7 +557,7 @@ export default function CustomerDashboardPage() {
 
           <Card>
             <CardHeader><CardTitle>Data Privacy &amp; Retention</CardTitle></CardHeader>
-            <CardContent className="space-y-3 text-sm text-[#57534E]">
+            <CardContent className="space-y-3 text-sm text-charcoal-muted">
               <p>
                 Download a portable JSON copy of your profile, saved addresses, orders, loyalty ledger, and support
                 tickets under our DPDP/GDPR data privacy controls.

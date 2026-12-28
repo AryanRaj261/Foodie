@@ -57,14 +57,14 @@ export default function RegisterPage() {
     <div className="mx-auto max-w-md px-4 py-14">
       <Card>
         <CardHeader>
-          <p className="text-xs font-bold uppercase tracking-widest text-[#EA580C]">Join FoodieHub</p>
+          <p className="text-xs font-bold uppercase tracking-widest text-orange-primary">Join FoodieHub</p>
           <CardTitle className="text-3xl">Create your account</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           {devToken ? (
             <div className="space-y-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm">
-              <p className="font-bold text-[#15803D]">Account created!</p>
-              <p className="text-[#1C1917]">
+              <p className="font-bold text-veg">Account created!</p>
+              <p className="text-charcoal">
                 Verify your email using this development verification token:
               </p>
               <code className="block break-all rounded-lg bg-white p-2 text-xs">{devToken}</code>
@@ -93,8 +93,8 @@ export default function RegisterPage() {
                       onClick={() => setRole(opt.id as typeof role)}
                       className={
                         role === opt.id
-                          ? "rounded-xl bg-[#EA580C] py-2 text-xs font-bold text-white"
-                          : "rounded-xl border border-[#E7DECB] bg-[#FAF6EE] py-2 text-xs font-semibold text-[#57534E]"
+                          ? "rounded-xl bg-orange-primary py-2 text-xs font-bold text-white"
+                          : "rounded-xl border border-border-warm bg-cream py-2 text-xs font-semibold text-charcoal-muted"
                       }
                     >
                       {opt.label}
@@ -133,7 +133,7 @@ export default function RegisterPage() {
                     <select
                       value={vehicleType}
                       onChange={(e) => setVehicleType(e.target.value as typeof vehicleType)}
-                      className="mt-1 h-11 w-full rounded-xl border border-[#E7DECB] bg-[#FFFDF9] px-3 text-sm"
+                      className="mt-1 h-11 w-full rounded-xl border border-border-warm bg-cream-soft px-3 text-sm"
                     >
                       <option value="SCOOTER">Scooter</option>
                       <option value="BIKE">Bike</option>
@@ -154,9 +154,9 @@ export default function RegisterPage() {
             </form>
           )}
 
-          <p className="text-center text-sm text-[#57534E]">
+          <p className="text-center text-sm text-charcoal-muted">
             Already have an account?{" "}
-            <Link href="/login" className="font-bold text-[#EA580C] hover:underline">
+            <Link href="/login" className="font-bold text-orange-primary hover:underline">
               Sign in
             </Link>
           </p>

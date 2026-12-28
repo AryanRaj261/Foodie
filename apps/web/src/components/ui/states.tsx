@@ -43,17 +43,17 @@ export function EmptyState({
 }: EmptyStateProps) {
   const iconTone =
     tone === "emerald"
-      ? "from-[#16A34A] to-[#15803D] shadow-[0_14px_28px_-8px_rgba(21,128,61,0.5)]"
+      ? "from-[#16A34A] to-veg shadow-[0_14px_28px_-8px_rgba(21,128,61,0.5)]"
       : tone === "charcoal"
-        ? "from-[#292524] to-[#1C1917] shadow-[0_14px_28px_-8px_rgba(28,25,23,0.45)]"
-        : "from-[#F97316] to-[#EA580C] shadow-[0_14px_28px_-8px_rgba(234,88,12,0.55)]";
+        ? "from-[#292524] to-charcoal shadow-[0_14px_28px_-8px_rgba(28,25,23,0.45)]"
+        : "from-orange-bright to-orange-primary shadow-[0_14px_28px_-8px_rgba(234,88,12,0.55)]";
 
   const haloTone =
     tone === "emerald"
-      ? "bg-[#15803D]/14"
+      ? "bg-veg/14"
       : tone === "charcoal"
-        ? "bg-[#1C1917]/10"
-        : "bg-[#F97316]/16";
+        ? "bg-charcoal/10"
+        : "bg-orange-bright/16";
 
   return (
     <motion.div
@@ -77,7 +77,7 @@ export function EmptyState({
       <div className="relative z-10 mx-auto flex max-w-md flex-col items-center">
         <div
           className={cn(
-            "mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br text-white ring-4 ring-white/60",
+            "mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-linear-to-br text-white ring-4 ring-white/60",
             iconTone,
           )}
         >
@@ -85,16 +85,16 @@ export function EmptyState({
         </div>
 
         {eyebrow && (
-          <p className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-[#EA580C]">
+          <p className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-orange-primary">
             {eyebrow}
           </p>
         )}
 
-        <h2 className={cn("font-display font-bold text-[#1C1917]", compact ? "text-xl" : "text-2xl sm:text-3xl")}>
+        <h2 className={cn("font-display font-bold text-charcoal", compact ? "text-xl" : "text-2xl sm:text-3xl")}>
           {title}
         </h2>
 
-        <p className="mt-2.5 text-sm leading-relaxed text-[#57534E]">{description}</p>
+        <p className="mt-2.5 text-sm leading-relaxed text-charcoal-muted">{description}</p>
 
         {(action || secondaryAction) && (
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">

@@ -113,15 +113,15 @@ export default function HomePage() {
   return (
     <div className="pb-12">
       {/* 1. Reference-Inspired Airy 3D Hero with Sweeping Organic Orange Wave & Floating Gourmet Bowl */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#FFFFFF] via-[#FFFDF9] to-[#FAF6EE]">
+      <section className="relative overflow-hidden bg-linear-to-b from-white via-cream-soft to-cream">
         {/* Sweeping Organic Vibrant Orange Backdrop on the Right (exact signature of reference) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-20 hidden h-[640px] w-[54%] rounded-bl-[240px] rounded-tl-[190px] bg-gradient-to-br from-[#FFAE19] via-[#FA9500] to-[#EA580C] shadow-[-28px_28px_80px_-20px_rgba(249,115,22,0.42)] lg:block"
+          className="pointer-events-none absolute -right-24 -top-20 hidden h-160 w-[54%] rounded-bl-[240px] rounded-tl-[190px] bg-linear-to-br from-[#FFAE19] via-[#FA9500] to-orange-primary shadow-[-28px_28px_80px_-20px_rgba(249,115,22,0.42)] lg:block"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-12 top-24 h-80 w-80 rounded-full bg-gradient-to-br from-[#FFAE19]/35 to-[#EA580C]/25 blur-3xl lg:hidden"
+          className="pointer-events-none absolute -right-12 top-24 h-80 w-80 rounded-full bg-linear-to-br from-[#FFAE19]/35 to-orange-primary/25 blur-3xl lg:hidden"
         />
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 pb-12 pt-8 sm:px-6 sm:pb-16 sm:pt-12 lg:px-8 lg:pb-20 lg:pt-16">
@@ -152,7 +152,7 @@ export default function HomePage() {
                   <Button
                     asChild
                     size="lg"
-                    className="h-12 w-full rounded-full bg-gradient-to-r from-[#FFA726] via-[#F97316] to-[#EA580C] px-8 text-base font-bold shadow-[0_14px_32px_-8px_rgba(249,115,22,0.78)] sm:h-13 sm:w-auto"
+                    className="h-12 w-full rounded-full bg-linear-to-r from-[#FFA726] via-orange-bright to-orange-primary px-8 text-base font-bold shadow-[0_14px_32px_-8px_rgba(249,115,22,0.78)] sm:h-13 sm:w-auto"
                   >
                     <Link href="/restaurants">
                       Order Now
@@ -178,7 +178,7 @@ export default function HomePage() {
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search biryani, sourdough pizza, bowls..."
                   aria-label="Search dishes or restaurants"
-                  className="h-9 flex-1 bg-transparent text-sm text-[#1C1917] placeholder:text-[#78716C] focus:outline-none"
+                  className="h-9 flex-1 bg-transparent text-sm text-charcoal placeholder:text-[#78716C] focus:outline-none"
                 />
                 <Button type="submit" size="sm" className="h-9 rounded-full px-4">
                   Search
@@ -225,10 +225,10 @@ export default function HomePage() {
                     href={card.href}
                     className="group fh-shine-sweep relative z-10 flex flex-col items-center justify-center rounded-3xl px-6 py-7 text-center"
                   >
-                    <span className="mb-3.5 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-b from-[#FFA726] to-[#EA580C] text-white shadow-[0_12px_26px_-6px_rgba(249,115,22,0.78)] transition-transform duration-300 group-hover:scale-110">
+                    <span className="mb-3.5 flex h-12 w-12 items-center justify-center rounded-full bg-linear-to-b from-[#FFA726] to-orange-primary text-white shadow-[0_12px_26px_-6px_rgba(249,115,22,0.78)] transition-transform duration-300 group-hover:scale-110">
                       <card.icon className="h-5 w-5" />
                     </span>
-                    <p className="text-base font-bold text-[#1C1917]">{card.title}</p>
+                    <p className="text-base font-bold text-charcoal">{card.title}</p>
                     <p className="mt-1 text-xs font-medium text-[#78716C]">{card.subtitle}</p>
                   </Link>
                 </TiltGlowCard>
@@ -245,10 +245,10 @@ export default function HomePage() {
       <ScrollReveal className="mx-auto max-w-7xl px-4 pt-18 sm:px-6 lg:px-8">
         <div className="mb-8 flex items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-[#EA580C]">Browse by Craving</p>
-            <h2 className="font-display text-3xl font-bold text-[#1C1917]">{t("section.categories")}</h2>
+            <p className="text-xs font-bold uppercase tracking-widest text-orange-primary">Browse by Craving</p>
+            <h2 className="font-display text-3xl font-bold text-charcoal">{t("section.categories")}</h2>
           </div>
-          <Link href="/restaurants" className="text-sm font-semibold text-[#EA580C] hover:underline">
+          <Link href="/restaurants" className="text-sm font-semibold text-orange-primary hover:underline">
             View all →
           </Link>
         </div>
@@ -264,7 +264,7 @@ export default function HomePage() {
                       className="group fh-shine-sweep relative z-10 flex h-full flex-col items-center rounded-2xl p-4 text-center"
                     >
                       <div className="relative">
-                        <div className="absolute -inset-1.5 rounded-full bg-gradient-to-tr from-[#EA580C]/55 to-[#F59E0B]/40 opacity-0 blur-md transition-opacity duration-300 group-hover:opacity-100" />
+                        <div className="absolute -inset-1.5 rounded-full bg-linear-to-tr from-orange-primary/55 to-[#F59E0B]/40 opacity-0 blur-md transition-opacity duration-300 group-hover:opacity-100" />
                         <img
                           src={cat.image}
                           alt={cat.name}
@@ -272,7 +272,7 @@ export default function HomePage() {
                           className="relative h-20 w-20 rounded-full object-cover ring-2 ring-white/85 shadow-md transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3"
                         />
                       </div>
-                      <span className="mt-3 text-sm font-bold text-[#1C1917] transition-colors group-hover:text-[#EA580C]">
+                      <span className="mt-3 text-sm font-bold text-charcoal transition-colors group-hover:text-orange-primary">
                         {cat.name}
                       </span>
                     </Link>
@@ -286,8 +286,8 @@ export default function HomePage() {
       <ScrollReveal className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
         <div className="mb-8 flex items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-[#EA580C]">Editor&apos;s Shortlist</p>
-            <h2 className="font-display text-3xl font-bold text-[#1C1917]">{t("section.featured")}</h2>
+            <p className="text-xs font-bold uppercase tracking-widest text-orange-primary">Editor&apos;s Shortlist</p>
+            <h2 className="font-display text-3xl font-bold text-charcoal">{t("section.featured")}</h2>
           </div>
           <Button asChild variant="outline" size="sm">
             <Link href="/restaurants">Explore all kitchens →</Link>
@@ -312,7 +312,7 @@ export default function HomePage() {
                 maxTilt={6}
                 lift={-6}
                 conicGlow
-                className="overflow-hidden rounded-3xl border-white/15 bg-[#1C1917] p-7 text-[#FAF6EE] shadow-xl"
+                className="overflow-hidden rounded-3xl border-white/15 bg-charcoal p-7 text-cream shadow-xl"
               >
                 <img
                   src={banner.image}
@@ -320,10 +320,10 @@ export default function HomePage() {
                   loading="lazy"
                   className="absolute inset-0 h-full w-full object-cover opacity-30 transition-transform duration-700 hover:scale-105"
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#1C1917]/90 via-[#1C1917]/65 to-transparent" />
+                <div className="pointer-events-none absolute inset-0 bg-linear-to-tr from-charcoal/90 via-charcoal/65 to-transparent" />
                 <div className="relative z-10 flex h-full flex-col justify-between gap-4">
                   <div className="space-y-2">
-                    <Badge variant="orange" className="border-0 bg-[#EA580C] text-white shadow-[0_0_20px_rgba(234,88,12,0.55)]">
+                    <Badge variant="orange" className="border-0 bg-orange-primary text-white shadow-[0_0_20px_rgba(234,88,12,0.55)]">
                       {banner.badge}
                     </Badge>
                     <h3 className="font-display text-2xl font-bold">{banner.title}</h3>
@@ -337,7 +337,7 @@ export default function HomePage() {
                           void navigator.clipboard?.writeText(banner.couponCode!);
                           notify(`Copied code ${banner.couponCode}`);
                         }}
-                        className="rounded-xl border border-dashed border-[#F97316] bg-white/10 px-3.5 py-2 text-xs font-bold tracking-wider text-[#FDBA74] backdrop-blur-md transition-colors hover:bg-white/20"
+                        className="rounded-xl border border-dashed border-orange-bright bg-white/10 px-3.5 py-2 text-xs font-bold tracking-wider text-[#FDBA74] backdrop-blur-md transition-colors hover:bg-white/20"
                       >
                         CODE: {banner.couponCode} (Copy)
                       </button>
@@ -357,12 +357,12 @@ export default function HomePage() {
       <ScrollReveal className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
         <div className="mb-8 flex items-end justify-between gap-4">
           <div>
-            <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#EA580C]">
+            <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-orange-primary">
               <Flame className="h-3.5 w-3.5" /> Most Reordered
             </p>
-            <h2 className="font-display text-3xl font-bold text-[#1C1917]">{t("section.bestsellers")}</h2>
+            <h2 className="font-display text-3xl font-bold text-charcoal">{t("section.bestsellers")}</h2>
           </div>
-          <Link href="/restaurants" className="text-sm font-semibold text-[#EA580C] hover:underline">
+          <Link href="/restaurants" className="text-sm font-semibold text-orange-primary hover:underline">
             Browse menus →
           </Link>
         </div>
@@ -379,12 +379,12 @@ export default function HomePage() {
         <ScrollReveal className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
           <div className="mb-8 flex items-end justify-between gap-4">
             <div>
-              <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#EA580C]">
+              <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-orange-primary">
                 <RotateCcw className="h-3.5 w-3.5" /> Your Recent Favorites
               </p>
-              <h2 className="font-display text-3xl font-bold text-[#1C1917]">{t("section.orderAgain")}</h2>
+              <h2 className="font-display text-3xl font-bold text-charcoal">{t("section.orderAgain")}</h2>
             </div>
-            <Link href="/dashboard" className="text-sm font-semibold text-[#EA580C] hover:underline">
+            <Link href="/dashboard" className="text-sm font-semibold text-orange-primary hover:underline">
               Past orders →
             </Link>
           </div>
@@ -400,10 +400,10 @@ export default function HomePage() {
       {recentlyViewed.length > 0 && (
         <ScrollReveal className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
           <div className="mb-6">
-            <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#57534E]">
-              <History className="h-3.5 w-3.5 text-[#EA580C]" /> Jump Back In
+            <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-charcoal-muted">
+              <History className="h-3.5 w-3.5 text-orange-primary" /> Jump Back In
             </p>
-            <h2 className="font-display text-3xl font-bold text-[#1C1917]">{t("section.recentlyViewed")}</h2>
+            <h2 className="font-display text-3xl font-bold text-charcoal">{t("section.recentlyViewed")}</h2>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {recentlyViewed.map((rest) => (
@@ -414,9 +414,9 @@ export default function HomePage() {
                 >
                   <img src={rest.bannerImage} alt={rest.name} className="h-16 w-16 rounded-xl object-cover shadow-sm" />
                   <div className="min-w-0">
-                    <p className="truncate font-display text-base font-bold text-[#1C1917]">{rest.name}</p>
-                    <p className="truncate text-xs text-[#57534E]">{rest.cuisines.join(" · ")}</p>
-                    <p className="mt-1 text-xs font-semibold text-[#15803D]">
+                    <p className="truncate font-display text-base font-bold text-charcoal">{rest.name}</p>
+                    <p className="truncate text-xs text-charcoal-muted">{rest.cuisines.join(" · ")}</p>
+                    <p className="mt-1 text-xs font-semibold text-veg">
                       ★ {rest.rating.toFixed(1)} · {rest.estimatedDeliveryTime}
                     </p>
                   </div>
@@ -431,13 +431,13 @@ export default function HomePage() {
       {smartRecs.length > 0 && (
         <ScrollReveal className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
           <div className="mb-8">
-            <p className="text-xs font-bold uppercase tracking-widest text-[#15803D]">{recSubtitle}</p>
-            <h2 className="font-display text-3xl font-bold text-[#1C1917]">{t("section.recommended")}</h2>
+            <p className="text-xs font-bold uppercase tracking-widest text-veg">{recSubtitle}</p>
+            <h2 className="font-display text-3xl font-bold text-charcoal">{t("section.recommended")}</h2>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {smartRecs.slice(0, 4).map(({ food, reason }) => (
               <div key={food._id} className="flex flex-col gap-1.5">
-                <span className="w-fit rounded-full bg-emerald-500/12 px-2.5 py-0.5 text-[11px] font-semibold text-[#15803D] ring-1 ring-emerald-500/20">
+                <span className="w-fit rounded-full bg-emerald-500/12 px-2.5 py-0.5 text-[11px] font-semibold text-veg ring-1 ring-emerald-500/20">
                   {reason}
                 </span>
                 <div className="flex-1">
@@ -453,26 +453,26 @@ export default function HomePage() {
       {testimonials.length > 0 && (
         <ScrollReveal className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
           <div className="mb-8">
-            <p className="text-xs font-bold uppercase tracking-widest text-[#EA580C]">Verified Diners</p>
-            <h2 className="font-display text-3xl font-bold text-[#1C1917]">What Our Guests Say</h2>
+            <p className="text-xs font-bold uppercase tracking-widest text-orange-primary">Verified Diners</p>
+            <h2 className="font-display text-3xl font-bold text-charcoal">What Our Guests Say</h2>
           </div>
           <div className="grid gap-5 md:grid-cols-3">
             {testimonials.slice(0, 3).map((review) => (
               <TiltGlowCard key={review._id} glowTone="amber" maxTilt={5} lift={-4}>
                 <article className="relative z-10 flex h-full flex-col justify-between p-6">
                   <div>
-                    <div className="mb-3 flex items-center gap-1 text-[#F97316]">
+                    <div className="mb-3 flex items-center gap-1 text-orange-bright">
                       {Array.from({ length: review.rating }).map((_, idx) => (
                         <Star key={idx} className="h-4 w-4 fill-current" />
                       ))}
                     </div>
-                    <p className="font-display text-base italic leading-relaxed text-[#1C1917]">
+                    <p className="font-display text-base italic leading-relaxed text-charcoal">
                       “{review.comment}”
                     </p>
                   </div>
-                  <div className="mt-5 flex items-center justify-between border-t border-[#E7DECB]/80 pt-3 text-xs">
-                    <span className="font-bold text-[#1C1917]">{review.userId?.name || "FoodieHub Guest"}</span>
-                    <span className="text-[#57534E]">{review.restaurantId?.name}</span>
+                  <div className="mt-5 flex items-center justify-between border-t border-border-warm/80 pt-3 text-xs">
+                    <span className="font-bold text-charcoal">{review.userId?.name || "FoodieHub Guest"}</span>
+                    <span className="text-charcoal-muted">{review.restaurantId?.name}</span>
                   </div>
                 </article>
               </TiltGlowCard>
@@ -485,11 +485,11 @@ export default function HomePage() {
       <ScrollReveal className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
         <div className="fh-glass-prism fh-glow-tile fh-conic-glow rounded-3xl p-8 shadow-[0_28px_64px_-22px_rgba(234,88,12,0.28)] sm:p-12">
           <div className="relative z-10 mx-auto max-w-2xl text-center">
-            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#EA580C] to-[#F97316] text-white shadow-[0_10px_24px_-8px_rgba(234,88,12,0.75)]">
+            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-linear-to-br from-orange-primary to-orange-bright text-white shadow-[0_10px_24px_-8px_rgba(234,88,12,0.75)]">
               <Mail className="h-6 w-6" />
             </div>
-            <h2 className="font-display text-3xl font-bold text-[#1C1917]">Fresh menus &amp; secret vouchers</h2>
-            <p className="mt-2 text-sm text-[#57534E]">
+            <h2 className="font-display text-3xl font-bold text-charcoal">Fresh menus &amp; secret vouchers</h2>
+            <p className="mt-2 text-sm text-charcoal-muted">
               Join the FoodieHub table for weekly chef launches, weekend free-delivery drops, and member-only coupons.
             </p>
             <form onSubmit={handleSubscribe} className="mt-6 flex flex-col gap-2.5 sm:flex-row">

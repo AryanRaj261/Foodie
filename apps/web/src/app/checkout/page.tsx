@@ -221,8 +221,8 @@ export default function CheckoutPage() {
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-[#EA580C]">Secure Checkout</p>
-          <h1 className="font-display text-4xl font-bold text-[#1C1917]">Finish Your Order</h1>
+          <p className="text-xs font-bold uppercase tracking-widest text-orange-primary">Secure Checkout</p>
+          <h1 className="font-display text-4xl font-bold text-charcoal">Finish Your Order</h1>
         </div>
         {cart.isMultiRestaurant && (
           <Badge variant="orange" className="px-3 py-1">
@@ -237,7 +237,7 @@ export default function CheckoutPage() {
           <Card>
             <CardHeader className="flex-row items-center justify-between space-y-0">
               <CardTitle className="flex items-center gap-2 text-xl">
-                <MapPin className="h-5 w-5 text-[#EA580C]" /> 1. Delivery Address &amp; Serviceability
+                <MapPin className="h-5 w-5 text-orange-primary" /> 1. Delivery Address &amp; Serviceability
               </CardTitle>
               <Button type="button" variant="outline" size="sm" onClick={() => setShowNewAddress((v) => !v)}>
                 <Plus className="h-3.5 w-3.5" /> {showNewAddress ? "Cancel" : "Add New"}
@@ -250,7 +250,7 @@ export default function CheckoutPage() {
                   className={cn(
                     "fh-glow-tile flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition-all duration-200 hover:-translate-y-0.5",
                     selectedAddressId === addr._id
-                      ? "border-[#EA580C] bg-orange-50/75 shadow-[0_8px_22px_-10px_rgba(234,88,12,0.35)]"
+                      ? "border-orange-primary bg-orange-50/75 shadow-[0_8px_22px_-10px_rgba(234,88,12,0.35)]"
                       : "border-white/80 bg-white/60 backdrop-blur-sm",
                   )}
                 >
@@ -259,13 +259,13 @@ export default function CheckoutPage() {
                     name="address"
                     checked={selectedAddressId === addr._id}
                     onChange={() => setSelectedAddressId(addr._id)}
-                    className="mt-1 accent-[#EA580C]"
+                    className="mt-1 accent-orange-primary"
                   />
                   <div className="text-sm">
-                    <p className="font-bold text-[#1C1917]">
+                    <p className="font-bold text-charcoal">
                       {addr.label} · {addr.recipientName}
                     </p>
-                    <p className="text-[#57534E]">
+                    <p className="text-charcoal-muted">
                       {addr.line1}{addr.line2 ? `, ${addr.line2}` : ""}, {addr.city}, {addr.state} {addr.postalCode}
                     </p>
                     <p className="text-xs text-[#78716C]">{addr.phone}</p>
@@ -274,14 +274,14 @@ export default function CheckoutPage() {
               ))}
 
               {serviceability && (
-                <div className="space-y-2 rounded-xl border border-[#E7DECB] bg-[#FAF6EE] p-3 text-xs">
+                <div className="space-y-2 rounded-xl border border-border-warm bg-cream p-3 text-xs">
                   {serviceability.results.map((item) => {
                     const ok = item.availability.available && item.serviceability.serviceable;
                     return (
                       <div key={item.restaurantId} className="flex items-center justify-between gap-2">
-                        <span className="font-semibold text-[#1C1917]">{item.restaurantName}</span>
+                        <span className="font-semibold text-charcoal">{item.restaurantName}</span>
                         {ok ? (
-                          <span className="inline-flex items-center gap-1 font-semibold text-[#15803D]">
+                          <span className="inline-flex items-center gap-1 font-semibold text-veg">
                             <CheckCircle2 className="h-3.5 w-3.5" />
                             Serviceable · ~{item.serviceability.estimatedMinutes} min
                           </span>
@@ -300,7 +300,7 @@ export default function CheckoutPage() {
               )}
 
               {showNewAddress && (
-                <form onSubmit={handleAddAddress} className="space-y-3 rounded-2xl border border-[#E7DECB] bg-[#FAF6EE] p-4">
+                <form onSubmit={handleAddAddress} className="space-y-3 rounded-2xl border border-border-warm bg-cream p-4">
                   <div className="grid gap-3 sm:grid-cols-2">
                     <div>
                       <Label>Label</Label>
@@ -354,7 +354,7 @@ export default function CheckoutPage() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-xl">
-                <CalendarClock className="h-5 w-5 text-[#EA580C]" /> 2. Delivery Time
+                <CalendarClock className="h-5 w-5 text-orange-primary" /> 2. Delivery Time
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
@@ -364,22 +364,22 @@ export default function CheckoutPage() {
                   onClick={() => setDeliveryMode("NOW")}
                   className={cn(
                     "rounded-xl border p-3.5 text-left text-sm transition-colors",
-                    deliveryMode === "NOW" ? "border-[#EA580C] bg-orange-50/60" : "border-[#E7DECB]",
+                    deliveryMode === "NOW" ? "border-orange-primary bg-orange-50/60" : "border-border-warm",
                   )}
                 >
-                  <p className="font-bold text-[#1C1917]">Deliver Now</p>
-                  <p className="text-xs text-[#57534E]">Fastest kitchen dispatch (~25–35 min)</p>
+                  <p className="font-bold text-charcoal">Deliver Now</p>
+                  <p className="text-xs text-charcoal-muted">Fastest kitchen dispatch (~25–35 min)</p>
                 </button>
                 <button
                   type="button"
                   onClick={() => setDeliveryMode("SCHEDULED")}
                   className={cn(
                     "rounded-xl border p-3.5 text-left text-sm transition-colors",
-                    deliveryMode === "SCHEDULED" ? "border-[#EA580C] bg-orange-50/60" : "border-[#E7DECB]",
+                    deliveryMode === "SCHEDULED" ? "border-orange-primary bg-orange-50/60" : "border-border-warm",
                   )}
                 >
-                  <p className="font-bold text-[#1C1917]">Schedule for Later</p>
-                  <p className="text-xs text-[#57534E]">Pre-order 45 min to 7 days ahead</p>
+                  <p className="font-bold text-charcoal">Schedule for Later</p>
+                  <p className="text-xs text-charcoal-muted">Pre-order 45 min to 7 days ahead</p>
                 </button>
               </div>
               {deliveryMode === "SCHEDULED" && (
@@ -402,15 +402,15 @@ export default function CheckoutPage() {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-xl">
-                  <Crown className="h-5 w-5 text-[#EA580C]" /> 3. Redeem Loyalty Points
+                  <Crown className="h-5 w-5 text-orange-primary" /> 3. Redeem Loyalty Points
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-2 text-sm">
                 <div className="flex items-center justify-between">
-                  <span className="text-[#57534E]">
+                  <span className="text-charcoal-muted">
                     Available: <strong>{availablePoints} pts</strong> ({user.loyalty?.tier} Tier)
                   </span>
-                  <span className="font-bold text-[#15803D]">
+                  <span className="font-bold text-veg">
                     Redeeming {appliedPoints} pts (-{formatINR(appliedPoints)})
                   </span>
                 </div>
@@ -421,7 +421,7 @@ export default function CheckoutPage() {
                   value={appliedPoints}
                   onChange={(e) => setPointsToRedeem(Number(e.target.value))}
                   aria-label="Loyalty points to redeem"
-                  className="w-full accent-[#EA580C]"
+                  className="w-full accent-orange-primary"
                 />
                 <p className="text-xs text-[#78716C]">
                   1 point = ₹1 · Redeem up to 25% of your subtotal (max {maxRedeemable} pts on this order).
@@ -434,7 +434,7 @@ export default function CheckoutPage() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-xl">
-                <CreditCard className="h-5 w-5 text-[#EA580C]" /> {availablePoints > 0 ? "4." : "3."} Payment Method
+                <CreditCard className="h-5 w-5 text-orange-primary" /> {availablePoints > 0 ? "4." : "3."} Payment Method
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
@@ -448,7 +448,7 @@ export default function CheckoutPage() {
                   className={cn(
                     "fh-glow-tile flex cursor-pointer items-center justify-between rounded-xl border p-4 transition-all duration-200 hover:-translate-y-0.5",
                     paymentMethod === opt.id
-                      ? "border-[#EA580C] bg-orange-50/75 shadow-[0_8px_22px_-10px_rgba(234,88,12,0.35)]"
+                      ? "border-orange-primary bg-orange-50/75 shadow-[0_8px_22px_-10px_rgba(234,88,12,0.35)]"
                       : "border-white/80 bg-white/60 backdrop-blur-sm",
                   )}
                 >
@@ -458,15 +458,15 @@ export default function CheckoutPage() {
                       name="paymentMethod"
                       checked={paymentMethod === opt.id}
                       onChange={() => setPaymentMethod(opt.id as "RAZORPAY" | "STRIPE" | "COD")}
-                      className="accent-[#EA580C]"
+                      className="accent-orange-primary"
                     />
-                    <opt.icon className="h-5 w-5 text-[#EA580C]" />
+                    <opt.icon className="h-5 w-5 text-orange-primary" />
                     <div>
-                      <p className="text-sm font-bold text-[#1C1917]">{opt.title}</p>
-                      <p className="text-xs text-[#57534E]">{opt.sub}</p>
+                      <p className="text-sm font-bold text-charcoal">{opt.title}</p>
+                      <p className="text-xs text-charcoal-muted">{opt.sub}</p>
                     </div>
                   </div>
-                  {paymentMethod === opt.id && <CheckCircle2 className="h-5 w-5 text-[#EA580C]" />}
+                  {paymentMethod === opt.id && <CheckCircle2 className="h-5 w-5 text-orange-primary" />}
                 </label>
               ))}
               {gatewayNote && (
@@ -488,13 +488,13 @@ export default function CheckoutPage() {
               {cart.restaurantGroups && cart.restaurantGroups.length > 1 ? (
                 <div className="space-y-3">
                   {cart.restaurantGroups.map((group) => (
-                    <div key={group.restaurantId} className="rounded-xl border border-[#E7DECB] bg-[#FAF6EE]/70 p-3">
-                      <div className="mb-2 flex items-center justify-between text-xs font-bold text-[#1C1917]">
+                    <div key={group.restaurantId} className="rounded-xl border border-border-warm bg-cream/70 p-3">
+                      <div className="mb-2 flex items-center justify-between text-xs font-bold text-charcoal">
                         <span>{group.restaurant?.name || "Kitchen"}</span>
                         <span>{formatINR(group.subtotal)}</span>
                       </div>
                       {group.items.map((item) => (
-                        <div key={item._id} className="flex justify-between text-xs text-[#57534E]">
+                        <div key={item._id} className="flex justify-between text-xs text-charcoal-muted">
                           <span>{item.quantity}× {item.name}</span>
                           <span>{formatINR((item.unitPrice + item.selectedAddons.reduce((s, a) => s + a.price, 0)) * item.quantity)}</span>
                         </div>
@@ -508,10 +508,10 @@ export default function CheckoutPage() {
                     const addons = item.selectedAddons.reduce((s, a) => s + a.price, 0);
                     return (
                       <div key={item._id} className="flex justify-between text-sm">
-                        <span className="text-[#57534E]">
+                        <span className="text-charcoal-muted">
                           {item.quantity}× {item.name}
                         </span>
-                        <span className="font-semibold text-[#1C1917]">
+                        <span className="font-semibold text-charcoal">
                           {formatINR((item.unitPrice + addons) * item.quantity)}
                         </span>
                       </div>
@@ -520,29 +520,29 @@ export default function CheckoutPage() {
                 </div>
               )}
 
-              <div className="space-y-1.5 border-t border-[#E7DECB] pt-3 text-sm">
-                <div className="flex justify-between text-[#57534E]">
+              <div className="space-y-1.5 border-t border-border-warm pt-3 text-sm">
+                <div className="flex justify-between text-charcoal-muted">
                   <span>Subtotal</span><span>{formatINR(cart.pricing.subtotal)}</span>
                 </div>
                 {cart.pricing.discount > 0 && (
-                  <div className="flex justify-between font-semibold text-[#15803D]">
+                  <div className="flex justify-between font-semibold text-veg">
                     <span>Coupon ({cart.couponCode})</span><span>-{formatINR(cart.pricing.discount)}</span>
                   </div>
                 )}
                 {appliedPoints > 0 && (
-                  <div className="flex justify-between font-semibold text-[#15803D]">
+                  <div className="flex justify-between font-semibold text-veg">
                     <span>Loyalty Points ({appliedPoints} pts)</span><span>-{formatINR(appliedPoints)}</span>
                   </div>
                 )}
-                <div className="flex justify-between text-[#57534E]">
+                <div className="flex justify-between text-charcoal-muted">
                   <span>Delivery</span>
                   <span>{cart.pricing.deliveryFee === 0 ? "FREE" : formatINR(cart.pricing.deliveryFee)}</span>
                 </div>
-                <div className="flex justify-between text-[#57534E]">
+                <div className="flex justify-between text-charcoal-muted">
                   <span>CGST (2.5%) + SGST (2.5%) + Platform</span>
                   <span>{formatINR(cart.pricing.tax + cart.pricing.platformFee)}</span>
                 </div>
-                <div className="flex justify-between border-t border-[#E7DECB] pt-3 text-lg font-bold">
+                <div className="flex justify-between border-t border-border-warm pt-3 text-lg font-bold">
                   <span>Estimated Total</span><span>{formatINR(estimatedPayable)}</span>
                 </div>
               </div>
