@@ -9,7 +9,17 @@ jobs:
   deploy-staging:
     name: Deploy & Verify Staging Environment
     runs-on: ubuntu-latest
-    environment: staging
+    # environment: staging  # Uncomment after creating 'staging' in GitHub Repo Settings -> Environments
+    services:
+      mongo:
+        image: mongo:7
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --eval 'db.adminCommand({ ping: 1 })'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
@@ -21,21 +31,42 @@ jobs:
           cache: npm
 
       - name: Install & test before staging deploy
+        env:
+          NODE_ENV: test
+          MONGODB_URI: mongodb://127.0.0.1:27017/foodiehub_test
+          USE_MEMORY_DB: "false"
         run: |
           npm ci
           npm run lint
           npm test
 
       - name: Trigger staging backend deploy webhook
-        if: ${{ secrets.STAGING_API_DEPLOY_HOOK != '' }}
-        run: curl -fsSL -X POST "${{ secrets.STAGING_API_DEPLOY_HOOK }}"
+        env:
+          STAGING_API_DEPLOY_HOOK: ${{ secrets.STAGING_API_DEPLOY_HOOK }}
+        run: |
+          if [ -n "$STAGING_API_DEPLOY_HOOK" ]; then
+            curl -fsSL -X POST "$STAGING_API_DEPLOY_HOOK"
+          else
+            echo "STAGING_API_DEPLOY_HOOK not set — skipping backend webhook."
+          fi
 
       - name: Trigger staging frontend deploy (Vercel)
-        if: ${{ secrets.VERCEL_TOKEN != '' }}
-        run: npx vercel deploy --cwd apps/web --token="${{ secrets.VERCEL_TOKEN }}"
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          if [ -n "$VERCEL_TOKEN" ]; then
+            npx vercel deploy --cwd apps/web --token="$VERCEL_TOKEN"
+          else
+            echo "VERCEL_TOKEN not set — skipping Vercel staging deploy."
+          fi
 
       - name: Post-deploy staging health & load smoke verification
-        if: ${{ vars.STAGING_API_URL != '' }}
+        env:
+          STAGING_API_URL: ${{ vars.STAGING_API_URL }}
         run: |
-          curl -fsSL "${{ vars.STAGING_API_URL }}/api/v1/health" | grep '"status":"ok"'
-          TARGET_URL="${{ vars.STAGING_API_URL }}" CONCURRENCY=10 DURATION_SEC=10 node scripts/load-test.mjs
+          if [ -n "$STAGING_API_URL" ]; then
+            curl -fsSL "$STAGING_API_URL/api/v1/health" | grep '"status":"ok"'
+            TARGET_URL="$STAGING_API_URL" CONCURRENCY=10 DURATION_SEC=10 node scripts/load-test.mjs
+          else
+            echo "STAGING_API_URL variable not set — skipping smoke verification."
+          fi
