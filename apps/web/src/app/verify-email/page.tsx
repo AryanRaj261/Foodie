@@ -29,7 +29,15 @@ function VerifyEmailInner() {
 
   useEffect(() => {
     const initial = params.get("token");
-    if (initial) void verify(initial);
+    if (!initial) return;
+    let active = true;
+    const timer = window.setTimeout(() => {
+      if (active) void verify(initial);
+    }, 0);
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

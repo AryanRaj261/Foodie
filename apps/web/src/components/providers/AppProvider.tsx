@@ -182,25 +182,30 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, [refreshCart]);
 
   useEffect(() => {
-    try {
-      const savedCity = window.localStorage.getItem("fh-city");
-      if (savedCity) setCityState(savedCity);
-      const savedTheme = window.localStorage.getItem("fh-theme") as ThemeMode | null;
-      const initialTheme: ThemeMode =
-        savedTheme && ["light", "dark", "system"].includes(savedTheme) ? savedTheme : "light";
-      setThemeState(initialTheme);
-      applyThemeToDom(initialTheme);
-      const savedLocale = window.localStorage.getItem("fh-locale") as Locale | null;
-      if (savedLocale && ["en", "hi", "od", "kn"].includes(savedLocale)) setLocaleState(savedLocale);
-      const savedRecent = window.localStorage.getItem("fh-recently-viewed");
-      if (savedRecent) setRecentlyViewed(JSON.parse(savedRecent));
-      if ("Notification" in window && Notification.permission === "granted") {
-        setPushEnabled(true);
+    let active = true;
+    const hydrateTimer = window.setTimeout(() => {
+      if (!active) return;
+      try {
+        const savedCity = window.localStorage.getItem("fh-city");
+        if (savedCity) setCityState(savedCity);
+        const savedTheme = window.localStorage.getItem("fh-theme") as ThemeMode | null;
+        const initialTheme: ThemeMode =
+          savedTheme && ["light", "dark", "system"].includes(savedTheme) ? savedTheme : "light";
+        setThemeState(initialTheme);
+        applyThemeToDom(initialTheme);
+        const savedLocale = window.localStorage.getItem("fh-locale") as Locale | null;
+        if (savedLocale && ["en", "hi", "od", "kn"].includes(savedLocale)) setLocaleState(savedLocale);
+        const savedRecent = window.localStorage.getItem("fh-recently-viewed");
+        if (savedRecent) setRecentlyViewed(JSON.parse(savedRecent));
+        if ("Notification" in window && Notification.permission === "granted") {
+          setPushEnabled(true);
+        }
+        setIsOnline(navigator.onLine);
+      } catch {
+        // ignore
       }
-      setIsOnline(navigator.onLine);
-    } catch {
-      // ignore
-    }
+      void refreshUser();
+    }, 0);
 
     const onOnline = () => {
       setIsOnline(true);
@@ -217,8 +222,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       if (current === "system") applyThemeToDom("system");
     };
     mq?.addEventListener?.("change", onSchemeChange);
-    void refreshUser();
     return () => {
+      active = false;
+      window.clearTimeout(hydrateTimer);
       window.removeEventListener("online", onOnline);
       window.removeEventListener("offline", onOffline);
       mq?.removeEventListener?.("change", onSchemeChange);
@@ -228,11 +234,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   // Connect authenticated Socket.IO client for real-time order & notification updates.
   useEffect(() => {
     if (!user) {
-      setSocket((prev) => {
-        prev?.disconnect();
-        return null;
-      });
-      return;
+      const clearTimer = window.setTimeout(() => {
+        setSocket((prev) => {
+          prev?.disconnect();
+          return null;
+        });
+      }, 0);
+      return () => window.clearTimeout(clearTimer);
     }
 
     const s = io(SOCKET_BASE, {
@@ -247,8 +255,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         }
       }
     });
-    setSocket(s);
+    const setTimer = window.setTimeout(() => setSocket(s), 0);
     return () => {
+      window.clearTimeout(setTimer);
       s.disconnect();
     };
   }, [user, notify]);

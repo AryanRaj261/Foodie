@@ -77,7 +77,14 @@ export default function DeliveryDashboardPage() {
 
   useEffect(() => {
     if (!user || (user.role !== "DELIVERY_PARTNER" && user.role !== "ADMIN")) return;
-    void load();
+    let active = true;
+    const timer = window.setTimeout(() => {
+      if (active) void load();
+    }, 0);
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user]);
 

@@ -55,7 +55,14 @@ export default function OrderTrackingPage() {
   };
 
   useEffect(() => {
-    void loadOrder();
+    let active = true;
+    const timer = window.setTimeout(() => {
+      if (active) void loadOrder();
+    }, 0);
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 

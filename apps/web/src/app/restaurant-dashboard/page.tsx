@@ -53,6 +53,10 @@ type OwnerData = {
 
 type OwnerTab = "dashboard" | "orders" | "menu" | "restaurant";
 
+function twoHoursFromNowIso() {
+  return new Date(Date.now() + 2 * 60 * 60 * 1000).toISOString();
+}
+
 export default function RestaurantDashboardPage() {
   const { user, authLoading, socket, notify } = useApp();
   const [data, setData] = useState<OwnerData | null>(null);
@@ -104,7 +108,14 @@ export default function RestaurantDashboardPage() {
 
   useEffect(() => {
     if (!user || (user.role !== "RESTAURANT_OWNER" && user.role !== "ADMIN")) return;
-    void load();
+    let active = true;
+    const timer = window.setTimeout(() => {
+      if (active) void load();
+    }, 0);
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user]);
 
@@ -229,7 +240,7 @@ export default function RestaurantDashboardPage() {
       json: {
         temporaryClosure: currentlyClosed
           ? { isClosed: false, reason: "" }
-          : { isClosed: true, reason: "Temporary kitchen rush pause", reopenAt: new Date(Date.now() + 2 * 60 * 60 * 1000).toISOString() },
+          : { isClosed: true, reason: "Temporary kitchen rush pause", reopenAt: twoHoursFromNowIso() },
       },
     });
     notify(currentlyClosed ? `${r.name} reopened from temporary pause` : `${r.name} paused for 2 hours`);

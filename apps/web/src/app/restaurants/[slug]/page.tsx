@@ -55,7 +55,14 @@ export default function RestaurantDetailPage() {
   };
 
   useEffect(() => {
-    void loadData();
+    let active = true;
+    const timer = window.setTimeout(() => {
+      if (active) void loadData();
+    }, 0);
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [slug]);
 

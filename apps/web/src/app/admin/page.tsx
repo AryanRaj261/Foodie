@@ -102,7 +102,15 @@ export default function AdminDashboardPage() {
   };
 
   useEffect(() => {
-    if (user?.role === "ADMIN") void load();
+    if (user?.role !== "ADMIN") return;
+    let active = true;
+    const timer = window.setTimeout(() => {
+      if (active) void load();
+    }, 0);
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user]);
 

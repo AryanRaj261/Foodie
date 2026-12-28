@@ -72,9 +72,11 @@ export function Navbar() {
   useEffect(() => {
     const q = search.trim();
     if (q.length < 2) {
-      setSuggestions([]);
-      setSuggestOpen(false);
-      return;
+      const clearTimer = window.setTimeout(() => {
+        setSuggestions([]);
+        setSuggestOpen(false);
+      }, 0);
+      return () => window.clearTimeout(clearTimer);
     }
     const timer = window.setTimeout(() => {
       apiFetch<{

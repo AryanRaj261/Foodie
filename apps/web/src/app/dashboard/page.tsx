@@ -81,10 +81,18 @@ export default function CustomerDashboardPage() {
 
   useEffect(() => {
     if (!user) return;
-    setProfileName(user.name);
-    setProfilePhone(user.phone || "");
-    if (user.notificationPreferences) setNotifPrefs(user.notificationPreferences);
-    void loadDashboard();
+    let active = true;
+    const timer = window.setTimeout(() => {
+      if (!active) return;
+      setProfileName(user.name);
+      setProfilePhone(user.phone || "");
+      if (user.notificationPreferences) setNotifPrefs(user.notificationPreferences);
+      void loadDashboard();
+    }, 0);
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
   }, [user]);
 
   if (authLoading) return <DashboardSkeleton />;
