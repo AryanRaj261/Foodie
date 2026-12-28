@@ -9,12 +9,15 @@ import { logger } from "./config/logger";
 import { apmMiddleware } from "./config/monitoring";
 import { openApiSpec } from "./config/swagger";
 import { apiRateLimiter, sanitizeInputs } from "./middleware/security";
+import { responseCompression } from "./middleware/compression";
 import { errorHandler, notFoundHandler } from "./middleware/error";
 import { UPLOADS_PATH } from "./middleware/upload";
 import v1Routes from "./routes";
 
 export function createApp() {
   const app = express();
+  app.disable("x-powered-by");
+  app.set("etag", "strong");
   app.set("trust proxy", 1);
 
   app.use(
@@ -47,6 +50,7 @@ export function createApp() {
   );
   app.use(express.urlencoded({ extended: true, limit: "2mb" }));
   app.use(cookieParser());
+  app.use(responseCompression);
   app.use(apmMiddleware);
   app.use(sanitizeInputs);
   app.use("/api", apiRateLimiter);

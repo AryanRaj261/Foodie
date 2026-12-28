@@ -1,5 +1,6 @@
 "use client";
 
+import { memo } from "react";
 import Link from "next/link";
 import { Clock, Heart, Star } from "lucide-react";
 import { useApp } from "@/components/providers/AppProvider";
@@ -8,7 +9,7 @@ import { Badge } from "@/components/ui/primitives";
 import type { Restaurant } from "@/types";
 import { cn } from "@/lib/utils";
 
-export function RestaurantCard({ restaurant }: { restaurant: Restaurant }) {
+export const RestaurantCard = memo(function RestaurantCard({ restaurant }: { restaurant: Restaurant }) {
   const { user, toggleFavorite } = useApp();
   const isFav = user?.favoriteRestaurants.includes(restaurant._id) ?? false;
   const priceLabel = "₹".repeat(restaurant.priceTier || 2);
@@ -22,6 +23,7 @@ export function RestaurantCard({ restaurant }: { restaurant: Restaurant }) {
               src={restaurant.bannerImage}
               alt={restaurant.name}
               loading="lazy"
+              decoding="async"
               className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
             />
           </Link>
@@ -74,4 +76,4 @@ export function RestaurantCard({ restaurant }: { restaurant: Restaurant }) {
       </article>
     </TiltGlowCard>
   );
-}
+});

@@ -1,5 +1,6 @@
 "use client";
 
+import { memo } from "react";
 import Link from "next/link";
 import { Heart, Plus, Star } from "lucide-react";
 import { useApp } from "@/components/providers/AppProvider";
@@ -9,7 +10,7 @@ import { Badge, VegIndicator } from "@/components/ui/primitives";
 import type { FoodItem, Restaurant } from "@/types";
 import { cn, formatINR } from "@/lib/utils";
 
-export function FoodCard({ food }: { food: FoodItem }) {
+export const FoodCard = memo(function FoodCard({ food }: { food: FoodItem }) {
   const { user, addToCart, toggleWishlist } = useApp();
   const restaurant = typeof food.restaurantId === "object" ? (food.restaurantId as Restaurant) : null;
   const wishlisted = user?.wishlistFoods.includes(food._id) ?? false;
@@ -23,6 +24,7 @@ export function FoodCard({ food }: { food: FoodItem }) {
               src={food.images[0]}
               alt={food.name}
               loading="lazy"
+              decoding="async"
               className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
             />
           </Link>
@@ -91,4 +93,4 @@ export function FoodCard({ food }: { food: FoodItem }) {
       </article>
     </TiltGlowCard>
   );
-}
+});

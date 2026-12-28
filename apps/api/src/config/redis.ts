@@ -43,6 +43,9 @@ export const cache = {
       memoryCache.delete(key);
       return null;
     }
+    // Refresh insertion order for true LRU eviction.
+    memoryCache.delete(key);
+    memoryCache.set(key, entry);
     return JSON.parse(entry.value) as T;
   },
 
@@ -69,8 +72,20 @@ export const cache = {
     }
     if (redisClient && redisReady) {
       try {
-        const keys = await redisClient.keys(`${prefix}*`);
-        if (keys.length > 0) await redisClient.del(...keys);
+        const stream = redisClient.scanStream({ match: `${prefix}*`, count: 100 });
+        const keysToDelete: string[] = [];
+        await new Promise<void>((resolve, reject) => {
+          stream.on("data", (batch: string[]) => {
+            if (batch.length > 0) keysToDelete.push(...batch);
+          });
+          stream.on("end", () => resolve());
+          stream.on("error", (err) => reject(err));
+        });
+        if (keysToDelete.length > 0) {
+          for (let i = 0; i < keysToDelete.length; i += 100) {
+            await redisClient.del(...keysToDelete.slice(i, i + 100));
+          }
+        }
       } catch {
         // Ignore Redis errors.
       }

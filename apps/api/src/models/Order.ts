@@ -166,6 +166,9 @@ const orderSchema = new Schema<IOrder>(
 );
 
 orderSchema.index({ createdAt: -1 });
+orderSchema.index({ customerId: 1, createdAt: -1 });
+orderSchema.index({ restaurantId: 1, status: 1, createdAt: -1 });
+orderSchema.index({ deliveryPartnerId: 1, status: 1, createdAt: -1 });
 
 export const Order: Model<IOrder> =
   (mongoose.models.Order as Model<IOrder>) || mongoose.model<IOrder>("Order", orderSchema);

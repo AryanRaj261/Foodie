@@ -26,7 +26,32 @@ export async function listFoods(req: Request, res: Response) {
   const spiceLevel = String(req.query.spiceLevel || "").trim().toUpperCase();
   const sortParam = String(req.query.sort || "popular");
 
-  const approvedIds = await Restaurant.find({ approvalStatus: "APPROVED" }).distinct("_id");
+  const cacheKey = `foods:list:${JSON.stringify({
+    page,
+    limit,
+    search,
+    category,
+    restaurantId,
+    vegOnly,
+    bestSeller,
+    recommended,
+    maxPrice,
+    spiceLevel,
+    sortParam,
+    availableOnly: req.query.availableOnly !== "false",
+  })}`;
+  const cached = await cache.get<{ items: unknown[]; total: number }>(cacheKey);
+  if (cached) {
+    res.setHeader("Cache-Control", "public, max-age=15, stale-while-revalidate=60");
+    return sendPaginated(res, cached.items, page, limit, cached.total);
+  }
+
+  let approvedIds = await cache.get<string[]>("restaurants:approved-ids");
+  if (!approvedIds) {
+    const rawIds = await Restaurant.find({ approvalStatus: "APPROVED" }).distinct("_id");
+    approvedIds = rawIds.map((id) => id.toString());
+    await cache.set("restaurants:approved-ids", approvedIds, 60);
+  }
   const filter: Record<string, unknown> = { restaurantId: { $in: approvedIds } };
 
   if (restaurantId) filter.restaurantId = restaurantId;
@@ -74,6 +99,8 @@ export async function listFoods(req: Request, res: Response) {
     FoodItem.countDocuments(filter),
   ]);
 
+  await cache.set(cacheKey, { items, total }, 30);
+  res.setHeader("Cache-Control", "public, max-age=15, stale-while-revalidate=60");
   return sendPaginated(res, items, page, limit, total);
 }
 
@@ -121,7 +148,7 @@ export async function createFood(req: Request, res: Response) {
     restaurantId: restaurant._id,
     slug,
   });
-  await cache.invalidatePrefix("restaurants:");
+  await Promise.all([cache.invalidatePrefix("restaurants:"), cache.invalidatePrefix("foods:")]);
   await recordAuditLog({
     req,
     action: "FOOD_CREATE",
@@ -144,7 +171,7 @@ export async function updateFood(req: Request, res: Response) {
 
   Object.assign(food, req.body);
   await food.save();
-  await cache.invalidatePrefix("restaurants:");
+  await Promise.all([cache.invalidatePrefix("restaurants:"), cache.invalidatePrefix("foods:")]);
   await recordAuditLog({
     req,
     action: "FOOD_UPDATE",
@@ -166,7 +193,7 @@ export async function deleteFood(req: Request, res: Response) {
   }
 
   await food.deleteOne();
-  await cache.invalidatePrefix("restaurants:");
+  await Promise.all([cache.invalidatePrefix("restaurants:"), cache.invalidatePrefix("foods:")]);
   await recordAuditLog({
     req,
     action: "FOOD_DELETE",
@@ -186,6 +213,14 @@ export async function uploadFoodImage(req: Request, res: Response) {
 }
 
 export async function listCategories(_req: Request, res: Response) {
+  const cacheKey = "categories:active";
+  const cached = await cache.get<unknown[]>(cacheKey);
+  if (cached) {
+    res.setHeader("Cache-Control", "public, max-age=60, stale-while-revalidate=120");
+    return sendSuccess(res, cached);
+  }
   const categories = await FoodCategory.find({ isActive: true }).sort({ sortOrder: 1, name: 1 }).lean();
+  await cache.set(cacheKey, categories, 120);
+  res.setHeader("Cache-Control", "public, max-age=60, stale-while-revalidate=120");
   return sendSuccess(res, categories);
 }

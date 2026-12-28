@@ -6,7 +6,7 @@ import { ReactScan } from "@/components/providers/ReactScan";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
-import { CartSheet } from "@/components/cart/CartSheet";
+import { CartSheetLoader } from "@/components/cart/CartSheetLoader";
 import { CursorGlowAura, FloatingAmbientBackdrop, PageStage3D } from "@/components/motion/Motion3D";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -34,6 +34,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning className={`${plusJakarta.variable} ${fraunces.variable}`}>
       <head>
+        <link rel="preconnect" href="https://images.unsplash.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://images.unsplash.com" />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="min-h-screen flex flex-col bg-cream text-charcoal">
@@ -53,7 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </main>
           <Footer />
           <MobileBottomNav />
-          <CartSheet />
+          <CartSheetLoader />
         </AppProvider>
       </body>
     </html>

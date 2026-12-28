@@ -18,10 +18,17 @@ const cspHeader = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
+  compress: true,
+  poweredByHeader: false,
   turbopack: {
     root: path.resolve(__dirname, "../.."),
   },
+  experimental: {
+    optimizePackageImports: ["lucide-react", "framer-motion", "recharts"],
+  },
   images: {
+    formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 3600,
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
       { protocol: "https", hostname: "res.cloudinary.com" },

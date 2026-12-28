@@ -58,7 +58,10 @@ export async function listRestaurants(req: Request, res: Response) {
 
   const cacheKey = `restaurants:${JSON.stringify({ filter, sort, page, limit })}`;
   const cached = await cache.get<{ items: unknown[]; total: number }>(cacheKey);
-  if (cached) return sendPaginated(res, cached.items, page, limit, cached.total);
+  if (cached) {
+    res.setHeader("Cache-Control", "public, max-age=15, stale-while-revalidate=60");
+    return sendPaginated(res, cached.items, page, limit, cached.total);
+  }
 
   const [items, total] = await Promise.all([
     Restaurant.find(filter)
@@ -70,11 +73,19 @@ export async function listRestaurants(req: Request, res: Response) {
   ]);
 
   await cache.set(cacheKey, { items, total }, 30);
+  res.setHeader("Cache-Control", "public, max-age=15, stale-while-revalidate=60");
   return sendPaginated(res, items, page, limit, total);
 }
 
 export async function getRestaurantBySlug(req: Request, res: Response) {
   const slug = String(req.params.slug);
+  const cacheKey = `restaurants:detail:${slug}`;
+  const cached = await cache.get<Record<string, unknown>>(cacheKey);
+  if (cached) {
+    res.setHeader("Cache-Control", "public, max-age=15, stale-while-revalidate=60");
+    return sendSuccess(res, cached);
+  }
+
   const restaurant = await Restaurant.findOne({
     $or: [{ slug }, ...(slug.match(/^[0-9a-fA-F]{24}$/) ? [{ _id: slug }] : [])],
   }).lean();
@@ -93,7 +104,10 @@ export async function getRestaurantBySlug(req: Request, res: Response) {
     FoodCategory.find({ isActive: true }).sort({ sortOrder: 1 }).lean(),
   ]);
 
-  return sendSuccess(res, { restaurant, menu, reviews, categories });
+  const payload = { restaurant, menu, reviews, categories };
+  await cache.set(cacheKey, payload, 30);
+  res.setHeader("Cache-Control", "public, max-age=15, stale-while-revalidate=60");
+  return sendSuccess(res, payload);
 }
 
 export async function listNearbyRestaurants(req: Request, res: Response) {
@@ -145,7 +159,7 @@ export async function createRestaurant(req: Request, res: Response) {
     ownerId: req.user!.id,
     approvalStatus: req.user!.role === "ADMIN" ? "APPROVED" : "PENDING",
   });
-  await cache.invalidatePrefix("restaurants:");
+  await Promise.all([cache.invalidatePrefix("restaurants:"), cache.invalidatePrefix("foods:")]);
   await recordAuditLog({
     req,
     action: "RESTAURANT_CREATE",
@@ -171,7 +185,7 @@ export async function updateRestaurant(req: Request, res: Response) {
     };
   }
   await restaurant.save();
-  await cache.invalidatePrefix("restaurants:");
+  await Promise.all([cache.invalidatePrefix("restaurants:"), cache.invalidatePrefix("foods:")]);
   await recordAuditLog({
     req,
     action: "RESTAURANT_UPDATE",

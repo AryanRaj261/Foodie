@@ -29,7 +29,10 @@ export async function connectDatabase(): Promise<{ uri: string; isInMemory: bool
   mongoose.set("strictQuery", true);
   await mongoose.connect(uri, {
     autoIndex: true,
+    maxPoolSize: 20,
+    minPoolSize: 2,
     serverSelectionTimeoutMS: 8000,
+    socketTimeoutMS: 45000,
   });
   connectedUri = uri;
   logger.info({ isInMemory, db: mongoose.connection.name }, "MongoDB connected");

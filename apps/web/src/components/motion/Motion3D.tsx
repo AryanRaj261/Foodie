@@ -17,6 +17,15 @@ import { cn } from "@/lib/utils";
 
 type GlowTone = "orange" | "emerald" | "amber";
 
+let cachedCoarsePointer: boolean | null = null;
+function isCoarsePointer(): boolean {
+  if (typeof window === "undefined") return false;
+  if (cachedCoarsePointer === null) {
+    cachedCoarsePointer = window.matchMedia?.("(pointer: coarse)").matches ?? false;
+  }
+  return cachedCoarsePointer;
+}
+
 interface TiltGlowCardProps {
   children: React.ReactNode;
   className?: string;
@@ -61,9 +70,9 @@ export function TiltGlowCard({
   const glareBg = useMotionTemplate`radial-gradient(240px circle at ${glareX}% ${glareY}%, rgba(255,255,255,0.22), transparent 72%)`;
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (isCoarsePointer()) return;
     const el = ref.current;
     if (!el) return;
-    if (typeof window !== "undefined" && window.matchMedia?.("(pointer: coarse)").matches) return;
     const rect = el.getBoundingClientRect();
     const px = e.clientX - rect.left;
     const py = e.clientY - rect.top;
@@ -189,8 +198,7 @@ export function CursorGlowAura() {
   const y = useSpring(rawY, { stiffness: 120, damping: 24, mass: 0.5 });
 
   useEffect(() => {
-    if (prefersReduced || typeof window === "undefined") return;
-    if (window.matchMedia?.("(pointer: coarse)").matches) return;
+    if (prefersReduced || typeof window === "undefined" || isCoarsePointer()) return;
     const onMove = (e: MouseEvent) => {
       rawX.set(e.clientX - 210);
       rawY.set(e.clientY - 210);

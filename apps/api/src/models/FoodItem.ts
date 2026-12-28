@@ -63,6 +63,8 @@ const foodItemSchema = new Schema<IFoodItem>(
 );
 
 foodItemSchema.index({ restaurantId: 1, slug: 1 }, { unique: true });
+foodItemSchema.index({ restaurantId: 1, isAvailable: 1, isBestSeller: -1, rating: -1 });
+foodItemSchema.index({ categoryId: 1, isAvailable: 1, price: 1 });
 foodItemSchema.index({ name: "text", description: "text", ingredients: "text" });
 
 export const FoodItem: Model<IFoodItem> =

@@ -27,27 +27,51 @@ function slugify(text: string): string {
 
 // Public content helpers
 export async function listActiveCoupons(_req: Request, res: Response) {
+  const cacheKey = "coupons:active";
+  const cached = await cache.get<unknown[]>(cacheKey);
+  if (cached) {
+    res.setHeader("Cache-Control", "public, max-age=30, stale-while-revalidate=60");
+    return sendSuccess(res, cached);
+  }
   const coupons = await Coupon.find({
     isActive: true,
     $or: [{ expiresAt: { $exists: false } }, { expiresAt: { $gt: new Date() } }],
   })
     .sort({ createdAt: -1 })
     .lean();
+  await cache.set(cacheKey, coupons, 60);
+  res.setHeader("Cache-Control", "public, max-age=30, stale-while-revalidate=60");
   return sendSuccess(res, coupons);
 }
 
 export async function listBanners(_req: Request, res: Response) {
+  const cacheKey = "banners:active";
+  const cached = await cache.get<unknown[]>(cacheKey);
+  if (cached) {
+    res.setHeader("Cache-Control", "public, max-age=60, stale-while-revalidate=120");
+    return sendSuccess(res, cached);
+  }
   const banners = await PromoBanner.find({ isActive: true }).sort({ sortOrder: 1 }).lean();
+  await cache.set(cacheKey, banners, 120);
+  res.setHeader("Cache-Control", "public, max-age=60, stale-while-revalidate=120");
   return sendSuccess(res, banners);
 }
 
 export async function listRecentTestimonials(_req: Request, res: Response) {
+  const cacheKey = "testimonials:recent";
+  const cached = await cache.get<unknown[]>(cacheKey);
+  if (cached) {
+    res.setHeader("Cache-Control", "public, max-age=60, stale-while-revalidate=120");
+    return sendSuccess(res, cached);
+  }
   const reviews = await Review.find({ rating: { $gte: 4 } })
     .populate("userId", "name avatar")
     .populate("restaurantId", "name slug city")
     .sort({ createdAt: -1 })
     .limit(6)
     .lean();
+  await cache.set(cacheKey, reviews, 60);
+  res.setHeader("Cache-Control", "public, max-age=60, stale-while-revalidate=120");
   return sendSuccess(res, reviews);
 }
 
@@ -80,7 +104,11 @@ export async function createReview(req: Request, res: Response) {
       );
     }
   }
-  await cache.invalidatePrefix("restaurants:");
+  await Promise.all([
+    cache.invalidatePrefix("restaurants:"),
+    cache.invalidatePrefix("foods:"),
+    cache.invalidatePrefix("testimonials:"),
+  ]);
   return sendSuccess(res, review, undefined, 201);
 }
 
@@ -218,7 +246,7 @@ export async function approveRestaurant(req: Request, res: Response) {
     { new: true },
   );
   if (!restaurant) throw Errors.notFound("Restaurant not found");
-  await cache.invalidatePrefix("restaurants:");
+  await Promise.all([cache.invalidatePrefix("restaurants:"), cache.invalidatePrefix("foods:")]);
   await recordAuditLog({
     req,
     action: "RESTAURANT_APPROVAL_CHANGE",
@@ -250,17 +278,20 @@ export async function updateUserRole(req: Request, res: Response) {
 export async function createCategory(req: Request, res: Response) {
   const slug = slugify(req.body.name);
   const category = await FoodCategory.create({ ...req.body, slug });
+  await cache.invalidatePrefix("categories:");
   return sendSuccess(res, category, undefined, 201);
 }
 
 export async function deleteCategory(req: Request, res: Response) {
   const deleted = await FoodCategory.findByIdAndDelete(req.params.id);
   if (!deleted) throw Errors.notFound("Category not found");
+  await cache.invalidatePrefix("categories:");
   return sendSuccess(res, { message: "Category removed" });
 }
 
 export async function createCoupon(req: Request, res: Response) {
   const coupon = await Coupon.create({ ...req.body, code: req.body.code.toUpperCase() });
+  await cache.invalidatePrefix("coupons:");
   return sendSuccess(res, coupon, undefined, 201);
 }
 
@@ -269,23 +300,27 @@ export async function toggleCoupon(req: Request, res: Response) {
   if (!coupon) throw Errors.notFound("Coupon not found");
   coupon.isActive = !coupon.isActive;
   await coupon.save();
+  await cache.invalidatePrefix("coupons:");
   return sendSuccess(res, coupon);
 }
 
 export async function deleteCoupon(req: Request, res: Response) {
   const deleted = await Coupon.findByIdAndDelete(req.params.id);
   if (!deleted) throw Errors.notFound("Coupon not found");
+  await cache.invalidatePrefix("coupons:");
   return sendSuccess(res, { message: "Coupon deleted" });
 }
 
 export async function createBanner(req: Request, res: Response) {
   const banner = await PromoBanner.create(req.body);
+  await cache.invalidatePrefix("banners:");
   return sendSuccess(res, banner, undefined, 201);
 }
 
 export async function deleteBanner(req: Request, res: Response) {
   const deleted = await PromoBanner.findByIdAndDelete(req.params.id);
   if (!deleted) throw Errors.notFound("Banner not found");
+  await cache.invalidatePrefix("banners:");
   return sendSuccess(res, { message: "Banner deleted" });
 }
 

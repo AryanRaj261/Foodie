@@ -1,7 +1,8 @@
 "use client";
 
-import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
-import { io, type Socket } from "socket.io-client";
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { MotionConfig } from "framer-motion";
+import type { Socket } from "socket.io-client";
 import { WifiOff } from "lucide-react";
 import { apiFetch, SOCKET_BASE } from "@/lib/api";
 import { translate, type Locale } from "@/lib/i18n";
@@ -231,9 +232,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     };
   }, [refreshUser, notify, applyThemeToDom]);
 
-  // Connect authenticated Socket.IO client for real-time order & notification updates.
+  // Connect authenticated Socket.IO client lazily only when signed in, keyed on user.id
+  // so profile mutations (e.g. toggling favorites/wishlist) never drop & reconnect the socket.
+  const userId = user?.id ?? null;
   useEffect(() => {
-    if (!user) {
+    if (!userId) {
       const clearTimer = window.setTimeout(() => {
         setSocket((prev) => {
           prev?.disconnect();
@@ -243,24 +246,32 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       return () => window.clearTimeout(clearTimer);
     }
 
-    const s = io(SOCKET_BASE, {
-      withCredentials: true,
-      transports: ["websocket", "polling"],
-    });
-    s.on("notification:new", (payload: { title?: string; message?: string }) => {
-      if (payload?.title) {
-        notify(`${payload.title} — ${payload.message ?? ""}`, "info");
-        if (typeof window !== "undefined" && "Notification" in window && Notification.permission === "granted") {
-          new Notification(payload.title, { body: payload.message ?? "" });
+    let cancelled = false;
+    let activeSocket: Socket | null = null;
+
+    void import("socket.io-client").then(({ io }) => {
+      if (cancelled) return;
+      const s = io(SOCKET_BASE, {
+        withCredentials: true,
+        transports: ["websocket", "polling"],
+      });
+      activeSocket = s;
+      s.on("notification:new", (payload: { title?: string; message?: string }) => {
+        if (payload?.title) {
+          notify(`${payload.title} — ${payload.message ?? ""}`, "info");
+          if (typeof window !== "undefined" && "Notification" in window && Notification.permission === "granted") {
+            new Notification(payload.title, { body: payload.message ?? "" });
+          }
         }
-      }
+      });
+      setSocket(s);
     });
-    const setTimer = window.setTimeout(() => setSocket(s), 0);
+
     return () => {
-      window.clearTimeout(setTimer);
-      s.disconnect();
+      cancelled = true;
+      activeSocket?.disconnect();
     };
-  }, [user, notify]);
+  }, [userId, notify]);
 
   const login = useCallback(
     async (email: string, password: string) => {
@@ -414,77 +425,120 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     [user, notify],
   );
 
-  const cartCount = cart.items.reduce((sum, i) => sum + i.quantity, 0);
+  const cartCount = useMemo(
+    () => cart.items.reduce((sum, i) => sum + i.quantity, 0),
+    [cart.items],
+  );
+
+  const contextValue = useMemo<AppContextValue>(
+    () => ({
+      user,
+      authLoading,
+      city,
+      setCity,
+      theme,
+      resolvedTheme,
+      setTheme,
+      toggleTheme,
+      locale,
+      setLocale,
+      t,
+      isOnline,
+      pushEnabled,
+      enablePushNotifications,
+      recentlyViewed,
+      trackRestaurantView,
+      cart,
+      cartCount,
+      cartOpen,
+      setCartOpen,
+      socket,
+      refreshUser,
+      refreshCart,
+      login,
+      register,
+      logout,
+      addToCart,
+      updateCartQty,
+      removeCartItem,
+      applyCoupon,
+      clearCart,
+      reorderOrder,
+      toggleFavorite,
+      toggleWishlist,
+      notify,
+    }),
+    [
+      user,
+      authLoading,
+      city,
+      setCity,
+      theme,
+      resolvedTheme,
+      setTheme,
+      toggleTheme,
+      locale,
+      setLocale,
+      t,
+      isOnline,
+      pushEnabled,
+      enablePushNotifications,
+      recentlyViewed,
+      trackRestaurantView,
+      cart,
+      cartCount,
+      cartOpen,
+      socket,
+      refreshUser,
+      refreshCart,
+      login,
+      register,
+      logout,
+      addToCart,
+      updateCartQty,
+      removeCartItem,
+      applyCoupon,
+      clearCart,
+      reorderOrder,
+      toggleFavorite,
+      toggleWishlist,
+      notify,
+    ],
+  );
 
   return (
-    <AppContext.Provider
-      value={{
-        user,
-        authLoading,
-        city,
-        setCity,
-        theme,
-        resolvedTheme,
-        setTheme,
-        toggleTheme,
-        locale,
-        setLocale,
-        t,
-        isOnline,
-        pushEnabled,
-        enablePushNotifications,
-        recentlyViewed,
-        trackRestaurantView,
-        cart,
-        cartCount,
-        cartOpen,
-        setCartOpen,
-        socket,
-        refreshUser,
-        refreshCart,
-        login,
-        register,
-        logout,
-        addToCart,
-        updateCartQty,
-        removeCartItem,
-        applyCoupon,
-        clearCart,
-        reorderOrder,
-        toggleFavorite,
-        toggleWishlist,
-        notify,
-      }}
-    >
-      {!isOnline && (
-        <div
-          role="alert"
-          className="sticky top-0 z-50 flex items-center justify-center gap-2 bg-charcoal px-4 py-2 text-xs font-semibold text-cream"
-        >
-          <WifiOff className="h-3.5 w-3.5 text-orange-bright" />
-          <span>{t("offline.banner")}</span>
-        </div>
-      )}
-      {children}
-      {/* Toast viewport — lifted above mobile bottom navigation on small screens */}
-      <div className="fixed bottom-24 right-4 z-50 flex flex-col gap-2 max-w-sm md:bottom-5 md:right-5" aria-live="polite">
-        {toasts.map((item) => (
+    <MotionConfig reducedMotion="user">
+      <AppContext.Provider value={contextValue}>
+        {!isOnline && (
           <div
-            key={item.id}
-            role="status"
-            className={
-              item.tone === "error"
-                ? "rounded-xl border border-red-200 bg-red-600 px-4 py-3 text-sm font-medium text-white shadow-lg"
-                : item.tone === "info"
-                  ? "rounded-xl border border-[#292524] bg-charcoal px-4 py-3 text-sm font-medium text-cream shadow-lg"
-                  : "rounded-xl border border-emerald-200 bg-veg px-4 py-3 text-sm font-medium text-white shadow-lg"
-            }
+            role="alert"
+            className="sticky top-0 z-50 flex items-center justify-center gap-2 bg-charcoal px-4 py-2 text-xs font-semibold text-cream"
           >
-            {item.message}
+            <WifiOff className="h-3.5 w-3.5 text-orange-bright" />
+            <span>{t("offline.banner")}</span>
           </div>
-        ))}
-      </div>
-    </AppContext.Provider>
+        )}
+        {children}
+        {/* Toast viewport — lifted above mobile bottom navigation on small screens */}
+        <div className="fixed bottom-24 right-4 z-50 flex flex-col gap-2 max-w-sm md:bottom-5 md:right-5" aria-live="polite">
+          {toasts.map((item) => (
+            <div
+              key={item.id}
+              role="status"
+              className={
+                item.tone === "error"
+                  ? "rounded-xl border border-red-200 bg-red-600 px-4 py-3 text-sm font-medium text-white shadow-lg"
+                  : item.tone === "info"
+                    ? "rounded-xl border border-[#292524] bg-charcoal px-4 py-3 text-sm font-medium text-cream shadow-lg"
+                    : "rounded-xl border border-emerald-200 bg-veg px-4 py-3 text-sm font-medium text-white shadow-lg"
+              }
+            >
+              {item.message}
+            </div>
+          ))}
+        </div>
+      </AppContext.Provider>
+    </MotionConfig>
   );
 }
 

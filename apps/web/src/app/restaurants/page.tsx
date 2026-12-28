@@ -60,20 +60,20 @@ function RestaurantAndMenuInner() {
   const [restaurants, setRestaurants] = useState<Restaurant[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // Load categories, trending carousel, and restaurants once
+  // Load categories, full menu snapshot (for category counts + trending strip), and restaurants once
   useEffect(() => {
     let active = true;
     Promise.all([
       apiFetch<FoodCategory[]>("/categories"),
-      apiFetch<FoodItem[]>("/foods?bestSeller=true&limit=5"),
       apiFetch<FoodItem[]>("/foods?limit=50"),
       apiFetch<Restaurant[]>("/restaurants?limit=24"),
     ])
-      .then(([cats, trend, allF, rests]) => {
+      .then(([cats, allF, rests]) => {
         if (!active) return;
         setCategories(cats.data);
-        setTrendingFoods(trend.data);
         setAllFoodsForCounts(allF.data);
+        const best = allF.data.filter((item) => item.isBestSeller).slice(0, 5);
+        setTrendingFoods(best.length > 0 ? best : allF.data.slice(0, 5));
         setRestaurants(rests.data);
       })
       .catch(() => undefined);
@@ -82,9 +82,9 @@ function RestaurantAndMenuInner() {
     };
   }, []);
 
-  // Load filtered dishes dynamically from MongoDB
+  // Load filtered dishes dynamically from MongoDB with AbortController cancellation
   useEffect(() => {
-    let active = true;
+    const controller = new AbortController();
     const qs = new URLSearchParams({
       page: String(page),
       limit: "9",
@@ -98,22 +98,22 @@ function RestaurantAndMenuInner() {
       ...(bestSellersOnly ? { bestSeller: "true" } : {}),
     });
 
-    apiFetch<FoodItem[]>(`/foods?${qs.toString()}`)
+    apiFetch<FoodItem[]>(`/foods?${qs.toString()}`, { signal: controller.signal })
       .then(({ data, meta }) => {
-        if (!active) return;
+        if (controller.signal.aborted) return;
         setFoods(data);
         setFoodsTotal(Number(meta?.total ?? data.length));
         setFoodsTotalPages(Number(meta?.totalPages ?? 1));
       })
       .catch(() => {
-        if (active) setFoods([]);
+        if (!controller.signal.aborted) setFoods([]);
       })
       .finally(() => {
-        if (active) setLoading(false);
+        if (!controller.signal.aborted) setLoading(false);
       });
 
     return () => {
-      active = false;
+      controller.abort();
     };
   }, [search, selectedCategory, selectedRestaurantId, maxPrice, spiceLevel, vegOnly, bestSellersOnly, sort, page]);
 
