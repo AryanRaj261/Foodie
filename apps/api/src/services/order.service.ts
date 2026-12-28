@@ -201,7 +201,15 @@ export async function createOrderFromCart(input: {
 
     const orderItems = items.map((cartLine) => {
       const food = foodMap.get(cartLine.foodItemId.toString());
-      if (!food || !food.isAvailable) {
+      if (!food) {
+        throw Errors.unprocessable(`"${cartLine.name}" is no longer available`);
+      }
+      if (food.trackInventory && (food.stockCount ?? 0) < cartLine.quantity) {
+        throw Errors.conflict(
+          `"${cartLine.name}" does not have enough stock left (${cartLine.quantity} requested). Please adjust your cart.`,
+        );
+      }
+      if (!food.isAvailable) {
         throw Errors.unprocessable(`"${cartLine.name}" is no longer available`);
       }
       const validAddons = (cartLine.selectedAddons ?? []).map((sel) => {
